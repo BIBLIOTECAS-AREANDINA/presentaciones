@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe de Gestión REUNIR 2026</title>
+<meta name="description" content="Informe de gestión 2026 de la Red de Unidades de Información de Risaralda y Eje Cafetero (REUNIR).">
+<link rel="icon" href="img/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Rubik:wght@500;700&display=swap">
+<style>
+:root{
+  --cream:#F6F9F1;--cream2:#EAF1E0;--mag:#2F6B1A;--pink:#5DB82E;--pinkl:#E4F1D8;
+  --green:#6DB33F;--dgreen:#2F6B1A;--greenl:#EDF6E3;--ink:#333333;--soft:#4A4A4A;--white:#fffdf9;
+  --head:'Rubik','Nunito Sans',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1f1a1c;overflow:hidden;font-family:'Nunito Sans','Segoe UI',Arial,sans-serif;color:var(--ink)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none;overflow:hidden;background:var(--cream);border-radius:6px}
+/* slides */
+.slide{position:absolute;inset:0;padding:64px 72px 70px;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s;
+  background:
+   radial-gradient(900px 520px at 8% 0%,#e6f2d8 0%,transparent 60%),
+   radial-gradient(800px 500px at 100% 100%,#e4f2d5 0%,transparent 60%),
+   linear-gradient(135deg,#ffffff,#f3f8ec)}
+.slide.on{opacity:1;visibility:visible;z-index:2}
+.slide.alt{background:
+   radial-gradient(800px 520px at 100% 0%,#e6f2d8 0%,transparent 60%),
+   radial-gradient(900px 520px at 0% 100%,#e4f2d5 0%,transparent 60%),
+   linear-gradient(135deg,#fcfef9,#eef5e6)}
+.a{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*1s)}
+.slide.on .a{opacity:1;transform:none}
+.a.l{transform:translateX(-40px)}.a.r{transform:translateX(40px)}.a.z{transform:scale(.88)}
+.slide.on .a.l,.slide.on .a.r,.slide.on .a.z{transform:none}
+/* typographic */
+.kicker{font-family:var(--head);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--mag)}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05}
+h2{font-size:42px;margin:8px 0 6px}
+h2 em,h1 em{font-style:normal;color:var(--mag)}
+.lead{font-size:19px;line-height:1.5;color:var(--soft)}
+.pill{display:inline-block;padding:9px 20px;border-radius:30px;font-family:var(--head);font-weight:500;font-size:15px;color:#fff}
+.pill.g{background:var(--pink);color:#fff}.pill.m{background:var(--mag)}.pill.w{background:#fff;color:var(--mag);border:2px solid var(--pinkl)}
+.card{background:rgba(255,253,249,.92);border:1px solid #e3eedb;border-radius:20px;box-shadow:0 10px 30px rgba(47,107,26,.08);padding:20px 22px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{font-size:15px;line-height:1.45;color:var(--soft)}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--pinkl);margin-bottom:10px}
+.ic.g{background:var(--greenl)}
+img[data-z]{cursor:zoom-in}
+.frame{border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(60,30,50,.18);border:5px solid #fff;background:#fff}
+.frame img{display:block;width:100%;height:100%;object-fit:cover}
+/* chrome */
+.brand{position:absolute;left:72px;bottom:22px;display:flex;align-items:center;gap:12px;z-index:5;font-size:13px;color:var(--soft)}
+.logo{width:92px;height:27px;overflow:hidden;position:relative}
+.logo img,.big-logo img{mix-blend-mode:multiply}.logo img{position:absolute;left:-3px;top:-3px;width:calc(100% + 6px);height:calc(100% + 6px);object-fit:fill}
+#nav{position:absolute;right:48px;bottom:16px;display:flex;align-items:center;gap:10px;z-index:20}
+#dots{display:flex;gap:7px}
+#dots i{width:8px;height:8px;border-radius:50%;background:#d3dec8;cursor:pointer;transition:.3s}
+#dots i.on{width:26px;border-radius:8px;background:var(--mag)}
+.nb{width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--mag);font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:.2s}
+.nb:hover{background:var(--mag);color:#fff}
+#bar{position:absolute;left:0;top:0;height:5px;background:linear-gradient(90deg,var(--green),var(--pink));z-index:30;transition:width .5s}
+#num{position:absolute;right:48px;top:22px;z-index:20;font-family:var(--head);font-size:13px;color:var(--soft);letter-spacing:.1em}
+#petals{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-30px;width:14px;height:10px;background:var(--pink);opacity:.5;border-radius:80% 0 80% 0;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--x),780px) rotate(520deg)}}
+.slide{z-index:0}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(30,15,25,.86);display:none;align-items:center;justify-content:center;z-index:100;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:90vh;border-radius:10px;box-shadow:0 20px 60px #000;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+#lb button{position:absolute;top:50%;width:48px;height:48px;border-radius:50%;border:0;font-size:24px;background:#fff;color:var(--mag);cursor:pointer}
+#lbp{left:20px}#lbn{right:20px}
+/* ------- slide specifics ------- */
+.cover{display:flex;align-items:center;gap:30px}
+.cover .txt{flex:1.1}
+.cover h1{font-size:76px;margin:14px 0 18px}
+.cover .big-logo{width:290px;height:85px;overflow:hidden;position:relative;margin-bottom:34px}
+.cover .big-logo img{position:absolute;left:-6px;top:-6px;width:calc(100% + 12px);height:calc(100% + 12px)}
+.book{flex:.9;display:grid;place-items:center;position:relative;height:520px}
+.book .pg{position:absolute;width:340px;height:420px;border-radius:14px 26px 26px 14px;background-color:#fffaf0;border:3px solid #e3eedb;box-shadow:0 24px 60px rgba(47,107,26,.25);
+  background-image:repeating-linear-gradient(transparent 0 38px,#eadfd4 38px 39px)}
+.book .cv{position:absolute;width:350px;height:430px;border-radius:16px 28px 28px 16px;background:var(--mag);transform:translate(10px,10px)}
+.book .bk{position:absolute;top:50px;right:105px;width:26px;height:110px;background:var(--green);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);z-index:3}
+.flower{position:absolute;font-size:88px;filter:drop-shadow(0 8px 10px rgba(47,107,26,.3));animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(10deg) translateY(-8px)}}
+.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.toc .card{cursor:pointer;transition:.25s;display:flex;gap:16px;align-items:center;padding:22px}
+.toc .card:hover{transform:translateY(-6px);border-color:var(--pink)}
+.toc b{font-family:var(--head);font-size:36px;color:var(--pink);min-width:50px}
+.toc h3{font-size:19px}.toc p{font-size:14px}
+.two{display:grid;gap:30px;grid-template-columns:1fr 1fr}
+.act{display:flex;gap:14px;align-items:flex-start;padding:13px 16px}
+.act .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--mag);color:#fff;display:grid;place-items:center;font-family:var(--head)}
+.act h3{font-size:15.5px;margin-bottom:3px;line-height:1.2}.act small{font-size:13px;color:var(--mag);font-weight:700}
+.rings{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:18px}
+.ring{text-align:center;padding:16px 12px 14px}
+.ring svg{width:100px;height:100px;transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:#e6eddf;stroke-width:11}
+.ring .fg{fill:none;stroke:var(--pink);stroke-width:11;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1),stroke .6s}
+.ring .pc{margin-top:-70px;height:70px;font-family:var(--head);font-weight:700;font-size:24px;display:grid;place-items:center}.ring .pc b{font-weight:700}
+.ring h3{font-size:14px;margin-top:4px;min-height:50px;line-height:1.2}
+.ring p{font-size:12px;line-height:1.35;min-height:100px;color:var(--soft);margin-top:6px}
+.tog{display:inline-flex;background:#fff;border-radius:30px;padding:5px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.tog button{border:0;background:transparent;font-family:var(--head);font-weight:500;padding:9px 22px;border-radius:24px;cursor:pointer;color:var(--soft);font-size:14px;transition:.25s}
+.tog button.on{background:var(--mag);color:#fff}
+.polas{position:relative;height:540px}
+.pola{position:absolute;background:#fff;padding:9px 9px 9px;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.2);transition:.3s;transform:rotate(var(--r))}
+.pola img{display:block;object-fit:cover}
+.pola:hover{transform:rotate(0) scale(1.05);z-index:9}
+.fichas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.ficha{text-align:left}
+.ficha small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mag);font-weight:700}
+.ficha b{display:block;font-family:var(--head);font-size:21px;margin-top:6px;line-height:1.15}
+.req{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.req .card{padding:16px 18px}.req h3{font-size:17px}.req p{font-size:13.5px}
+.agenda{display:grid;grid-template-columns:400px 1fr;gap:26px;margin-top:14px}
+.tl{display:flex;flex-direction:column;gap:6px}
+.tl button{border:0;text-align:left;cursor:pointer;background:rgba(255,255,255,.7);border-radius:14px;padding:8px 14px;display:flex;gap:12px;align-items:center;font-family:inherit;transition:.25s;border-left:5px solid transparent}
+.tl button:hover{background:#fff}
+.tl button.on{background:#fff;border-left-color:var(--mag);box-shadow:0 8px 20px rgba(47,107,26,.14);transform:translateX(8px)}
+.tl .t{font-family:var(--head);font-weight:500;font-size:12px;color:var(--mag);min-width:92px;line-height:1.2}
+.tl .n{font-weight:700;font-size:14px;line-height:1.2}
+.det{padding:30px 34px;min-height:462px;display:flex;flex-direction:column;justify-content:center}
+.det .tm{font-family:var(--head);font-size:34px;color:var(--mag)}
+.det h3{font-size:30px;margin:8px 0 14px}
+.det .who{display:inline-block;background:var(--greenl);color:var(--dgreen);border-radius:12px;padding:8px 14px;font-weight:700;font-size:15px;margin:2px 6px 8px 0}
+.det p{font-size:18px;line-height:1.55;color:var(--soft)}
+.det.sw{animation:sw .45s ease}
+@keyframes sw{from{opacity:0;transform:translateX(30px)}}
+.spk{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.spk .card{padding:22px 20px;min-height:340px;transition:.3s}
+.spk .card:hover{transform:translateY(-8px)}
+.av{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-size:30px;color:#fff;margin-bottom:14px;background:linear-gradient(135deg,var(--mag),var(--pink))}
+.av.g{background:linear-gradient(135deg,var(--dgreen),var(--green))}
+.spk .hr{font-size:12.5px;font-weight:700;color:var(--mag);margin-bottom:6px}
+.spk h3{font-size:20px;margin-bottom:10px}
+.spk .tp{font-size:14.5px;line-height:1.4;font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:#fff;border:1px solid #e3eedb;border-radius:30px;padding:8px 15px;font-size:14px;font-weight:600;transition:.25s}
+.chip:hover{background:var(--pinkl);transform:translateY(-3px)}
+.counter{font-family:var(--head);font-weight:700;color:var(--mag);line-height:.9}
+.divider{display:flex;flex-direction:column;justify-content:center;height:100%}
+.divider h1{font-size:84px;margin:16px 0}
+.row5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:20px}
+.poster{border-radius:14px;overflow:hidden;background:#fff;border:5px solid #fff;box-shadow:0 12px 28px rgba(0,0,0,.15);transition:.35s;display:block}
+.poster img{width:100%;display:block}
+.poster:hover{transform:translateY(-10px) rotate(-1.5deg)}
+.cap{font-size:13px;color:var(--soft);text-align:center;margin-top:10px;font-weight:600}
+table.tb{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:14.5px}
+table.tb th{background:var(--mag);color:#fff;font-family:var(--head);font-weight:500;padding:9px 14px;text-align:left}
+table.tb th:first-child{border-radius:12px 0 0 12px}table.tb th:last-child{border-radius:0 12px 12px 0}
+table.tb td{background:rgba(255,255,255,.9);padding:7px 14px}
+table.tb td:first-child{border-radius:12px 0 0 12px;font-weight:700;color:var(--mag)}table.tb td:last-child{border-radius:0 12px 12px 0;font-weight:600}
+table.tb tr.a td{opacity:1}
+.mosaic{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mosaic .frame{height:150px}
+.days{display:flex;gap:10px;margin:12px 0 16px}
+.days button{border:0;cursor:pointer;background:#fff;border-radius:16px;padding:10px 20px;font-family:var(--head);font-weight:500;color:var(--soft);font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.07);transition:.25s}
+.days button b{display:block;font-size:24px;color:var(--mag)}
+.days button.on{background:var(--mag);color:#fff}.days button.on b{color:#fff}
+.prog{display:grid;grid-template-columns:300px 1fr;gap:28px}
+.prog .poster{height:420px}.prog .poster img{height:100%;object-fit:contain;background:#fff}
+.ev{display:flex;flex-direction:column;gap:10px;animation:sw .45s ease}
+.ev .card{padding:12px 18px}
+.ev h3{font-size:16px;line-height:1.25}
+.ev .ty{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--dgreen)}
+.ev p{font-size:13.5px}
+.gal{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:12px;height:452px;margin-top:16px}
+.gal .frame{height:100%;transition:.35s}.gal .frame:hover{transform:scale(1.04) rotate(-.8deg);z-index:5}
+.bars{display:flex;flex-direction:column;gap:20px;margin-top:20px}
+.bar{display:grid;grid-template-columns:260px 1fr 100px;align-items:center;gap:16px;font-weight:700;font-size:17px}
+.bar .tr{height:34px;border-radius:20px;background:#e6eddf;overflow:hidden}
+.bar .fl{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--pink),var(--mag));transition:width 1.6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d)*1s + .4s)}
+.slide.on .bar .fl{width:var(--w)}
+.bar .vv{font-family:var(--head);font-size:26px;color:var(--mag);text-align:right}
+.tot{display:flex;align-items:center;gap:28px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.stat{text-align:center;padding:26px 16px}
+.stat .counter{font-size:58px}
+.stat h3{font-size:17px;margin-top:10px;color:var(--soft);font-weight:600;font-family:'Nunito Sans'}
+.quote{margin-top:22px;font-family:var(--head);font-size:24px;color:var(--dgreen)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.flow span.ar{color:var(--pink);font-size:20px}
+.btn{display:inline-block;background:var(--mag);color:#fff;text-decoration:none;font-family:var(--head);font-weight:500;padding:13px 26px;border-radius:30px;transition:.25s;box-shadow:0 10px 24px rgba(47,107,26,.3)}
+.btn:hover{transform:translateY(-3px);background:#235012}
+.endk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.endk .card{text-align:center;padding:20px 10px}.endk .counter{font-size:46px}
+.endk h3{font-size:14px;font-weight:600;font-family:'Nunito Sans';margin-top:8px;color:var(--soft)}
+/* print -> PDF */
+body.print{overflow:visible;background:#fff}
+body.print #viewport{position:static;display:block}
+body.print #stage{transform:none!important;height:auto;overflow:visible;border-radius:0;background:#fff}
+body.print .slide{position:relative;opacity:1;visibility:visible;height:720px;width:1280px;page-break-after:always;break-after:page;overflow:hidden}
+body.print .a{opacity:1!important;transform:none!important;transition:none!important}
+body.print .bar .fl{width:var(--w);transition:none}
+body.print #pdf,body.print #nav,body.print #bar,body.print #num,body.print #petals,body.print #lb{display:none!important}
+body.print .brand{position:absolute}
+@page{size:1280px 720px;margin:0}
+@media print{body{overflow:visible;background:#fff}}
+.hero{flex:.9;position:relative;height:460px}.hc{position:absolute;width:340px;padding:24px 28px;border-radius:22px;background:#fffdf9;border:1px solid #e3eedb;box-shadow:0 18px 40px rgba(60,40,50,.14)}.hc small{font-family:var(--head);color:var(--mag);font-size:15px}.hc b{display:block;font-family:var(--head);font-size:26px;line-height:1.15;margin:6px 0}.hc span{color:var(--soft);font-size:15px}.hc:before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:6px;border-radius:0 6px 6px 0;background:var(--pink)}.c1{left:20px;top:10px}.c2{left:80px;top:165px}.c2:before{background:var(--mag)}.c3{left:20px;top:320px}.hc{animation:fl 6s ease-in-out infinite}.c2{animation-delay:-2s}.c3{animation-delay:-4s}@keyframes fl{50%{transform:translateY(-10px)}}
+.slide>*:not(.amb){position:relative;z-index:1}
+.amb{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.amb span{position:absolute;bottom:-70px;opacity:.15;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-840px) rotate(var(--rot,40deg))}}
+body.print .amb{display:none}
+.gantt{padding:12px 20px;margin-top:14px}
+.gh,.gr{display:grid;grid-template-columns:330px 1fr}
+.gh .m{display:grid;grid-template-columns:repeat(8,1fr);text-align:center}
+.gh b{font-family:var(--head);font-weight:500;font-size:12px;color:var(--soft);letter-spacing:.1em;text-transform:uppercase}
+.gr{height:41px;align-items:center;border-radius:12px;cursor:pointer;transition:.25s;padding:0 6px}
+.gr:hover,.gr.on{background:var(--greenl)}
+.gl{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;line-height:1.2;padding-right:10px}
+.gl i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mag);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--head);font-size:13px}
+.gt{display:grid;grid-template-columns:repeat(8,1fr);height:100%;align-items:center;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#dbe8cf calc(12.5% - 1px) 12.5%)}
+.gt u{grid-row:1;height:20px;border-radius:12px;margin:0 3px;background:linear-gradient(90deg,var(--pink),var(--mag));transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*1s + .7s)}
+.slide.on .gt u{transform:scaleX(1)}
+.gr.on .gt u{box-shadow:0 0 0 3px rgba(93,184,46,.3)}
+body.print .gt u{transform:none;transition:none}
+.gdet{margin-top:12px;display:grid;grid-template-columns:290px 1fr 1fr;gap:24px;padding:14px 22px;min-height:126px;align-items:center}
+.gdet.sw{animation:sw .45s ease}
+.gdet h3{font-size:17px;margin:4px 0 8px;line-height:1.2}
+.gdet small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--mag);margin-bottom:4px}
+.gdet p{font-size:13.5px;line-height:1.45}
+.gdet .pill{font-size:13px;padding:6px 14px}
+.xp{display:flex;align-items:center;gap:10px}
+.xp small{font-family:var(--head);font-weight:700;color:var(--mag)}
+.xb{width:190px;height:14px;border-radius:10px;background:#dbe8cf;overflow:hidden}
+.xb div{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--mag));border-radius:10px;transition:width .7s}
+.xp b{font-family:var(--head);font-size:14px}
+.quest{display:grid;grid-template-columns:1fr 320px;gap:34px;margin-top:10px}
+.path{position:relative;display:flex;justify-content:space-between;margin-top:16px}
+.pl{position:absolute;left:50px;right:50px;top:31px;height:7px;background:#dbe8cf;border-radius:6px}
+#plf{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--mag));border-radius:6px;transition:width .7s}
+.nd{position:relative;z-index:2;border:0;background:none;cursor:pointer;width:100px;font-family:inherit;text-align:center}
+.nd .ni{width:62px;height:62px;border-radius:50%;background:#fff;border:4px solid #dbe8cf;display:grid;place-items:center;font-size:26px;margin:0 auto 8px;transition:.35s}
+.nd small{display:block;font-size:12px;font-weight:700;color:var(--soft);line-height:1.2}
+.nd.done .ni{border-color:var(--pink)}
+.nd.on .ni{background:var(--mag);border-color:var(--mag);transform:scale(1.22);animation:pulse 1.6s infinite}
+.nd.on small{color:var(--mag)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,107,26,.4)}100%{box-shadow:0 0 0 16px rgba(47,107,26,0)}}
+.qd{margin-top:22px;display:flex;gap:22px;align-items:center;min-height:190px;padding:22px 26px}
+.qd.sw{animation:sw .45s ease}
+.qd .bg{flex:none;width:92px;height:92px;border-radius:26px;background:var(--greenl);display:grid;place-items:center;font-size:48px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.qd small{font-family:var(--head);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mag);font-size:12.5px}
+.qd h3{font-size:26px;margin:4px 0 8px}
+.qd .who{display:inline-block;background:var(--greenl);color:var(--dgreen);border-radius:12px;padding:6px 12px;font-weight:700;font-size:14px;margin-bottom:8px}
+.qd p{font-size:16px;line-height:1.5}
+.posters{position:relative;height:470px}
+.posters .poster{position:absolute;width:225px;animation:bob 5s ease-in-out infinite}
+.pa{left:0;top:6px}.pb{left:95px;top:150px;animation-delay:-2s!important}
+.trip{position:relative;display:flex;justify-content:space-between;align-items:center;margin:4px 6px 14px;padding:0 4px;height:34px;font-size:24px}
+.trip:before{content:"";position:absolute;left:20px;right:20px;top:50%;border-top:3px dashed var(--pink)}
+.trip span{position:relative;background:var(--cream);border-radius:50%}
+.trip .bk{position:absolute;left:0;top:2px;font-size:26px;animation:go 5s ease-in-out infinite}
+@keyframes go{0%{left:0}50%{left:calc(100% - 30px)}100%{left:0}}
+.browser{width:700px;border-radius:14px;overflow:hidden;box-shadow:0 22px 50px rgba(30,60,20,.25);background:#fff;border:1px solid #cfdcc4}
+.bt{height:34px;background:#eef3e8;display:flex;align-items:center;gap:7px;padding:0 14px;font-size:12px;color:var(--soft)}
+.bt i{width:11px;height:11px;border-radius:50%;background:#c9d6bd}.bt i:first-child{background:#e46c5f}.bt i:nth-child(2){background:#e8c04f}.bt i:nth-child(3){background:#6fc058}
+.bt span{margin-left:10px;background:#fff;border-radius:14px;padding:4px 14px;flex:1}
+.bv{position:relative;width:700px;height:394px;overflow:hidden;background:#fff}
+.bv .bf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bv iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform:scale(.5469);transform-origin:0 0;background:#fff}
+body.print .bv iframe{display:none}
+#vm{position:fixed;inset:0;background:rgba(20,30,15,.88);display:none;z-index:110;align-items:center;justify-content:center}
+#vm.on{display:flex}
+#vm iframe{width:92vw;height:86vh;border:0;border-radius:12px;background:#fff}
+#vmc{position:absolute;top:14px;right:18px;width:42px;height:42px;border-radius:50%;border:0;font-size:18px;cursor:pointer;background:#fff;color:var(--mag)}
+.chip.pv{background:var(--greenl);border-color:#cfe3bf;color:var(--dgreen)}
+.cap-box{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:430px;align-content:start}
+.cap-box .ct{grid-column:1/-1;background:#fff;border-radius:18px;padding:14px 20px;box-shadow:0 8px 22px rgba(47,107,26,.1);animation:sw .45s ease}
+.cap-box .ct small{font-family:var(--head);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--mag)}
+.cap-box .ct h3{font-size:19px;margin:3px 0 4px;line-height:1.2}
+.cap-box .ct p{font-size:14px;line-height:1.4;color:var(--soft)}
+.cap-box .frame{height:236px;animation:sw .6s ease}
+.cap-box .frame.full{grid-column:1/-1;height:236px}
+.days button small{display:block;font-size:11px;font-weight:600;color:var(--soft)}
+.days button.on small{color:#e4f1d8}
+.av.ph{background:url(img/foro4.jpg) -10px -7px/268px 95px no-repeat;color:transparent;cursor:zoom-in;box-shadow:0 0 0 4px #5DB82E}
+.ev3{position:relative;height:560px}
+.pola .pc{font-size:12px;font-weight:700;text-align:center;padding:7px 0 2px;color:var(--soft)}
+.team{display:flex;flex-direction:column;gap:10px;margin-top:18px}.team .card{display:flex;gap:14px;align-items:center;padding:10px 16px}.team .av{width:50px;height:50px;font-size:20px;margin:0;flex:none}.team h3{font-size:16px;margin:0}.team p{font-size:13px}
+.eqs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px;align-items:start}.eq{padding:16px 16px 10px}.eh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.eh span{font-size:26px}.eh h3{font-size:22px;flex:1;color:var(--mag);margin:0}.eh i{font-style:normal;font-family:var(--head);background:var(--greenl);color:var(--dgreen);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px}.mem{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #e3eedb}.mem .av{width:42px;height:42px;font-size:17px;margin:0;flex:none}.mem b{display:block;font-size:14.5px;font-family:var(--head);font-weight:500;line-height:1.2}.mem small{display:block;font-size:12px;color:var(--soft);line-height:1.25;margin-top:2px}
+.dl{margin-top:8px;border-top:1px solid #e3eedb;padding-top:8px}
+.dr{display:grid;grid-template-columns:28px 1fr 38px;gap:6px;align-items:center;font-size:11.5px;font-weight:700;color:var(--soft);margin-bottom:5px}
+.dr b{text-align:right;font-family:var(--head);color:var(--ink)}
+.tk{height:8px;border-radius:6px;background:#e6eddf;overflow:hidden}
+.tk u{display:block;height:100%;width:0;border-radius:6px;background:#a9c98d;transition:width 1.3s cubic-bezier(.2,.8,.2,1) .9s}
+.dr.n .tk u{background:linear-gradient(90deg,var(--pink),var(--mag))}
+.slide.on .tk u{width:var(--w)}
+body.print .tk u{width:var(--w);transition:none}
+.dp{margin-top:6px;display:inline-block;background:var(--greenl);color:var(--dgreen);border-radius:12px;padding:3px 10px;font-size:12px;font-weight:700}
+.dp.z{background:#eef0ea;color:var(--soft)}
+.sumr{display:flex;align-items:center;gap:22px;margin-top:12px;padding:12px 22px;background:rgba(255,253,249,.92);border:1px solid #e3eedb;border-radius:20px}
+.sm small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--soft)}
+.sm b{font-family:var(--head);font-size:30px;color:var(--mag);line-height:1.1}
+.sm.hi b{color:var(--dgreen)}.sa{font-size:26px;color:var(--pink)}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<div id="bar"></div><div id="num"></div>
+
+<!-- 1 PORTADA -->
+<section class="slide" data-t="Portada">
+  <div class="cover" style="height:100%">
+    <div class="txt">
+      <div class="big-logo a" style="--d:.1"><img src="img/logo.jpeg" alt="REUNIR"></div>
+      <div class="kicker a" style="--d:.25">Red de Unidades de Información · Informe de gestión</div>
+      <h1 class="a" style="--d:.4">Informe de<br>gestión <em>2026</em></h1>
+      <p class="lead a" style="--d:.6">Foro de Gamificación, Feria del Libro de Pereira y el nuevo Sistema de Préstamo Interbibliotecario de Risaralda y el Eje Cafetero.</p>
+      <div style="margin-top:26px;display:flex;gap:12px" class="a" style="--d:.8"><span class="pill g">Mesa Biblioteca REUNIR</span><span class="pill m">Noviembre 2026</span></div>
+    </div>
+    <div class="hero a z" style="--d:.5"><div class="hc c1"><small>01</small><b>III Foro de Gamificación</b><span>Pereira · 7 de octubre</span></div><div class="hc c2"><small>02</small><b>Feria del Libro de Pereira</b><span>5 al 9 de noviembre</span></div><div class="hc c3"><small>03</small><b>Préstamo interbibliotecario</b><span>Sistema para toda la Red</span></div></div>
+  </div>
+</section>
+
+<!-- 2 CONTENIDO -->
+<section class="slide alt" data-t="Contenido">
+  <div class="kicker a">Recorrido</div>
+  <h2 class="a" style="--d:.1">¿Qué vamos a <em>contar</em>?</h2>
+  <p class="lead a" style="--d:.2">Haz clic en cualquier tarjeta para saltar a ese momento del año.</p>
+  <div class="toc">
+    <div class="card a" style="--d:.3" data-go="2"><b>01</b><div><h3>Plan de acción 2026</h3><p>Actividades, avance y mesa responsable.</p></div></div>
+    <div class="card a" style="--d:.4" data-go="4"><b>02</b><div><h3>Coordinación y capacitaciones</h3><p>Relevo del 21 de mayo, reuniones y sesiones de formación.</p></div></div>
+    <div class="card a" style="--d:.5" data-go="6"><b>03</b><div><h3>III Foro de Gamificación</h3><p>Pereira · agenda, ponentes y asistentes.</p></div></div>
+    <div class="card a" style="--d:.6" data-go="14"><b>04</b><div><h3>Feria del Libro de Pereira</h3><p>Piezas, stand, programación y resultados.</p></div></div>
+    <div class="card a" style="--d:.7" data-go="20"><b>05</b><div><h3>Paisaje, Café y Libro</h3><p>Cifras de la feria con la Cámara de Comercio.</p></div></div>
+    <div class="card a" style="--d:.8" data-go="21"><b>06</b><div><h3>Préstamo interbibliotecario</h3><p>El sistema que conecta a la Red REUNIR.</p></div></div>
+  </div>
+</section>
+
+<!-- 3 PLAN DE ACCION -->
+<section class="slide" data-t="Plan de acción">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px">
+    <div><div class="kicker a">Plan de acción a desarrollarse · 2026 · Mesa Biblioteca REUNIR</div><h2 class="a" style="--d:.1;font-size:38px">Cinco actividades para <em>fortalecer la red</em></h2></div>
+    <div class="a r" style="--d:.3;display:flex;align-items:center;gap:14px;flex:none">
+      <p style="font-size:12.5px;line-height:1.4;color:var(--soft);max-width:250px;text-align:right"><b>Coordinan la mesa:</b><br>Yudi Mayerly Ariza López (feb–abr)<br>Nelly Herrera Vargas (may–nov)</p>
+      <div class="frame" style="width:150px;height:72px"><img src="img/i1.png" data-z data-g="plan" alt="Matriz original del plan de acción"></div>
+    </div>
+  </div>
+  <div class="card gantt a" style="--d:.3">
+    <div class="gh"><span></span><div class="m"><b>Abr</b><b>May</b><b>Jun</b><b>Jul</b><b>Ago</b><b>Sep</b><b>Oct</b><b>Nov</b></div></div>
+    <div id="gantt"></div>
+  </div>
+  <div class="card gdet a" id="gdet" style="--d:.5"></div>
+  <p class="cap a" style="--d:.7;margin-top:6px">Toca una actividad para ver su objetivo e indicador · la captura original de la matriz se amplía con un clic</p>
+</section>
+
+<!-- 4 DESARROLLO -->
+<section class="slide alt" data-t="Desarrollo del plan">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="kicker a">Desarrollo del plan de acción 2026</div><h2 class="a" style="--d:.1">Porcentaje de <em>cumplimiento</em></h2></div>
+    <div class="tog a" style="--d:.3" id="tog"><button class="on" data-p="0">Junio 2026</button><button data-p="1">Noviembre 2026</button></div>
+  </div>
+  <div class="rings" id="rings"></div>
+  <div class="sumr a" style="--d:1">
+    <div class="sm"><small>Promedio junio</small><b><span class="count" data-to="55">0</span>%</b></div>
+    <div class="sa">→</div>
+    <div class="sm hi"><small>Promedio noviembre</small><b><span class="count" data-to="76">0</span>%</b></div>
+    <div class="sm"><small>Actividades al 100 %</small><b><span class="count" data-to="3">0</span> de 5</b></div>
+    <div class="sm"><small>Avance del año</small><b>+<span class="count" data-to="21">0</span> pts</b></div>
+    <div class="frame" style="width:150px;height:70px;flex:none;margin-left:auto"><img src="img/i2.png" data-z data-g="dev" alt="Captura del seguimiento"></div>
+  </div>
+</section>
+
+<!-- 5 NUEVA COORDINACION -->
+<section class="slide" data-t="Nueva coordinación">
+  <div class="two" style="grid-template-columns:.85fr 1.15fr;height:100%;align-items:center">
+    <div>
+      <div class="kicker a">21 de mayo de 2026 · relevo</div>
+      <h2 class="a" style="--d:.1;font-size:42px">Nueva <em>Coordinación</em> y Secretaría REUNIR</h2>
+      <p class="lead a" style="--d:.3;margin-top:12px;font-size:17px">Se asume la nueva Coordinación y Secretario de REUNIR, y la red reconoce con certificado el liderazgo y compromiso para fortalecer el trabajo colaborativo y el acceso a la información.</p>
+      <div class="card a" style="--d:.45;margin-top:16px;padding:14px 18px"><div class="kicker" style="font-size:12px">Reconocimientos de gestión</div><p style="margin-top:6px"><b>Adriana Patricia Oyuela López</b> · 2020 – 2024<br><b>Yudi Mayerly Ariza</b> · 2025 – 2026</p></div>
+      <div style="margin-top:16px" class="a"><span class="pill g">Nelly Herrera Vargas · Coordinación de Red de Bibliotecas</span></div>
+    </div>
+    <div class="polas">
+      <div class="pola a z" style="--d:.3;--r:-5deg;left:0;top:20px"><img data-z data-g="co" src="img/i3.png" width="230" height="300" alt="Entrega de certificados"></div>
+      <div class="pola a z" style="--d:.5;--r:4deg;left:235px;top:0"><img data-z data-g="co" src="img/i5.png" width="300" height="225" alt="Certificado de coordinación"></div>
+      <div class="pola a z" style="--d:.7;--r:-3deg;left:70px;top:300px"><img data-z data-g="co" src="img/n5.png" width="170" height="210" alt="Reconocimiento a Adriana López Oyuela" style="object-position:center"></div>
+      <div class="pola a z" style="--d:.9;--r:5deg;left:290px;top:262px"><img data-z data-g="co" src="img/i4.png" width="290" height="190" alt="Encuentro REUNIR"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5b ENCUENTROS Y CAPACITACIONES -->
+<section class="slide alt" data-t="Encuentros y capacitaciones">
+  <div class="kicker a">Gestión de la red en 2026</div>
+  <h2 class="a" style="--d:.1;font-size:40px">Encuentros y <em>capacitaciones</em></h2>
+  <div class="two" style="grid-template-columns:330px 1fr;gap:28px;margin-top:14px;align-items:start">
+    <div>
+      <div class="card a l" style="--d:.2;padding:16px 20px"><div style="display:flex;gap:18px;align-items:center"><div class="counter" style="font-size:54px">4</div><p style="font-size:14.5px"><b>reuniones presenciales</b></p></div><div style="display:flex;gap:18px;align-items:center;margin-top:8px"><div class="counter" style="font-size:54px;color:var(--dgreen)">2</div><p style="font-size:14.5px"><b>reuniones virtuales</b><br>marzo y septiembre de 2026</p></div></div>
+      <div class="frame a z" style="--d:.4;margin-top:14px;height:210px"><img data-z data-g="enc" src="img/n6.png" alt="Reunión presencial REUNIR"></div>
+      <p class="cap">Reunión presencial de la red</p>
+      <div class="card a" style="--d:.55;margin-top:10px;padding:12px 16px"><p style="font-size:13.5px">En cada sesión se avanzó en la gestión del <b>III Foro REUNIR</b>: ponentes y temas, logística, lugar, fechas, editoriales invitadas e inscripción.</p></div>
+    </div>
+    <div>
+      <div class="days a" style="--d:.3;margin:0 0 12px" id="mes"></div>
+      <div class="cap-box" id="cap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 FORO FICHA -->
+<section class="slide alt" data-t="III Foro de Gamificación">
+  <div class="kicker a">Mesa Biblioteca · Foro REUNIR</div>
+  <h2 class="a" style="--d:.1">III Foro de <em>Gamificación</em></h2>
+  <p class="lead a" style="--d:.2;max-width:900px">Se comenzó a gestionar todo lo concerniente al desarrollo del Foro: preparación de ponentes, logística, lugar, fechas, editoriales invitadas y formato de inscripción, con la temática en Gamificación.</p>
+  <div class="fichas">
+    <div class="card ficha a z" style="--d:.3"><div class="ic">🎮</div><small>Nombre del evento</small><b>III Foro de Gamificación</b></div>
+    <div class="card ficha a z" style="--d:.4"><div class="ic g">🤝</div><small>Tipo de evento</small><b>Foro · REUNIR</b></div>
+    <div class="card ficha a z" style="--d:.5"><div class="ic">💡</div><small>Tema</small><b>Gamificación</b></div>
+    <div class="card ficha a z" style="--d:.6"><div class="ic g">📍</div><small>Lugar</small><b>Biblioteca Otto Morales Benítez</b></div>
+    <div class="card ficha a z" style="--d:.7"><div class="ic">📅</div><small>Fecha</small><b>7 de octubre de 2026</b></div>
+    <div class="card ficha a z" style="--d:.8"><div class="ic g">⏰</div><small>Hora</small><b>9:00 a. m.</b></div>
+    <div class="card ficha a z" style="--d:.9"><div class="ic">🏛️</div><small>Sede / Seccional</small><b>Pereira</b></div>
+    <div class="card ficha a z" style="--d:1"><div class="ic g">👥</div><small>Asistentes</small><b>24 personas</b></div>
+  </div>
+  <div class="a" style="--d:1.2;margin-top:22px;display:flex;gap:10px"><span class="pill g">Transmisión por YouTube</span><span class="pill m">Conferencias · talleres · mesas curriculares</span></div>
+</section>
+
+<!-- 7 OBJETIVO -->
+<section class="slide" data-t="Objetivo del foro">
+  <div class="kicker a">Descripción de la actividad</div>
+  <h2 class="a" style="--d:.1">Aprender <em>jugando</em>, con ética y creatividad</h2>
+  <div class="two" style="margin-top:22px">
+    <div class="card a l" style="--d:.3;padding:30px"><div class="ic">🎯</div><h3 style="font-size:26px;color:var(--mag)">Objetivo</h3><p style="font-size:17.5px;line-height:1.6;margin-top:10px">Promover el conocimiento y la aplicación de estrategias de gamificación en los procesos educativos mediante conferencias, talleres prácticos y espacios de interacción, orientados al diseño de experiencias de aprendizaje innovadoras, éticas e interactivas que fortalezcan la motivación, la creatividad y la participación de los estudiantes.</p></div>
+    <div class="card a r" style="--d:.5;padding:30px"><div class="ic g">📖</div><h3 style="font-size:26px;color:var(--dgreen)">Introducción</h3><p style="font-size:16px;line-height:1.55;margin-top:10px">La gamificación se ha convertido en una estrategia innovadora dentro del ámbito educativo, al incorporar elementos del juego en la enseñanza para fomentar la motivación, la participación activa y el desarrollo de competencias.<br><br>El evento generó un espacio de formación, reflexión e intercambio sobre herramientas digitales y recursos educativos, mediante conferencias, talleres y visitas a las mesas curriculares, desde una perspectiva ética y pedagógica.</p></div>
+  </div>
+</section>
+
+<!-- 8 REQUERIMIENTOS -->
+<section class="slide alt" data-t="Requerimientos">
+  <div class="kicker a">Lo que hizo posible el foro</div>
+  <h2 class="a" style="--d:.1"><em>Requerimientos</em> del evento</h2>
+  <div class="req">
+    <div class="card a z" style="--d:.2"><div class="ic">🧑‍🤝‍🧑</div><h3>Recursos humanos</h3><p>Equipo organizador, personal de apoyo logístico, docentes, conferencistas, talleristas y responsables de las mesas curriculares.</p></div>
+    <div class="card a z" style="--d:.3"><div class="ic g">💻</div><h3>Recursos tecnológicos</h3><p>Computador, video beam o pantalla, sonido, micrófonos, internet, tomas de corriente y transmisión del evento por YouTube.</p></div>
+    <div class="card a z" style="--d:.4"><div class="ic">🏢</div><h3>Recursos físicos</h3><p>Sala principal, espacios para los talleres y mesas.</p></div>
+    <div class="card a z" style="--d:.5"><div class="ic g">📚</div><h3>Materiales pedagógicos</h3><p>Guías de trabajo, presentaciones, recursos educativos físicos, materiales para actividades prácticas y herramientas digitales de gamificación.</p></div>
+    <div class="card a z" style="--d:.6"><div class="ic">📋</div><h3>Recursos logísticos</h3><p>Registro de asistentes, señalización de espacios, control de horarios, organización de los recesos y coordinación de actividades.</p></div>
+    <div class="card a z" style="--d:.7"><div class="ic g">📣</div><h3>Comunicación y refrigerios</h3><p>Agenda del evento, piezas informativas, identificaciones, materiales de divulgación y refrigerios.</p></div>
+  </div>
+</section>
+
+<!-- 9 AFICHES -->
+<section class="slide" data-t="Piezas del foro">
+  <div class="two" style="grid-template-columns:1fr auto auto;align-items:center;height:100%;gap:36px">
+    <div>
+      <div class="kicker a">Piezas de comunicación</div>
+      <h2 class="a" style="--d:.1;font-size:44px">Una invitación para <em>jugar y aprender</em></h2>
+      <p class="lead a" style="--d:.3;margin-top:14px">«Jugar también es aprender»: la gamificación como estrategia para bibliotecas más vivas, inclusivas y conectadas, dirigida a docentes, bibliotecarios, estudiantes y público interesado.</p>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap" class="a" style="--d:.5"><span class="pill g">Agenda del evento</span><span class="pill m">Invitación</span></div>
+    </div>
+    <div class="poster a z" style="--d:.4;width:300px"><img data-z data-g="foro" src="img/i7.png" alt="Agenda del III Foro"></div>
+    <div class="poster a z" style="--d:.6;width:300px"><img data-z data-g="foro" src="img/i8.png" alt="Invitación al III Foro"></div>
+  </div>
+</section>
+
+<!-- 10 RECORRIDO FORO -->
+<section class="slide alt" data-t="III Foro: recorrido">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="kicker a">Así lo vivimos · III Foro de Gamificación</div><h2 class="a" style="--d:.1;font-size:40px">Un recorrido por <em>niveles</em></h2></div>
+    <div class="xp a" style="--d:.3"><small>XP</small><div class="xb"><div id="xpf"></div></div><b id="xpl">Nivel 1/6</b></div>
+  </div>
+  <div class="quest">
+    <div>
+      <div class="path a" id="path" style="--d:.3"><div class="pl"><div id="plf"></div></div></div>
+      <div class="card qd a" id="qd" style="--d:.5"></div>
+      <div class="chips a" style="--d:.7;margin-top:16px"><span class="chip">🎤 4 ponentes</span><span class="chip">👥 24 asistentes</span><span class="chip">📺 Transmisión por YouTube</span><span class="chip">📍 Biblioteca Otto Morales Benítez</span></div>
+    </div>
+    <div class="posters">
+      <div class="poster pa a z" style="--d:.4"><img data-z data-g="foro" src="img/i7.png" alt="Agenda del foro"></div>
+      <div class="poster pb a z" style="--d:.6"><img data-z data-g="foro" src="img/i8.png" alt="Invitación al foro"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 PONENTES -->
+<section class="slide" data-t="Ponentes">
+  <div class="kicker a">Voces del foro</div>
+  <h2 class="a" style="--d:.1;font-size:40px">Conferencistas y <em>talleristas</em></h2>
+  <div class="spk">
+    <div class="card a z" style="--d:.2"><div class="av ph" data-zl="img/foro4.jpg" title="Ver imagen completa"></div><div class="hr">9:00 a. m. · Conferencia inaugural</div><h3>Mauricio Alexander Moreno Cano</h3><div class="tp">Gamificar desde la ética y la moral</div><p>Doctorando en Ciencias de la Educación y Mg. en Educación. Docente y coordinador de la Licenciatura en Educación Infantil de Areandina.</p></div>
+    <div class="card a z" style="--d:.35"><div class="av g">L</div><div class="hr">10:15 a. m. · Taller matutino</div><h3>Lisandro Navarro</h3><div class="tp">Estrategias de gamificación en contextos educativos</div><p>Facilitador de <b>Tech Learning</b>, aliado del foro.</p></div>
+    <div class="card a z" style="--d:.5"><div class="av">K</div><div class="hr">3:00 p. m. · Conferencia-taller</div><h3>Kadier Torres Molina</h3><div class="tp">Programa tu propia aventura con Gameproof</div><p>Profesor de Informática Educativa en Areandina Pereira y docente UTP. Candidato a Doctor en Educación; gamificación y aula invertida.</p></div>
+    <div class="card a z" style="--d:.65"><div class="av g">J</div><div class="hr">4:00 p. m. · Conferencia de cierre</div><h3>Jorge Mario Medina</h3><div class="tp">Juegos educativos con eXeLearning</div><p>Lic. en Comunicación e Informática Educativa y Mg. en Diseño Gráfico Digital. Experto en contenidos digitales y plataformas LMS como Moodle.</p></div>
+  </div>
+</section>
+
+<!-- 11b EVIDENCIA -->
+<section class="slide alt" data-t="Evidencia del foro">
+  <div class="two" style="grid-template-columns:.75fr 1.25fr;height:100%;align-items:center;gap:30px">
+    <div>
+      <div class="kicker a">Así se vivió</div>
+      <h2 class="a" style="--d:.1;font-size:42px">Evidencia del <em>foro de gamificación</em></h2>
+      <p class="lead a" style="--d:.3;margin-top:12px;font-size:17px">Jugando se aprende: dinámicas con juegos de mesa, trabajo en equipo y la participación de las instituciones de la Mesa de Bibliotecas.</p>
+      <div class="chips a" style="--d:.5;margin-top:16px"><span class="chip">🎲 Juegos de mesa</span><span class="chip">🤝 Trabajo en equipo</span><span class="chip">👥 24 asistentes</span></div>
+      <p class="cap a" style="--d:.7;text-align:left;margin-top:14px">Clic en una foto para ampliarla</p>
+    </div>
+    <div class="ev3">
+      <div class="pola a z" style="--d:.3;--r:-4deg;left:0;top:10px"><img data-z data-g="evi" src="img/foro1.jpg" width="245" height="326" style="object-fit:cover" alt="Dinámica con juegos de mesa"><div class="pc">Dinámica con juegos de mesa</div></div>
+      <div class="pola a z" style="--d:.5;--r:3deg;left:265px;top:0"><img data-z data-g="evi" src="img/foro2.jpg" width="330" height="248" style="object-fit:cover" alt="Asistentes al foro"><div class="pc">Asistentes al III Foro</div></div>
+      <div class="pola a z" style="--d:.7;--r:-2deg;left:225px;top:290px"><img data-z data-g="evi" src="img/foro3.jpg" width="330" height="248" style="object-fit:cover" alt="Foto de grupo"><div class="pc">Foto de grupo</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 MATERIAL + ASISTENTES -->
+<section class="slide alt" data-t="Material y asistentes">
+  <div class="two" style="grid-template-columns:1.25fr .75fr;height:100%;align-items:center;gap:40px">
+    <div>
+      <div class="kicker a">Material de apoyo</div>
+      <h2 class="a" style="--d:.1;font-size:38px">Todo lo necesario para <em>aprender haciendo</em></h2>
+      <div class="chips" style="margin-top:20px">
+        <span class="chip a z" style="--d:.2">Presentaciones digitales</span><span class="chip a z" style="--d:.25">Computador, video beam y sonido</span>
+        <span class="chip a z" style="--d:.3">Micrófonos e internet</span><span class="chip a z" style="--d:.35">Guías de trabajo</span>
+        <span class="chip a z" style="--d:.4">Recursos físicos en mesas curriculares</span><span class="chip a z" style="--d:.45">Gameproof</span>
+        <span class="chip a z" style="--d:.5">Software Tech Learning</span><span class="chip a z" style="--d:.55">Hojas, marcadores, cartulinas y fichas</span>
+        <span class="chip a z" style="--d:.6">Agenda impresa o digital</span><span class="chip a z" style="--d:.65">Formatos de asistencia y evaluación</span>
+        <span class="chip a z" style="--d:.7">Señalización de espacios</span>
+      </div>
+      <div class="kicker a" style="--d:.8;margin-top:22px">Proveedores asistentes a los stands</div>
+      <div class="chips" style="margin-top:10px"><span class="chip pv a z" style="--d:.85">Amolca</span><span class="chip pv a z" style="--d:.9">El Bibliotecólogo</span><span class="chip pv a z" style="--d:.95">Ecoe Ediciones</span><span class="chip pv a z" style="--d:1">Temis</span><span class="chip pv a z" style="--d:1.05">Tech Learning</span><span class="chip pv a z" style="--d:1.1">Ediciones Modernas</span><span class="chip pv a z" style="--d:1.15">Kitoblar</span><span class="chip pv a z" style="--d:1.2">Ediciones de la U</span><span class="chip pv a z" style="--d:1.25">Libromante</span><span class="chip pv a z" style="--d:1.3">Distrididáctica</span></div>
+    </div>
+    <div class="card a z" style="--d:.5;text-align:center;padding:40px 28px">
+      <div class="kicker">Total de asistentes</div>
+      <div class="counter" style="font-size:130px;margin:10px 0"><span class="count" data-to="24">0</span></div>
+      <p style="font-size:16px">asistentes de las diferentes instituciones que conformamos la <b>Mesa de Bibliotecas</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 DIVIDER FERIA -->
+<section class="slide" data-t="Feria del Libro de Pereira">
+  <div class="divider">
+    <div class="kicker a">Paisaje, Café y Libro · XII versión</div>
+    <h1 class="a" style="--d:.15">Feria del Libro<br>de <em>Pereira 2026</em></h1>
+    <p class="lead a" style="--d:.35;font-size:24px">«El amor, origen de todas las historias»</p>
+    <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap" class="a" style="--d:.5"><span class="pill g">Del 5 al 9 de noviembre</span><span class="pill m">Expofuturo · Pereira</span><span class="pill w">Entrada libre</span></div>
+  </div>
+  <div class="poster a z" style="--d:.5;position:absolute;right:90px;top:70px;width:270px;transform:rotate(4deg)"><img data-z data-g="fer" src="img/i9.png" alt="Muy pronto nos veremos"></div>
+</section>
+
+<!-- 14 PIEZAS -->
+<section class="slide alt" data-t="Piezas publicitarias">
+  <div class="kicker a">Comunicación</div>
+  <h2 class="a" style="--d:.1">Piezas <em>publicitarias</em></h2>
+  <p class="lead a" style="--d:.2">Convocatoria de las actividades de REUNIR y sus instituciones aliadas dentro de la feria.</p>
+  <div class="row5" style="grid-template-columns:repeat(4,1fr);margin-top:22px">
+    <div class="a z" style="--d:.3"><a class="poster"><img data-z data-g="pz" src="img/i10.png" alt="El viaje del libro"></a><div class="cap">El viaje del libro · REUNIR</div></div>
+    <div class="a z" style="--d:.45"><a class="poster"><img data-z data-g="pz" src="img/i11.png" alt="Trazos exagerados"></a><div class="cap">Trazos exagerados · U. Católica de Pereira</div></div>
+    <div class="a z" style="--d:.6"><a class="poster"><img data-z data-g="pz" src="img/i12.png" alt="El amor en el libro"></a><div class="cap">El amor en el libro · U. Cooperativa</div></div>
+    <div class="a z" style="--d:.75"><a class="poster"><img data-z data-g="pz" src="img/i13.png" alt="Botellas de poesía"></a><div class="cap">Botellas de poesía · Areandina</div></div>
+  </div>
+</section>
+
+<!-- 15 STAND -->
+<section class="slide" data-t="Stand RUN">
+  <div class="kicker a">Presencia institucional</div>
+  <h2 class="a" style="--d:.1">Atención del stand por parte de la <em>RUN</em></h2>
+  <div class="two" style="grid-template-columns:.9fr 1.1fr;margin-top:10px;align-items:start">
+    <div class="a l" style="--d:.3">
+      <table class="tb"><thead><tr><th>Fecha</th><th>Jornada</th><th>Universidad</th></tr></thead><tbody>
+        <tr><td>Nov. 5</td><td>10 a. m. – 2:30 p. m.</td><td>U. Cooperativa de Colombia</td></tr>
+        <tr><td>Nov. 5</td><td>2:30 – 7:00 p. m.</td><td>U. Antonio Nariño</td></tr>
+        <tr><td>Nov. 6</td><td>10 a. m. – 2:30 p. m.</td><td>U. Católica</td></tr>
+        <tr><td>Nov. 6</td><td>2:30 – 7:00 p. m.</td><td>U. Libre</td></tr>
+        <tr><td>Nov. 7</td><td>10 a. m. – 2:30 p. m.</td><td>UNIMINUTO</td></tr>
+        <tr><td>Nov. 7</td><td>2:30 – 7:00 p. m.</td><td>Visión de las Américas</td></tr>
+        <tr><td>Nov. 8</td><td>10 a. m. – 2:30 p. m.</td><td>Comfamiliar</td></tr>
+        <tr><td>Nov. 8</td><td>2:30 – 7:00 p. m.</td><td>ESAP</td></tr>
+        <tr><td>Nov. 9</td><td>10 a. m. – 2:30 p. m.</td><td>SENA</td></tr>
+        <tr><td>Nov. 9</td><td>2:30 – 7:00 p. m.</td><td>UNISARC</td></tr>
+      </tbody></table>
+      <p class="cap" style="text-align:left">Turnos de atención del stand · <a href="#" data-zl="img/i15.png" style="color:var(--mag)">ver captura original</a></p>
+    </div>
+    <div class="gal" style="grid-template-columns:repeat(3,1fr);height:480px;margin:0">
+      <div class="frame a z" style="--d:.4;grid-row:span 2"><img data-z data-g="st" src="img/i14.png" alt="Stand RUN"></div>
+      <div class="frame a z" style="--d:.5"><img data-z data-g="st" src="img/i16.png" alt="Atención del stand"></div>
+      <div class="frame a z" style="--d:.6"><img data-z data-g="st" src="img/i17.png" alt="Visita de estudiantes"></div>
+      <div class="frame a z" style="--d:.7"><img data-z data-g="st" src="img/i18.png" alt="Stand universitario"></div>
+      <div class="frame a z" style="--d:.8"><img data-z data-g="st" src="img/i19.png" alt="Stand Visión de las Américas"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 PROGRAMACION -->
+<section class="slide alt" data-t="Programación">
+  <div class="kicker a">Programación</div>
+  <h2 class="a" style="--d:.1;font-size:38px">Talleres, encuentros y <em>lanzamientos</em></h2>
+  <div class="days a" style="--d:.2" id="days"></div>
+  <div class="prog">
+    <div class="poster a z" style="--d:.3" id="pp"><img id="ppi" data-z src="img/i20.png" alt="Programación"></div>
+    <div class="ev" id="ev"></div>
+  </div>
+</section>
+
+<!-- 17 GALERIA -->
+<section class="slide" data-t="Desarrollo de eventos">
+  <div class="kicker a">Desarrollo de eventos y lanzamientos</div>
+  <h2 class="a" style="--d:.1">Momentos <em>vividos</em></h2>
+  <div class="gal" id="gal">
+    <div class="frame a z" style="--d:.2"><img data-z data-g="ga" src="img/i24.png" alt="Lanzamiento El viaje del libro"></div>
+    <div class="frame a z" style="--d:.28"><img data-z data-g="ga" src="img/i25.png" alt="Conversatorio"></div>
+    <div class="frame a z" style="--d:.36"><img data-z data-g="ga" src="img/i26.png" alt="Lectura con estudiantes"></div>
+    <div class="frame a z" style="--d:.44"><img data-z data-g="ga" src="img/i27.png" alt="Público"></div>
+    <div class="frame a z" style="--d:.52"><img data-z data-g="ga" src="img/i28.png" alt="Taller con estudiantes"></div>
+    <div class="frame a z" style="--d:.6"><img data-z data-g="ga" src="img/i29.png" alt="Visita de colegios"></div>
+    <div class="frame a z" style="--d:.68"><img data-z data-g="ga" src="img/i30.png" alt="Auditorio"></div>
+    <div class="frame a z" style="--d:.76"><img data-z data-g="ga" src="img/i31.png" alt="Conversatorio"></div>
+    <div class="frame a z" style="--d:.84"><img data-z data-g="ga" src="img/i32.png" alt="Equipo Areandina"></div>
+    <div class="frame a z" style="--d:.92"><img data-z data-g="ga" src="img/i33.png" alt="Asistentes"></div>
+  </div>
+</section>
+
+<!-- 18 RESULTADOS -->
+<section class="slide alt" data-t="Resultados REUNIR">
+  <div class="kicker a">Resultados · 8 actividades</div>
+  <h2 class="a" style="--d:.1">Asistentes <em>REUNIR</em> por institución</h2>
+  <div class="bars">
+    <div class="bar a" style="--d:.2;--w:100%"><span>Universidad Católica de Pereira</span><div class="tr"><div class="fl" style="--d:.2"></div></div><span class="vv"><span class="count" data-to="428">0</span></span></div>
+    <div class="bar a" style="--d:.35;--w:12.2%"><span>Universidad Cooperativa de Colombia</span><div class="tr"><div class="fl" style="--d:.35"></div></div><span class="vv"><span class="count" data-to="52">0</span></span></div>
+    <div class="bar a" style="--d:.5;--w:8.2%"><span>Fundación Universitaria del Área Andina</span><div class="tr"><div class="fl" style="--d:.5"></div></div><span class="vv"><span class="count" data-to="35">0</span></span></div>
+    <div class="bar a" style="--d:.65;--w:10.8%"><span>Universidad Libre de Pereira</span><div class="tr"><div class="fl" style="--d:.65"></div></div><span class="vv"><span class="count" data-to="46">0</span></span></div>
+  </div>
+  <div class="tot a" style="--d:.9">
+    <div class="card" style="display:flex;align-items:center;gap:22px;padding:18px 34px"><div class="counter" style="font-size:72px"><span class="count" data-to="561">0</span></div><div><h3 style="font-size:22px">Total de asistentes</h3><p>de las 8 actividades REUNIR en la feria.</p></div></div>
+  </div>
+</section>
+
+<!-- 19 FERIA CIFRAS -->
+<section class="slide" data-t="Resultados de la feria">
+  <div class="kicker a">Feria Paisaje, Café y Libro · con la Cámara de Comercio</div>
+  <h2 class="a" style="--d:.1">Juntos logramos <em>reunir</em></h2>
+  <p class="lead a" style="--d:.2;font-size:17px;max-width:960px">Estos datos fueron <b>suministrados por la propia Cámara de Comercio de Pereira</b>, a partir de lo vivido en la Feria del Libro.</p>
+  <div class="stats" style="margin-top:16px">
+    <div class="card stat a z" style="--d:.2"><div class="counter">+<span class="count" data-to="45000" data-sep="1">0</span></div><h3>asistentes</h3></div>
+    <div class="card stat a z" style="--d:.35"><div class="counter">$<span class="count" data-to="1000" data-sep="1">0</span> M+</div><h3>en ventas</h3></div>
+    <div class="card stat a z" style="--d:.5"><div class="counter"><span class="count" data-to="189">0</span></div><h3>expositores vinculados</h3></div>
+    <div class="card stat a z" style="--d:.65"><div class="counter"><span class="count" data-to="11">0</span></div><h3>sectores de nuestra economía conectados</h3></div>
+    <div class="card stat a z" style="--d:.8"><div class="counter">+<span class="count" data-to="6000" data-sep="1">0</span></div><h3>estudiantes de colegios públicos y privados</h3></div>
+    <div class="card stat a z" style="--d:.95;display:grid;place-items:center"><p style="font-family:var(--head);font-size:24px;color:var(--dgreen);line-height:1.25">Estas cifras demuestran que la <b style="color:var(--mag)">cultura transforma.</b></p></div>
+  </div>
+<div class="a" style="--d:1.1;margin-top:16px;display:flex;align-items:center;gap:12px"><span class="pill g">Fuente</span><span style="font-size:15px;color:var(--soft)">Cámara de Comercio de Pereira · Feria Paisaje, Café y Libro 2026</span></div>
+</section>
+
+<!-- 20 ILL -->
+<section class="slide alt" data-t="Préstamo interbibliotecario">
+  <div class="two" style="grid-template-columns:390px 1fr;height:100%;align-items:center;gap:30px">
+    <div>
+      <div class="kicker a">Sistema de préstamo interbibliotecario</div>
+      <h2 class="a" style="--d:.1;font-size:44px">El <em>viaje del libro</em></h2>
+      <p class="lead a" style="--d:.25;font-size:16px">Un sistema para gestionar solicitudes, seguimiento y control de préstamos entre las bibliotecas de la Red REUNIR.</p>
+      <div class="trip a" style="--d:.4"><span>🏛️</span><span>🏛️</span><span>🏛️</span><b class="bk">📖</b></div>
+      <div class="card a" style="--d:.5;padding:12px 16px"><p>Formato diseñado por <b>Alejandro Labrada Jiménez</b>, Analista de Biblioteca Areandina, en tiempo récord: <b>un mes</b>, con la revisión de los integrantes de REUNIR.</p></div>
+      <div class="chips a" style="--d:.6;margin-top:12px"><span class="chip">📧 Gmail</span><span class="chip">📅 Calendar</span><span class="chip">📝 Formularios</span><span class="chip">⚙️ Apps Script</span><span class="chip">🔎 Trazabilidad</span><span class="chip">✅ Validaciones</span></div>
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap" class="a"><button class="btn" id="bigv" style="border:0;cursor:pointer">Ampliar presentación</button><a class="btn" style="background:#fff;color:var(--mag);box-shadow:none;border:2px solid var(--pinkl)" href="https://bibliotecas-areandina.github.io/reunir-ill-system/presentacion/" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a></div>
+    </div>
+    <div class="a r" style="--d:.4">
+      <div class="browser">
+        <div class="bt"><i></i><i></i><i></i><span>bibliotecas-areandina.github.io/reunir-ill-system/presentacion</span></div>
+        <div class="bv"><img class="bf" src="img/i34.png" alt="Presentación El viaje del libro"><iframe id="ill" title="Presentación El viaje del libro" allow="fullscreen"></iframe></div>
+      </div>
+      <p class="cap">Presentación usada en el lanzamiento · 9 de noviembre, 3:00 p. m. · Salón Pueblo Rico, Expofuturo<br>Navega con las flechas dentro del recuadro</p>
+    </div>
+  </div>
+</section>
+
+<!-- 21a CONFORMACION -->
+<section class="slide" data-t="Conformación de equipos">
+  <div class="kicker a">Organización de la red</div>
+  <h2 class="a" style="--d:.1;font-size:40px">Conformación de <em>equipos</em></h2>
+  <p class="lead a" style="--d:.2;font-size:16px">Se realiza la división de los equipos de trabajo en tres apartados.</p>
+  <div class="eqs"><div class="card eq a z" style="--d:0.25"><div class="eh"><span>🎓</span><h3>Académico</h3><i>3</i></div><div class="mem a z" style="--d:0.5"><div class="av ">Y</div><div><b>Yudi Mayerly Ariza López</b><small>Universidad Católica de Pereira</small></div></div><div class="mem a z" style="--d:0.6"><div class="av ">N</div><div><b>Nelly Herrera Vargas</b><small>Fundación Universitaria del Área Andina</small></div></div><div class="mem a z" style="--d:0.7"><div class="av ">A</div><div><b>Adriana Patricia Oyuela López</b><small>Universidad Libre</small></div></div></div><div class="card eq a z" style="--d:0.4"><div class="eh"><span>💻</span><h3>Tecnológico</h3><i>2</i></div><div class="mem a z" style="--d:0.65"><div class="av g">J</div><div><b>Juan Camilo Combat Pérez</b><small>Biblioteca Pública Bilingüe del Colombo Americano</small></div></div><div class="mem a z" style="--d:0.75"><div class="av g">Y</div><div><b>Yeimi Katherin Sánchez</b><small>CDIM Municipal · ESAP</small></div></div></div><div class="card eq a z" style="--d:0.55"><div class="eh"><span>🎭</span><h3>Cultural</h3><i>4</i></div><div class="mem a z" style="--d:0.8"><div class="av ">D</div><div><b>Daniela Pulgarín Franco</b><small>SENA · Centro de Comercio y de Servicios</small></div></div><div class="mem a z" style="--d:0.9"><div class="av ">P</div><div><b>Paula Andrea Montoya Aguado</b><small>SENA Dosquebradas</small></div></div><div class="mem a z" style="--d:1"><div class="av ">B</div><div><b>Beatriz Gómez Orozco</b><small>ESAP CDIM Territorial Quindío</small></div></div><div class="mem a z" style="--d:1.1"><div class="av ">C</div><div><b>Carmenza Inés Rendón Echeverry</b><small>Fundación Universitaria Comfamiliar Risaralda</small></div></div></div></div>
+</section>
+
+<!-- 21b EQUIPO -->
+<section class="slide alt" data-t="Equipo REUNIR 2026">
+  <div class="two" style="grid-template-columns:.9fr 1.1fr;height:100%;align-items:center;gap:34px">
+    <div>
+      <div class="kicker a">Las personas detrás del informe</div>
+      <h2 class="a" style="--d:.1;font-size:46px">Equipo <em>REUNIR 2026</em></h2>
+      <p class="lead a" style="--d:.25;font-size:17px;margin-top:10px">Bibliotecarios y bibliotecarias de las instituciones de la red que hicieron posible cada encuentro, foro y proyecto de este año.</p>
+      <div class="team">
+        <div class="card a l" style="--d:.4"><div class="av g">N</div><div><h3>Nelly Herrera Vargas</h3><p>Coordinación de Red de Bibliotecas · desde el 21 de mayo</p></div></div>
+        <div class="card a l" style="--d:.55"><div class="av">Y</div><div><h3>Yudi Mayerly Ariza</h3><p>Coordinación de la mesa · febrero – abril 2026</p></div></div>
+        <div class="card a l" style="--d:.7"><div class="av g">A</div><div><h3>Alejandro Labrada Jiménez</h3><p>Analista Biblioteca Areandina · diseño del sistema “El viaje del libro”</p></div></div>
+      </div>
+    </div>
+    <div class="polas" style="height:520px">
+      <div class="pola a z" style="--d:.4;--r:-3deg;left:10px;top:10px"><img data-z data-g="eq" src="img/n8.png" width="470" height="330" style="object-fit:cover" alt="Equipo REUNIR"></div>
+      <div class="pola a z" style="--d:.65;--r:4deg;left:160px;top:280px"><img data-z data-g="eq" src="img/n12.png" width="400" height="265" style="object-fit:cover" alt="Equipo REUNIR en biblioteca"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 CIERRE -->
+<section class="slide" data-t="Gracias">
+  <div style="text-align:center;padding-top:34px">
+    <div class="big-logo a z" style="width:250px;height:73px;overflow:hidden;position:relative;margin:0 auto 20px"><img src="img/logo.jpeg" style="position:absolute;left:-5px;top:-5px;width:calc(100% + 10px);height:calc(100% + 10px)" alt="REUNIR"></div>
+    <div class="kicker a" style="--d:.2">Red de Unidades de Información de Risaralda y Eje Cafetero</div>
+    <h1 class="a" style="--d:.3;font-size:80px;margin:12px 0">¡Gracias por <em>reunirnos</em>!</h1>
+    <p class="lead a" style="--d:.45">Compartir conocimiento, conectar comunidades y hacer que un libro pueda viajar lejos.</p>
+    <div class="endk">
+      <div class="card a z" style="--d:.55"><div class="counter"><span class="count" data-to="24">0</span></div><h3>asistentes al III Foro de Gamificación</h3></div>
+      <div class="card a z" style="--d:.65"><div class="counter"><span class="count" data-to="8">0</span></div><h3>actividades en la Feria del Libro</h3></div>
+      <div class="card a z" style="--d:.75"><div class="counter"><span class="count" data-to="561">0</span></div><h3>asistentes REUNIR en la feria</h3></div>
+      <div class="card a z" style="--d:.85"><div class="counter"><span class="count" data-to="1">0</span></div><h3>mes: tiempo récord para diseñar el sistema de préstamo</h3></div>
+    </div>
+  </div>
+</section>
+
+<div class="brand"><div class="logo"><img src="img/logo.jpeg" alt=""></div><span id="sect">Informe de gestión 2026</span></div>
+<div id="nav"><div id="dots"></div><button class="nb" id="pv" aria-label="Anterior">‹</button><button class="nb" id="nx" aria-label="Siguiente">›</button><a class="nb" id="pdf" href="Informe-REUNIR-2026.pdf" target="_blank" title="Descargar PDF" style="font-size:12px;font-weight:700;display:grid;place-items:center;text-decoration:none;font-family:var(--head)">PDF</a><button class="nb" id="fs" aria-label="Pantalla completa" style="font-size:15px">⛶</button></div>
+</div></div>
+<div id="vm"><button id="vmc">✕</button><iframe title="Presentación El viaje del libro" allow="fullscreen"></iframe></div>
+<div id="lb"><button id="lbp">‹</button><img alt=""><button id="lbn">›</button></div>
+
+<script>
+(function(){
+var qs=function(s,r){return (r||document).querySelector(s)},qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var stage=qs('#stage'),slides=qa('.slide'),N=slides.length,cur=-1,isPrint=/[?&]print/.test(location.search);
+if(isPrint)document.body.classList.add('print');
+/* scale */
+function fit(){if(isPrint)return;var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();
+/* petals */
+
+/* dots */
+var dots=qs('#dots');slides.forEach(function(s,i){var d=document.createElement('i');d.title=s.dataset.t;d.onclick=function(){go(i)};dots.appendChild(d)});
+/* counters */
+function fmt(n,sep){return sep?n.toLocaleString('es-CO'):String(n)}
+function runCounts(sl){qa('.count',sl).forEach(function(c){var to=+c.dataset.to,sep=c.dataset.sep;if(isPrint){c.textContent=fmt(to,sep);return}
+  var t0=null;c.textContent='0';(function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0-400)/1600);if(k<0){requestAnimationFrame(st);return}k=1-Math.pow(1-k,3);c.textContent=fmt(Math.round(to*k),sep);if(k<1)requestAnimationFrame(st)})(performance.now())})}
+/* go */
+var tm=null;function stopAuto(){if(tm){clearInterval(tm);tm=null}}
+function go(n){n=Math.max(0,Math.min(N-1,n));if(n===cur)return;stopAuto();if(cur>=0)slides[cur].classList.remove('on');cur=n;var sl=slides[n];sl.classList.add('on');
+  qa('#dots i').forEach(function(d,i){d.classList.toggle('on',i===n)});
+  qs('#bar').style.width=((n+1)/N*100)+'%';qs('#num').textContent=(n+1)+' / '+N;qs('#sect').textContent=sl.dataset.t;
+  history.replaceState(null,'','#'+(n+1));runCounts(sl);if(sl.onshow)sl.onshow()}
+qs('#nx').onclick=function(){go(cur+1)};qs('#pv').onclick=function(){go(cur-1)};
+qs('#fs').onclick=function(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+addEventListener('keydown',function(e){if(qs('#vm').classList.contains('on')){if(e.key==='Escape')qs('#vmc').click();return}if(qs('#lb').classList.contains('on')){if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')lbStep(1);if(e.key==='ArrowLeft')lbStep(-1);return}
+  if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){go(cur-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);else if(e.key==='f'||e.key==='F')qs('#fs').click()});
+var tx=null;addEventListener('touchstart',function(e){tx=e.touches[0].clientX});addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));tx=null});
+qa('[data-go]').forEach(function(el){el.onclick=function(){go(+el.dataset.go)}});
+/* lightbox */
+var lb=qs('#lb'),lbi=qs('#lb img'),grp=[],gi=0;
+function openLB(img){grp=qa('img[data-z]').filter(function(i){return i.dataset.g&&i.dataset.g===img.dataset.g&&i.closest('.slide')===img.closest('.slide')});if(!grp.length)grp=[img];gi=grp.indexOf(img);if(gi<0)gi=0;lbi.src=grp[gi].src;lb.classList.add('on');qs('#lbp').style.display=qs('#lbn').style.display=grp.length>1?'block':'none'}
+function closeLB(){lb.classList.remove('on')}
+function lbStep(d){gi=(gi+d+grp.length)%grp.length;lbi.src=grp[gi].src}
+document.addEventListener('click',function(e){var t=e.target;if(t.matches&&t.matches('img[data-z]')){openLB(t)}
+  else if(t.dataset&&t.dataset.zl){e.preventDefault();grp=[];lbi.src=t.dataset.zl;lb.classList.add('on');qs('#lbp').style.display=qs('#lbn').style.display='none'}});
+lb.onclick=function(e){if(e.target===lb||e.target===lbi)closeLB()};qs('#lbp').onclick=function(e){e.stopPropagation();lbStep(-1)};qs('#lbn').onclick=function(e){e.stopPropagation();lbStep(1)};
+
+/* rings */
+var R=[
+ {n:'Solución integral de préstamo interbibliotecario',p:[95,100],t:['Se diseñó el formato por parte del Analista de Biblioteca Areandina, Alejandro Labrada Jiménez, en tiempo récord de un mes y se fortaleció con la revisión del equipo REUNIR.','Se identificó el flujo y se conectó todo en una consola de Apps Script, con trazabilidad, usando Gmail, Calendar y formularios.']},
+ {n:'Jornadas de formación conjunta con otras redes',p:[30,70],t:['Dificultades para generar capacitaciones y ofrecerlas en la programación que se deseaba tener.','Jornadas con Manizales, UCC y Libre, y con las redes que invitaron a formación: REUNIR, Cognos y Publiciencia. Se suman los enlaces de formación de proveedores.']},
+ {n:'Participación en la Feria del Libro de Pereira',p:[70,100],t:['El terremoto del pasado 10 de agosto cambió la dinámica de la Feria y obligó a reprogramarla.','Se logró desarrollar del 5 al 9 de noviembre de 2026: 8 actividades de las diferentes instituciones, con lanzamientos de libros y conversatorios, y 561 asistentes.']},
+ {n:'III Foro de Bibliotecas REUNIR (gamificación)',p:[70,100],t:['El terremoto del pasado 10 de agosto cambió la dinámica y obligó a reprogramar el foro.','Se realizó la reprogramación del tercer foro de REUNIR en el tema de Gamificación, el 7 de octubre de 2026.']},
+ {n:'Diagnóstico de recursos y capacidades bibliotecarias – 2025',p:[10,10],t:['Avance inicial del diagnóstico.','No se logró más avance de este diagnóstico.']}
+];
+var rg=qs('#rings'),per=0;
+R.forEach(function(r,i){var c=document.createElement('div');c.className='card ring a z';c.style.setProperty('--d',(.35+i*.12));
+ c.innerHTML='<svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><div class="pc"><b><span>0</span>%</b></div><h3>'+r.n+'</h3><p></p><div class="dl"><div class="dr"><span>Jun</span><div class="tk"><u style="--w:'+r.p[0]+'%"></u></div><b>'+r.p[0]+'%</b></div><div class="dr n"><span>Nov</span><div class="tk"><u style="--w:'+r.p[1]+'%"></u></div><b>'+r.p[1]+'%</b></div><div class="dp'+(r.p[1]>r.p[0]?'':' z')+'">'+(r.p[1]>r.p[0]?'▲ +'+(r.p[1]-r.p[0])+' pts':'sin cambio')+'</div></div>';rg.appendChild(c)});
+function setRings(first){qa('.ring',rg).forEach(function(c,i){var v=R[i].p[per],fg=qs('.fg',c);fg.style.strokeDashoffset=(326.7*(1-v/100)).toFixed(1);fg.style.stroke=v>=100?'var(--pink)':(v>=50?'#8cc63f':(v>=30?'#b7d98a':'#c9dfae'));
+  var s=qs('.pc span',c),from=+s.textContent,t0=null;if(isPrint){s.textContent=v;qs('p',c).textContent=R[i].t[per];return}(function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1200);s.textContent=Math.round(from+(v-from)*k);if(k<1)requestAnimationFrame(st)})(performance.now());
+  qs('p',c).textContent=R[i].t[per]})}
+slides[3].onshow=function(){per=0;qa('#tog button').forEach(function(b){b.classList.toggle('on',b.dataset.p==='0')});qa('.ring .fg',rg).forEach(function(f){f.style.transition='none';f.style.strokeDashoffset=326.7;f.getBoundingClientRect();f.style.transition=''});qa('.ring .pc span',rg).forEach(function(s){s.textContent=0});setTimeout(setRings,600)};
+qa('#tog button').forEach(function(b){b.onclick=function(){per=+b.dataset.p;qa('#tog button').forEach(function(x){x.classList.toggle('on',x===b)});setRings()}});
+if(isPrint){per=1;setRings();qa('.ring .fg',rg).forEach(function(f){f.style.transition='none'});qa('.ring .pc span',rg).forEach(function(s,i){s.textContent=R[i].p[1]})}
+
+/* ambient */
+var AMB={0:'r',1:'r',2:'r',3:'r',4:'r',5:'r',6:'g',7:'g',8:'g',9:'g',10:'g',11:'g',12:'g',13:'g',14:'f',15:'f',16:'f',17:'f',18:'f',19:'f',20:'f',21:'b',22:'r',23:'r',24:'r'};
+var EM={r:['🔗','🤝','📚','💡','🌿'],g:['🎮','🧩','⭐','🎲','🏆','🕹️'],f:['📚','☕','🍃','📖','🌿','☕'],b:['📖','📚','📦','✉️','🏛️']};
+slides.forEach(function(s,i){var c=document.createElement('div');c.className='amb';var l=EM[AMB[i]]||EM.r;for(var k=0;k<9;k++){var p=document.createElement('span');p.textContent=l[k%l.length];p.style.left=(4+Math.random()*92)+'%';p.style.fontSize=(22+Math.random()*22)+'px';p.style.animationDuration=(16+Math.random()*14)+'s';p.style.animationDelay=(-Math.random()*26)+'s';p.style.setProperty('--rot',(Math.random()*120-60)+'deg');c.appendChild(p)}s.insertBefore(c,s.firstChild)});
+
+/* plan: gantt */
+var P=[
+ {n:'Solución integral de préstamo interbibliotecario',d:'Mayo – julio',b:[[2,5]],o:'Diseñar e implementar un sistema automatizado para gestionar el préstamo interbibliotecario, optimizando procesos, garantizando trazabilidad y mejorando la experiencia de los usuarios.',i:'Número de actividades o entregables ejecutados / número total de actividades o entregables programados.'},
+ {n:'Jornadas de formación conjunta con Asouniesca, Rebime y Embies',d:'Abril – mayo / agosto – noviembre',b:[[1,3],[5,9]],o:'Fortalecer las competencias del personal bibliotecario y la comunidad académica mediante un programa articulado de formación.',i:'Número de actividades ejecutadas / número total de actividades programadas.'},
+ {n:'Participación en la Feria del Libro de Pereira',d:'Octubre (programada)',b:[[7,8]],o:'Participar activamente en la programación de la Feria del Libro de Pereira, promoviendo la cultura, la lectura y el intercambio de saberes.',i:'Número de actividades ejecutadas / número total de actividades programadas.'},
+ {n:'III Foro de Bibliotecas REUNIR (gamificación)',d:'Agosto (programado)',b:[[5,6]],o:'Fortalecer el intercambio de conocimientos y buenas prácticas entre las bibliotecas de la red, con un foro que incorpore estrategias de gamificación.',i:'Foro realizado / foro programado.'},
+ {n:'Diagnóstico de recursos y capacidades bibliotecarias – 2025',d:'Junio – julio',b:[[3,5]],o:'Realizar un diagnóstico integral de los recursos y capacidades bibliotecarias para identificar fortalezas, necesidades y oportunidades de mejora.',i:'Diagnósticos realizados por institución / diagnóstico planteado.'}
+];
+var gr=qs('#gantt'),gd=qs('#gdet'),pi=0;
+P.forEach(function(p,k){var r=document.createElement('div');r.className='gr';r.innerHTML='<div class="gl"><i>'+(k+1)+'</i><span>'+p.n+'</span></div><div class="gt">'+p.b.map(function(x){return '<u style="grid-column:'+x[0]+'/'+x[1]+';--d:'+(k*.12)+'"></u>'}).join('')+'</div>';r.onclick=function(){stopAuto();selP(k)};gr.appendChild(r)});
+function selP(k){pi=k;qa('.gr',gr).forEach(function(r,j){r.classList.toggle('on',j===k)});var p=P[k];gd.classList.remove('sw');void gd.offsetWidth;gd.classList.add('sw');
+ gd.innerHTML='<div><small>Actividad '+(k+1)+'</small><h3>'+p.n+'</h3><span class="pill g">📅 '+p.d+'</span></div><div><small>Objetivo</small><p>'+p.o+'</p></div><div><small>Indicador de cumplimiento</small><p>'+p.i+'</p></div>'}
+selP(0);slides[2].onshow=function(){selP(0);tm=setInterval(function(){selP((pi+1)%P.length)},4500)};
+
+/* foro: niveles */
+var Q=[
+ ['🎤','Apertura','Bienvenida','','Recepción, registro y presentación del evento para contextualizar la importancia de la gamificación en la educación.'],
+ ['⚖️','Ética y moral','Gamificar desde la ética y la moral','Mauricio Alexander Moreno Cano','Conferencia inaugural sobre el uso responsable del juego, la motivación y las herramientas pedagógicas.'],
+ ['🧩','Taller','Taller con Tech Learning','Lisandro Navarro','Estrategias y herramientas para diseñar actividades de aprendizaje más dinámicas y participativas.'],
+ ['🛍️','Stands','Visita a los stands de proveedores','','Espacio para explorar materiales y recursos físicos educativos e intercambiar ideas entre asistentes.'],
+ ['🎮','Gameproof','Programa tu propia aventura','Kadier Torres Molina','Recorridos, retos y actividades interactivas diseñadas con Gameproof.'],
+ ['🏆','eXeLearning','Aprendizaje interactivo','Jorge Mario Medina','Juegos y recursos educativos con eXeLearning, y cierre del evento con los principales aprendizajes.']
+];
+var pth=qs('#path'),qd=qs('#qd'),qi=0;
+Q.forEach(function(q,k){var b=document.createElement('button');b.className='nd';b.innerHTML='<span class="ni">'+q[0]+'</span><small>'+q[1]+'</small>';b.onclick=function(){stopAuto();selQ(k)};pth.appendChild(b)});
+function selQ(k){qi=k;qa('.nd',pth).forEach(function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('done',j<k)});
+ qs('#plf').style.width=(k/(Q.length-1)*100)+'%';qs('#xpf').style.width=((k+1)/Q.length*100)+'%';qs('#xpl').textContent='Nivel '+(k+1)+'/'+Q.length;
+ var q=Q[k];qd.classList.remove('sw');void qd.offsetWidth;qd.classList.add('sw');
+ qd.innerHTML='<div class="bg">'+q[0]+'</div><div><small>Nivel '+(k+1)+'</small><h3>'+q[2]+'</h3>'+(q[3]?'<div class="who">🎤 '+q[3]+'</div>':'')+'<p>'+q[4]+'</p></div>'}
+selQ(0);slides[10].onshow=function(){selQ(0);tm=setInterval(function(){selQ((qi+1)%Q.length)},4500)};
+
+/* capacitaciones por mes */
+var M=[
+ {m:'Abril',u:'Universidad Católica de Pereira',t:'Capacitación en Inteligencia Artificial',im:['n7','n8']},
+ {m:'Mayo',u:'Fundación Universitaria del Área Andina',t:'Experiencia en Apropia (apropiación de la Inteligencia Artificial) desde las bibliotecas de la Fundación Universitaria del Área Andina, abordaje desde la biblioteca digital · Alejandro Labrada Jiménez, Analista de Biblioteca',im:['n9','n10']},
+ {m:'Junio',u:'Universidad Tecnológica de Pereira',t:'Construcción de un CRIS: optimizando el repositorio institucional con DSpace, perfiles ORCID, OpenAlex y Google Scholar · Experto Nelson Mauricio Cantor',im:['n11','n12']},
+ {m:'Julio',u:'SENA Centro',t:'Uso de herramientas de IA generativa en el ámbito académico',im:['n13']}
+];
+var mes=qs('#mes'),cap=qs('#cap');
+M.forEach(function(x,k){var b=document.createElement('button');b.innerHTML=x.m.slice(0,3)+'<b>'+(k+4)+'</b>';b.title=x.m;b.onclick=function(){stopAuto();selM(k)};mes.appendChild(b)});
+var mi=0;
+function selM(k){mi=k;qa('button',mes).forEach(function(b,j){b.classList.toggle('on',j===k)});var x=M[k];
+ cap.innerHTML='<div class="ct"><small>Mes de '+x.m+' · '+x.u+'</small><h3>'+x.t+'</h3></div>'+x.im.map(function(n,q){return '<div class="frame'+(x.im.length===1?' full':'')+'"><img data-z data-g="cap'+k+'" src="img/'+n+'.png" alt="'+x.m+'"></div>'}).join('')}
+selM(0);slides[5].onshow=function(){selM(0);tm=setInterval(function(){selM((mi+1)%M.length)},5000)};
+
+/* viaje del libro: presentación embebida */
+var ILL='https://bibliotecas-areandina.github.io/reunir-ill-system/presentacion/#1',ill=qs('#ill'),vm=qs('#vm');
+slides[21].onshow=function(){if(!ill.getAttribute('src'))ill.src=ILL};
+qs('#bigv').onclick=function(){qs('iframe',vm).src=ILL;vm.classList.add('on')};
+qs('#vmc').onclick=function(){vm.classList.remove('on');qs('iframe',vm).src='about:blank'};
+if(isPrint){selQ(5);selP(0);cap.style.gridTemplateColumns='repeat(4,1fr)';cap.innerHTML=M.map(function(x){return '<div class="ct" style="grid-column:span 2;padding:8px 14px"><small>'+x.m+' · '+x.u+'</small><h3 style="font-size:13px">'+x.t.split(' · ')[0].slice(0,110)+'</h3></div>'+x.im.map(function(n){return '<div class="frame" style="height:96px;grid-column:span '+(x.im.length===1?2:1)+'"><img src="img/'+n+'.png"></div>'}).join('')}).join('');}
+
+
+/* programacion */
+var D=[
+ {l:'Jue',d:'5',img:'img/i20.png',e:[['Taller','Posthumano, transhumano y menos que humano: ética de la inteligencia artificial','Elkin Andrés Heredia Ríos · U. Católica de Pereira · Salón Belén de Umbría · 9:00 a. m.'],['Encuentro','Botellas de poesía: una experiencia para la infancia','Katherine Bermúdez Corrales y Mauricio Moreno Cano · Areandina · Salón La Celia · 10:00 a. m.']]},
+ {l:'Vie',d:'6',img:'img/i21.png',e:[['Lanzamiento de libro','Paternidad en construcción: la experiencia de hombres adolescentes','María del Pilar Gómez González · Areandina · Salón La Celia · 9:00 a. m.'],['Taller','Trazos exagerados: la caricatura como espacio de expresión','Juan David Atuesta · U. Católica de Pereira · Salón Mistrató · 11:00 a. m.'],['Conversatorio y presentación del libro','Disputas por las memorias sociales del conflicto armado en la región cafetera','Luis Adolfo Martínez · U. Católica de Pereira · Salón La Celia · 6:00 p. m.']]},
+ {l:'Sáb',d:'7',img:'img/i22.png',e:[['Conversatorio','Acerca del amor en el libro «El amor en los tiempos del cólera» de Gabriel García Márquez','Gleiber Sepúlveda y Cristian Cárdenas · U. Cooperativa · Salón La Celia · 2:00 p. m.'],['Lanzamiento de libro','Incidencia de las redes sociales en el sistema democrático participativo: estudio de caso del plebiscito por la paz colombiana','Natalia Escobar · Universidad Libre · 2:00 p. m.']]},
+ {l:'Lun',d:'9',img:'img/i23.png',e:[['Taller','Procesos de enseñanza y aprendizaje en la arquitectura: reflexiones desde Latinoamérica','Pável Sánchez y Diana Carolina Vargas · U. Católica de Pereira · Salón La Celia · 10:00 a. m.'],['Lanzamiento','El viaje del libro: Servicio de Préstamo Interbibliotecario para Risaralda y el Eje Cafetero','REUNIR – Red de Bibliotecas · Salón Pueblo Rico · 3:00 p. m.'],['Presentación de danza','Al ritmo del amor','Grupo de danza Folclórico BEDA · U. Católica de Pereira · Carpa Plazoleta · 3:00 p. m.']]}
+];
+var days=qs('#days'),ev=qs('#ev'),ppi=qs('#ppi');
+D.forEach(function(x,i){var b=document.createElement('button');b.innerHTML=x.l+'<b>'+x.d+'</b>';b.onclick=function(){day(i)};days.appendChild(b)});
+function day(i){qa('button',days).forEach(function(b,j){b.classList.toggle('on',i===j)});var x=D[i];ppi.src=x.img;ev.style.animation='none';void ev.offsetWidth;ev.style.animation='';
+ ev.innerHTML=x.e.map(function(e){return '<div class="card"><div class="ty">'+e[0]+'</div><h3>'+e[1]+'</h3><p>'+e[2]+'</p></div>'}).join('')}
+day(0);
+if(isPrint){var br=qs('.brand');slides.forEach(function(s){var c=br.cloneNode(true);c.id='';qs('#sect',c)&&(qs('#sect',c).id='',qs('span',c).textContent=s.dataset.t);s.appendChild(c)});br.style.display='none';qa('.a').forEach(function(e){e.classList.add('on')});slides.forEach(function(s){s.classList.add('on')});qa('.slide').forEach(function(s){runCounts(s)})}
+else{var h=parseInt(location.hash.slice(1),10);go(isNaN(h)?0:h-1)}
+})();
+</script>
+</body>
+</html>
