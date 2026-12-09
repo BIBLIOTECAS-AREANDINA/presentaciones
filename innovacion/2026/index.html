@@ -131,6 +131,7 @@ ul.tick.m li::before{background:var(--mag)}
 .sb.m.on{background:var(--mag)}.sb.o.on{background:var(--org)}
 .dark .sb{background:#2d3c4e;color:#fff;box-shadow:none}.dark .sb.on{background:var(--lime)}
 .t8 .sb{font-size:13px;padding:8px 13px}
+.ff .colp .card,.ff .cold .card{transition:opacity .35s,transform .35s}.ff.f-prod .cold .card,.ff.f-dev .colp .card{opacity:.25;transform:scale(.98)}.ff.f-prod .colp .card,.ff.f-dev .cold .card{transform:scale(1.015);box-shadow:0 14px 40px rgba(34,47,62,.25)}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .pv{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}
 .pv.full{grid-template-columns:1fr}
@@ -182,32 +183,27 @@ ul.tick.m li::before{background:var(--mag)}
   <span class="tag pop" style="--d:.9s">Del 1 de enero al 10 de diciembre de 2026 · datos al 7 dic</span>
 </section>
 
-<!-- 2 PILARES (interactivo) -->
-<section class="slide sw" data-t="Pilares">
+<!-- 2 FUNCIONAMIENTO Y DESARROLLO -->
+<section class="slide ff" data-t="Producción y desarrollo">
   <div class="kicker a">BiblioNova integra lo que antes iba por separado</div>
-  <h2 class="a" style="--d:.1s;font-size:40px;margin-bottom:14px">Tres pilares, <em>nueve iniciativas</em></h2>
-  <div class="tabs a" style="--d:.25s"><button class="sb on" data-p="p1">1 · Experiencia de usuario</button><button class="sb m" data-p="p2">2 · Gestión institucional</button><button class="sb o" data-p="p3">3 · Academia</button></div>
-  <div class="pv" style="grid-template-columns:1fr 330px">
-    <div class="a" style="--d:.4s">
-      <div class="pane on" data-p="p1"><p class="lead" style="font-size:18px;margin-bottom:14px">La atención de siempre de una biblioteca, ahora en digital y a cualquier hora.</p>
-        <div class="pill"><b>BiblioClick</b>Portal de recursos por facultad y programa<span class="s">En operación</span></div>
-        <div class="pill"><b>Intellectus</b>Suite de 8 agentes de IA<span class="s">En operación</span></div>
-        <div class="pill"><b>Experiencias de aprendizaje</b>ApropIA y cursos en línea<span class="s">En operación</span></div>
-        <div class="pill"><b>Librín</b>Asistente virtual de la biblioteca<span class="s d">En desarrollo</span></div></div>
-      <div class="pane" data-p="p2"><p class="lead" style="font-size:18px;margin-bottom:14px">Procesos y datos de la biblioteca, resueltos con herramientas propias.</p>
-        <div class="pill"><b>Tablero SROI</b>Costos por recurso y año, 2020–2026<span class="s">En operación</span></div>
-        <div class="pill"><b>Automatización de solicitudes</b>Reservas, marketing, acreditación<span class="s">En desarrollo</span></div>
-        <div class="pill"><b>Tablero estadístico</b>Indicadores de gestión<span class="s d">En desarrollo</span></div></div>
-      <div class="pane" data-p="p3"><p class="lead" style="font-size:18px;margin-bottom:14px">Apoyo a la investigación y a la construcción de colecciones con criterio.</p>
-        <div class="pill"><b>Colecciones con Sentido</b>Informe consultable y mesas curriculares<span class="s">En operación</span></div>
-        <div class="pill"><b>CINAR</b>Portal para quien investiga<span class="s">En operación</span></div></div>
-    </div>
-    <div class="a" style="--d:.55s"><div class="grid" style="gap:14px">
-      <div class="card" style="padding:16px 22px"><div class="num"><span class="count" data-to="9">0</span><small>iniciativas</small></div></div>
-      <div class="card m" style="padding:16px 22px"><div class="num m"><span class="count" data-to="6">0</span><small>en operación</small></div></div>
-      <div class="card o" style="padding:16px 22px"><div class="num o"><span class="count" data-to="3">0</span><small>en desarrollo</small></div></div></div></div>
+  <h2 class="a" style="--d:.1s;font-size:38px;margin-bottom:12px">Lo que <em>ya funciona</em> y lo que <em>está en desarrollo</em></h2>
+  <div class="tabs a" style="--d:.2s;margin-bottom:12px"><button class="sb on" data-f="all">Todo · 9 iniciativas</button><button class="sb" data-f="prod">En funcionamiento · 6</button><button class="sb o" data-f="dev">En desarrollo · 3</button></div>
+  <div class="grid" style="grid-template-columns:1.15fr 1fr;gap:20px">
+    <div class="colp a" style="--d:.35s"><div class="card" style="padding:16px 20px"><span class="st">En funcionamiento · producción</span>
+      <div class="pill"><b>BiblioClick</b>117.531 visitantes<span class="s">Experiencia</span></div>
+      <div class="pill"><b>Intellectus</b>8 agentes de IA · 42.303 visitantes<span class="s">Experiencia</span></div>
+      <div class="pill"><b>Experiencias de aprendizaje</b>3.570 inscripciones<span class="s">Experiencia</span></div>
+      <div class="pill"><b>Tablero SROI</b>7 años de costos (2020–2026)<span class="s">Gestión</span></div>
+      <div class="pill"><b>Colecciones con Sentido</b>2.382 solicitudes<span class="s">Academia</span></div>
+      <div class="pill" style="margin-bottom:0"><b>CINAR</b>34 herramientas listadas<span class="s">Academia</span></div></div></div>
+    <div class="cold a" style="--d:.5s"><div class="card o" style="padding:16px 20px"><span class="st dev">En desarrollo</span>
+      <div class="pill"><b>Librín</b>Asistente virtual conectado a Koha<span class="s d">Experiencia</span></div>
+      <div class="pill"><b>Tablero estadístico</b>Uso de 108 programas<span class="s d">Gestión</span></div>
+      <div class="pill"><b>Automatización de solicitudes</b>Reservas y marketing ya operan<span class="s d">Gestión</span></div>
+      <p class="hint" style="margin:12px 0 6px;font-weight:700">Desarrollos dentro de las iniciativas</p>
+      <div class="chips"><span class="chip o">Catalog-IA · catalogación con IA</span><span class="chip o">Formación de usuarios</span><span class="chip o">Acreditación · por documentar</span><span class="chip o">Manual de INTELLECTUS</span></div></div></div>
   </div>
-  <p class="hint a" style="--d:.9s">Pulsa un pilar para ver cómo BiblioNova conecta sus iniciativas. Estado según el tablero BiblioNova, corte 7 de diciembre de 2026.</p>
+  <p class="hint a" style="--d:.9s">Pulsa un botón para resaltar un grupo. Estado según el tablero BiblioNova, corte 7 de diciembre de 2026.</p>
   <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Tablero BiblioNova · postulación WURI</span></div><div class="pn">02</div>
 </section>
 
@@ -400,6 +396,7 @@ ul.tick.m li::before{background:var(--mag)}
       if(q('.big'))q('.big').textContent=b.dataset.k||'';if(q('.kl'))q('.kl').textContent=b.dataset.kl||'';if(q('.dd'))q('.dd').textContent=b.dataset.d||''}}
   function frames(s){[].forEach.call(s.querySelectorAll('.win'),function(w){var f=w.querySelector('iframe');if(f.dataset.src){setFrame(w,f.dataset.src)}else{var t=s.querySelector('.tabs .sb.on[data-src]')||s.querySelector('.tabs .sb[data-src]');if(t)activate(t)}})}
   document.addEventListener('click',function(e){var b=e.target.closest('.sb');if(!b)return;b.blur();
+    if(b.dataset.f){var s=b.closest('.slide');s.classList.remove('f-prod','f-dev');if(b.dataset.f!=='all')s.classList.add('f-'+b.dataset.f);[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});return}
     if(b.dataset.p){var sw=b.closest('.sw');[].forEach.call(sw.querySelectorAll('.sb[data-p]'),function(x){x.classList.toggle('on',x===b)});[].forEach.call(sw.querySelectorAll('.pane'),function(p){p.classList.toggle('on',p.dataset.p===b.dataset.p)})}
     else if(b.dataset.src)activate(b)});
   function go(n){n=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.classList.toggle('on',k===n)});
