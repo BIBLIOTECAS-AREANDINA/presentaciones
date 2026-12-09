@@ -142,7 +142,7 @@ ul.tick.m li::before{background:var(--mag)}
 .win .open{font:700 12px var(--head);color:var(--limed);text-decoration:none;background:var(--limel);padding:5px 12px;border-radius:20px;white-space:nowrap}
 .win .open:hover{background:var(--lime);color:#fff}
 .vp{position:relative;overflow:hidden;background:#f4f6f1;width:var(--W);height:var(--H)}
-.vp::before{content:"Cargando vista previa…";position:absolute;inset:0;display:grid;place-items:center;font:600 15px var(--head);color:var(--soft)}
+.vp::before{content:"Cargando vista previa… si no aparece, pulsa «Abrir ↗»";position:absolute;inset:0;display:grid;place-items:center;font:600 15px var(--head);color:var(--soft)}
 .vp iframe{position:absolute;left:0;top:0;width:1280px;height:calc(var(--H) / var(--s));transform:scale(var(--s));transform-origin:0 0;border:0;background:#fff;opacity:0;transition:opacity .4s}
 .vp iframe.ok{opacity:1}
 .info{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 8px 28px rgba(34,47,62,.08);border-top:6px solid var(--lime)}
@@ -210,9 +210,9 @@ ul.tick.m li::before{background:var(--mag)}
 <!-- 3 TABLERO EN VIVO -->
 <section class="slide" data-t="Tablero BiblioNova">
   <div class="kicker a">Vista previa en vivo</div>
-  <h2 class="a" style="--d:.1s;font-size:38px;margin-bottom:14px">El <em>tablero BiblioNova</em> que respaldó la postulación a WURI</h2>
+  <h2 class="a" style="--d:.1s;font-size:36px;margin-bottom:10px">El <em>tablero BiblioNova</em> que respaldó la postulación a WURI</h2>
   <div class="win a" style="--d:.3s"><div class="bar2"><i></i><i></i><i></i><div class="url">biblionova283-boop.github.io/ecosystem-dashboard/es.html</div><a class="open" target="_blank" rel="noopener" href="https://biblionova283-boop.github.io/ecosystem-dashboard/es.html">Abrir ↗</a></div>
-    <div class="vp" style="--W:1136px;--H:270px;--s:.8875"><iframe data-src="https://biblionova283-boop.github.io/ecosystem-dashboard/es.html" title="Tablero BiblioNova"></iframe></div></div>
+    <div class="vp" style="--W:1136px;--H:320px;--s:.8875"><iframe data-src="https://biblionova283-boop.github.io/ecosystem-dashboard/es.html" title="Tablero BiblioNova"></iframe></div></div>
   <div class="grid a" style="--d:.8s;grid-template-columns:300px 1fr;gap:18px;margin-top:14px">
     <div class="card m" style="padding:14px 20px"><span class="st" style="background:var(--magl);color:#a3005a">Reconocimiento</span><h3 style="font-size:19px">Nominados en WURI</h3><p style="font-size:14px">World's Universities with Real Impact: este tablero respaldó la postulación de BiblioNova.</p></div>
     <div class="card" style="padding:14px 22px"><h3 style="font-size:19px;margin-bottom:6px">La comisión en resumen</h3><p style="font-size:15px;line-height:1.45">La Comisión de Innovación trabaja con equipo de varias sedes y sin costo institucional adicional. En 2026 sesionó <b>36 veces</b> (10 en el primer semestre y 26 en el segundo), llevó los proyectos activos de 4 a <b>8</b> y reunió <b>9 iniciativas</b> en BiblioNova (6 en operación, 3 en desarrollo). Lo nuevo: el <b>repositorio general</b> de la biblioteca en GitHub.</p></div>
