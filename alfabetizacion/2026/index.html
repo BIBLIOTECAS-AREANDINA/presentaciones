@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe de Gestión 2026 · Alfabetización Informacional</title>
+<meta name="description" content="Informe de gestión 2026 de la Comisión de Alfabetización Informacional de las Bibliotecas Areandina (Bogotá, Pereira y Valledupar).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap">
+<style>
+:root{
+  --lime:#7FB536;--limed:#406808;--limel:#EEF6DF;--mag:#E6007E;--magl:#FDE6F2;--org:#F59C2F;--orgl:#FFF1DB;
+  --navy:#222F3E;--ink:#000;--soft:#606060;--white:#fff;--cream:#F7FAF1;
+  --head:'Brown','Poppins','Nunito Sans',Arial,sans-serif;
+  --body:'Brown','Nunito Sans','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#161d27;overflow:hidden;font-family:var(--body);color:var(--ink)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none;overflow:hidden;background:var(--cream);border-radius:6px}
+.slide{position:absolute;inset:0;padding:60px 72px 78px;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s;
+  background:radial-gradient(900px 520px at 6% 0%,#e8f3d6 0%,transparent 60%),radial-gradient(800px 500px at 100% 100%,#fbe3ef 0%,transparent 55%),var(--cream)}
+.slide.on{opacity:1;visibility:visible}
+.slide.dark{background:radial-gradient(900px 600px at 85% 10%,#33475c 0%,transparent 60%),var(--navy);color:#fff}
+.kicker{font:700 14px var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--limed);margin-bottom:10px}
+.dark .kicker{color:var(--lime)}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.08}
+h2{font-size:44px;margin-bottom:26px}
+h2 em,h1 em{font-style:normal;color:var(--lime)}
+.light h2 em{color:var(--limed)}
+p.lead{font-size:20px;line-height:1.5;color:var(--soft);max-width:900px}
+.dark p.lead{color:#d7dee6}
+/* animation */
+.a{opacity:0;transform:translateY(22px)}
+.slide.on .a{animation:up .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0s))}
+@keyframes up{to{opacity:1;transform:none}}
+.slide.on .pop{animation:pop .6s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:var(--d,0s)}
+.pop{opacity:0;transform:scale(.7)}
+@keyframes pop{to{opacity:1;transform:none}}
+/* cards */
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border-radius:20px;padding:24px 26px;box-shadow:0 8px 28px rgba(34,47,62,.08);border-top:6px solid var(--lime);position:relative}
+.card.m{border-top-color:var(--mag)}.card.o{border-top-color:var(--org)}.card.n{border-top-color:var(--navy)}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{font-size:16.5px;line-height:1.45;color:var(--soft)}
+.num{font:700 64px var(--head);color:var(--limed);line-height:1}
+.num small{font-size:24px;color:var(--soft);font-weight:600;margin-left:4px}
+.num.m{color:var(--mag)}.num.o{color:#c96f00}
+.lbl{font-size:17px;color:var(--soft);margin-top:6px}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--limel);display:grid;place-items:center;font-size:24px;margin-bottom:12px}
+/* bars */
+.bars{display:flex;flex-direction:column;gap:16px}
+.bar{display:grid;grid-template-columns:230px 1fr 110px;align-items:center;gap:18px;font-size:19px}
+.bar .tr{height:34px;background:#e7ebe0;border-radius:20px;overflow:hidden}
+.bar .fl{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--lime),var(--limed))}
+.bar.m .fl{background:linear-gradient(90deg,#f25aa8,var(--mag))}
+.bar.o .fl{background:linear-gradient(90deg,#ffc067,var(--org))}
+.slide.on .bar .fl{animation:grow 1.2s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,.3s)}
+@keyframes grow{to{width:var(--w)}}
+.bar b{font:700 24px var(--head);text-align:right}
+/* vertical chart */
+.cols{display:flex;align-items:flex-end;gap:26px;height:300px;padding:0 10px;border-bottom:3px solid #d9dfcf}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.col .v{font:700 20px var(--head);margin-bottom:6px}
+.col .b{width:100%;max-width:110px;height:0;border-radius:14px 14px 0 0;background:linear-gradient(180deg,var(--lime),var(--limed))}
+.col.hi .b{background:linear-gradient(180deg,#f25aa8,var(--mag))}
+.col.na .b{background:repeating-linear-gradient(45deg,#e3e7da 0 8px,#d4dac9 8px 16px)}
+.slide.on .col .b{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,.3s)}
+@keyframes rise{to{height:var(--h)}}
+.cn{display:flex;gap:26px;padding:10px 10px 0}
+.cn span{flex:1;text-align:center;font:600 17px var(--head);color:var(--soft)}
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0}
+.step{flex:1;background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 8px 28px rgba(34,47,62,.08);position:relative;margin-right:34px;border-top:6px solid var(--lime)}
+.step:last-child{margin-right:0}
+.step:not(:last-child)::after{content:"➜";position:absolute;right:-31px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--mag)}
+.step .n{width:42px;height:42px;border-radius:50%;background:var(--lime);color:#fff;font:700 21px var(--head);display:grid;place-items:center;margin-bottom:12px}
+.step h3{font-size:20px;margin-bottom:8px}.step p{font-size:16px;line-height:1.45;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chip{background:var(--limel);color:var(--limed);font:700 15px var(--head);padding:8px 16px;border-radius:30px}
+.chip.m{background:var(--magl);color:#a3005a}.chip.o{background:var(--orgl);color:#8a4f00}
+.vs{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;gap:0}
+.vs .mid{font:700 34px var(--head);color:var(--mag);text-align:center}
+ul.tick{list-style:none}
+ul.tick li{font-size:18px;line-height:1.4;padding-left:34px;position:relative;margin:11px 0;color:var(--soft)}
+ul.tick li::before{content:"✓";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--lime);color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}
+ul.tick.m li::before{background:var(--mag)}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+/* footer / nav */
+.foot{position:absolute;left:72px;bottom:18px;display:flex;align-items:center;gap:16px;z-index:3}
+.foot img{height:30px;background:var(--navy);padding:6px 12px;border-radius:10px}
+.foot span{font-size:13px;line-height:1.25;color:var(--soft);max-width:300px}
+.dark .foot span{color:#aebac7}
+.pn{position:absolute;right:72px;top:22px;font:700 15px var(--head);color:var(--soft);letter-spacing:.1em;z-index:3}
+.dark .pn{color:#aebac7}
+#prog{position:absolute;left:0;top:0;height:6px;background:linear-gradient(90deg,var(--lime),var(--org),var(--mag));width:0;transition:width .5s;z-index:10}
+#nav{position:absolute;right:72px;bottom:16px;display:flex;gap:10px;align-items:center;z-index:11}
+#nav button,#nav a{border:0;background:#fff;color:var(--ink);width:44px;height:44px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;font:700 18px var(--head);display:grid;place-items:center;text-decoration:none}
+#nav a{width:auto;padding:0 16px;border-radius:30px;font-size:14px}
+#nav button:hover,#nav a:hover{background:var(--lime);color:#fff}
+#dots{position:absolute;left:50%;transform:translateX(-50%);bottom:30px;display:flex;gap:8px;z-index:11}
+#dots i{width:9px;height:9px;border-radius:50%;background:#c8cfbf;cursor:pointer;transition:.3s}
+#dots i.on{background:var(--limed);width:26px;border-radius:6px}
+.dark ~ #dots i{background:#52627a}
+/* cover */
+.cover{display:flex;flex-direction:column;justify-content:center}
+.cover img.lg{height:62px;margin-bottom:44px;align-self:flex-start}
+.cover .tag{align-self:flex-start}
+.cover h1{font-size:62px;max-width:880px;margin-bottom:22px}
+.net{position:absolute;right:-40px;top:70px;width:520px;opacity:.9}
+.net circle{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.tag{display:inline-block;background:var(--mag);color:#fff;font:700 15px var(--head);padding:9px 20px;border-radius:30px;margin-top:26px}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;background:#fff;height:auto}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;height:auto;overflow:visible;border-radius:0}
+  .slide{position:relative;opacity:1!important;visibility:visible!important;width:1280px;height:720px;page-break-after:always;break-after:page}
+  .a,.pop{opacity:1!important;transform:none!important;animation:none!important}
+  .bar .fl{width:var(--w)!important;animation:none!important}.col .b{height:var(--h)!important;animation:none!important}
+  #nav,#dots,#prog{display:none}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<div id="prog"></div>
+
+<!-- 1 PORTADA -->
+<section class="slide dark cover" data-t="Portada">
+  <svg class="net" viewBox="0 0 520 420" aria-hidden="true">
+    <g stroke="#7FB536" stroke-opacity=".45" stroke-width="2" fill="none"><path d="M90 220 L210 110 L350 170 L430 80 M210 110 L180 300 L330 330 L350 170 M180 300 L90 220 M330 330 L450 260 L430 80"/></g>
+    <circle cx="90" cy="220" r="26" fill="#7FB536"/><circle cx="210" cy="110" r="34" fill="#E6007E" style="animation-delay:.6s"/><circle cx="350" cy="170" r="22" fill="#F59C2F" style="animation-delay:1.2s"/>
+    <circle cx="430" cy="80" r="28" fill="#7FB536" style="animation-delay:1.8s"/><circle cx="180" cy="300" r="30" fill="#F59C2F" style="animation-delay:.9s"/><circle cx="330" cy="330" r="24" fill="#E6007E" style="animation-delay:1.5s"/><circle cx="450" cy="260" r="20" fill="#7FB536" style="animation-delay:.3s"/>
+  </svg>
+  <img class="lg a" src="assets/logo-areandina-blanco.png" alt="Areandina">
+  <div class="kicker a" style="--d:.15s">Informe de comisión · 2026</div>
+  <h1 class="a" style="--d:.3s">Informe de Gestión: <em>Alfabetización Informacional</em></h1>
+  <p class="lead a" style="--d:.5s">Impacto, escala e innovación tecnológica en las Bibliotecas Areandina · Sedes Bogotá, Pereira y Valledupar</p>
+  <span class="tag pop" style="--d:.9s">Corte estadístico: 30 de noviembre de 2026 · Actualizado: 4 de diciembre de 2026</span>
+</section>
+
+<!-- 2 OBJETIVOS -->
+<section class="slide" data-t="Objetivos">
+  <div class="kicker a">Comisión de Alfabetización Informacional</div>
+  <h2 class="a" style="--d:.1s">Objetivo general y <em>objetivos específicos</em></h2>
+  <div class="card a" style="--d:.25s;margin-bottom:22px;border-top-color:var(--mag)"><p style="font-size:19px;color:var(--ink)">Fortalecer las competencias en <b>búsqueda, evaluación, uso ético y aprovechamiento de la información</b> en la comunidad académica de Areandina, mediante sesiones de formación, capacitaciones y jornadas bibliotecarias articuladas en las tres sedes.</p></div>
+  <div class="grid g4">
+    <div class="card a" style="--d:.4s"><div class="ic">📍</div><h3>Cobertura</h3><p>Ampliar las sesiones de alfabetización en Bogotá, Pereira y Valledupar.</p></div>
+    <div class="card o a" style="--d:.5s"><div class="ic">📈</div><h3>Alcance</h3><p>Incrementar las personas capacitadas frente al histórico del año anterior.</p></div>
+    <div class="card m a" style="--d:.6s"><div class="ic">🏛️</div><h3>Jornadas</h3><p>Sostener las jornadas bibliotecarias como espacio de formación presencial.</p></div>
+    <div class="card n a" style="--d:.7s"><div class="ic">📊</div><h3>Indicadores</h3><p>Consolidar el reporte nacional para la toma de decisiones.</p></div>
+  </div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Bibliotecas Areandina</span></div><div class="pn">02</div>
+</section>
+
+<!-- 3 PANORAMA -->
+<section class="slide" data-t="Panorama 2026">
+  <div class="kicker a">Panorama enero – noviembre 2026</div>
+  <h2 class="a" style="--d:.1s">La Comisión en <em>cifras</em></h2>
+  <div class="grid g3">
+    <div class="card a" style="--d:.3s"><div class="num"><span class="count" data-to="345">0</span></div><div class="lbl">sesiones de alfabetización informacional</div></div>
+    <div class="card m a" style="--d:.45s"><div class="num m"><span class="count" data-to="18783" data-sep="1">0</span></div><div class="lbl">personas capacitadas</div></div>
+    <div class="card o a" style="--d:.6s"><div class="num o"><span class="count" data-to="3">0</span><small>sedes</small></div><div class="lbl">Bogotá · Pereira · Valledupar</div></div>
+  </div>
+  <div class="card n a" style="--d:.8s;margin-top:24px;display:flex;gap:40px;align-items:center">
+    <div><div class="kicker" style="margin:0">Referencia 2025 (año completo)</div><p class="lead" style="font-size:19px"><b>492</b> sesiones · <b>23.441</b> personas capacitadas · <b>226</b> jornadas bibliotecarias</p></div>
+    <p class="note" style="margin:0;flex:1">El cierre de 2026 queda pendiente de incorporar los datos de diciembre de las tres sedes.</p>
+  </div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Fuente: informe de comisión · corte 30-nov-2026</span></div><div class="pn">03</div>
+</section>
+
+<!-- 4 PRIMER SEMESTRE -->
+<section class="slide" data-t="Primer semestre">
+  <div class="kicker a">Primer semestre · enero – junio</div>
+  <h2 class="a" style="--d:.1s">Febrero marcó el <em>pico</em>: 5.819 personas</h2>
+  <div class="cols">
+    <div class="col na"><div class="v">s/d</div><div class="b" style="--h:30px;--d:.3s"></div></div>
+    <div class="col hi"><div class="v">5.819</div><div class="b" style="--h:260px;--d:.4s"></div></div>
+    <div class="col"><div class="v">1.200</div><div class="b" style="--h:54px;--d:.5s"></div></div>
+    <div class="col"><div class="v">1.033</div><div class="b" style="--h:47px;--d:.6s"></div></div>
+    <div class="col"><div class="v">844</div><div class="b" style="--h:38px;--d:.7s"></div></div>
+    <div class="col"><div class="v">159</div><div class="b" style="--h:8px;--d:.8s"></div></div>
+  </div>
+  <div class="cn"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span></div>
+  <div class="chips a" style="--d:1s;margin-top:20px"><span class="chip">171 sesiones</span><span class="chip m">9.062 capacitados</span><span class="chip o">Febrero: 43 sesiones</span><span class="chip">Sin jornadas bibliotecarias en las 3 sedes</span></div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Personas capacitadas por mes · enero sin dato mensual en el informe</span></div><div class="pn">04</div>
+</section>
+
+<!-- 5 SEGUNDO SEMESTRE -->
+<section class="slide" data-t="Segundo semestre">
+  <div class="kicker a">Segundo semestre · julio – noviembre</div>
+  <h2 class="a" style="--d:.1s">9.721 personas capacitadas, <em>más que en el primer semestre</em></h2>
+  <div class="cols" style="height:270px">
+    <div class="col"><div class="v">796</div><div class="b" style="--h:75px;--d:.3s"></div></div>
+    <div class="col"><div class="v">2.391</div><div class="b" style="--h:220px;--d:.4s"></div></div>
+    <div class="col"><div class="v">2.768</div><div class="b" style="--h:255px;--d:.5s"></div></div>
+    <div class="col hi"><div class="v">2.873</div><div class="b" style="--h:264px;--d:.6s"></div></div>
+    <div class="col"><div class="v">893</div><div class="b" style="--h:82px;--d:.7s"></div></div>
+  </div>
+  <div class="cn"><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card a" style="--d:.9s;padding:14px 20px"><p><b>174</b> sesiones (+3 frente a ene–jun)</p></div>
+    <div class="card m a" style="--d:1s;padding:14px 20px"><p><b>Septiembre:</b> mayor número de sesiones (46)</p></div>
+    <div class="card o a" style="--d:1.1s;padding:14px 20px"><p><b>Octubre:</b> 2.873 personas, 2.570 en Bogotá</p></div>
+  </div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>5 meses del segundo semestre frente a 6 del primero · 659 personas más</span></div><div class="pn">05</div>
+</section>
+
+<!-- 6 SEDES -->
+<section class="slide" data-t="Por sede">
+  <div class="kicker a">Resultados por sede · enero – noviembre 2026</div>
+  <h2 class="a" style="--d:.1s">Personas capacitadas <em>por sede</em></h2>
+  <div class="bars">
+    <div class="bar a" style="--d:.2s;--w:100%"><span>Bogotá</span><div class="tr"><div class="fl" style="--d:.4s"></div></div><b><span class="count" data-to="10491" data-sep="1">0</span></b></div>
+    <div class="bar m a" style="--d:.35s;--w:41.9%"><span>Pereira</span><div class="tr"><div class="fl" style="--d:.55s"></div></div><b><span class="count" data-to="4398" data-sep="1">0</span></b></div>
+    <div class="bar o a" style="--d:.5s;--w:37.1%"><span>Valledupar</span><div class="tr"><div class="fl" style="--d:.7s"></div></div><b><span class="count" data-to="3894" data-sep="1">0</span></b></div>
+  </div>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card a" style="--d:.9s"><h3>Bogotá · 56 %</h3><p>93 sesiones y 3.935 capacitados en el 1.er semestre; 122 sesiones y 6.556 en el 2.º.</p></div>
+    <div class="card m a" style="--d:1s"><h3>Pereira · 23 %</h3><p>2.567 capacitados en el 1.er semestre y 1.831 en el 2.º (25 sesiones).</p></div>
+    <div class="card o a" style="--d:1.1s"><h3>Valledupar · 21 %</h3><p>2.560 y 1.334 capacitados por semestre; única jornada bibliotecaria del año (septiembre).</p></div>
+  </div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Total nacional: 10.491 + 4.398 + 3.894 = 18.783</span></div><div class="pn">06</div>
+</section>
+
+<!-- 7 DESAFIO -->
+<section class="slide" data-t="Necesidad">
+  <div class="kicker a">De la gestión manual a la automatización</div>
+  <h2 class="a" style="--d:.1s">Una necesidad que pedía <em>innovar</em></h2>
+  <div class="vs">
+    <div class="card m a" style="--d:.3s"><h3>Lo que había que resolver</h3>
+      <ul class="tick m"><li>Consolidar indicadores para decidir.</li><li>Dar seguimiento a las evidencias de cada sesión.</li><li>Equilibrar la cobertura entre las tres sedes.</li><li>Reducir las tareas manuales: agendar, notificar, asignar y crear carpetas.</li></ul></div>
+    <div class="mid pop" style="--d:.6s">➜</div>
+    <div class="card a" style="--d:.5s"><h3>La oportunidad</h3>
+      <ul class="tick"><li>Una plataforma web que automatiza el ciclo completo de las capacitaciones.</li><li>Más tiempo del equipo para lo esencial: la formación.</li><li>Datos estructurados desde cada solicitud.</li></ul></div>
+  </div>
+  <p class="note a" style="--d:.9s">Pendiente del primer semestre: reactivar las jornadas bibliotecarias presenciales, que no registraron actividad en ninguna sede.</p>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Comisión de Innovación · Biblionova</span></div><div class="pn">07</div>
+</section>
+
+<!-- 8 BIBLIONOVA -->
+<section class="slide dark" data-t="Biblionova">
+  <div class="kicker a">Aporte de la Comisión de Innovación</div>
+  <h2 class="a" style="--d:.1s"><em>Biblionova</em>: alfabetización automatizada</h2>
+  <p class="lead a" style="--d:.25s">Plataforma web construida sobre Google Workspace que gestiona de principio a fin las capacitaciones en las tres sedes.</p>
+  <div class="grid g2" style="margin-top:28px">
+    <div class="card a" style="--d:.45s;background:#2d3c4e;box-shadow:none"><h3 style="color:#fff">🌐 Portal público de solicitudes</h3><p style="color:#c9d3de">Dirigido a la comunidad académica: sede, modalidad, nivel, fecha y horario, con disponibilidad del equipo en tiempo real.</p></div>
+    <div class="card m a" style="--d:.6s;background:#2d3c4e;box-shadow:none"><h3 style="color:#fff">🧑‍🏫 Estudio del Alfabetizador</h3><p style="color:#c9d3de">Panel interno: capacitaciones asignadas, evidencias, códigos QR de asistencia y encuesta, y recursos por nivel.</p></div>
+  </div>
+  <div class="chips a" style="--d:.85s;margin-top:26px"><span class="chip">Hojas de cálculo</span><span class="chip">Drive</span><span class="chip o">Calendar</span><span class="chip m">Gmail</span><span class="chip">Apps Script</span></div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina" style="background:transparent;padding:0"><span>Iniciativa Biblionova · Bibliotecas Areandina</span></div><div class="pn">08</div>
+</section>
+
+<!-- 9 FLUJO -->
+<section class="slide" data-t="Flujo">
+  <div class="kicker a">Una solicitud, cero intervención manual</div>
+  <h2 class="a" style="--d:.1s">Así funciona el <em>proceso</em></h2>
+  <div class="flow">
+    <div class="step a" style="--d:.3s"><div class="n">1</div><h3>Solicitud</h3><p>El usuario elige sede, modalidad, nivel, fecha y horario y consulta la disponibilidad real del equipo.</p></div>
+    <div class="step a" style="--d:.5s"><div class="n">2</div><h3>Asignación inteligente</h3><p>Prioriza a los alfabetizadores de la sede; si no hay, al apoyo nacional y transversal, sin cruces de horario.</p></div>
+    <div class="step a" style="--d:.7s"><div class="n">3</div><h3>Agendamiento</h3><p>Crea el evento en Google Calendar y envía la invitación con el enlace a la lista de asistencia.</p></div>
+    <div class="step a" style="--d:.9s"><div class="n">4</div><h3>Evidencias</h3><p>Genera la carpeta en Drive por Capacitaciones, Sede y Mes; se cargan desde el celular.</p></div>
+  </div>
+  <div class="card o a" style="--d:1.2s;margin-top:26px;padding:16px 24px"><p><b>Notificaciones automáticas:</b> asignación al alfabetizador, confirmación al solicitante y alerta a la comisión si no hay disponibilidad. Ante un imprevisto, el <b>traspaso de capacitación</b> avisa a la nueva persona y al solicitante.</p></div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Biblionova · ciclo completo de la capacitación</span></div><div class="pn">09</div>
+</section>
+
+<!-- 10 BENEFICIOS -->
+<section class="slide" data-t="Beneficios">
+  <div class="kicker a">Lo que cambia para la gestión</div>
+  <h2 class="a" style="--d:.1s">Cuatro beneficios de la <em>trazabilidad</em></h2>
+  <div class="grid g2">
+    <div class="card a" style="--d:.3s"><div class="ic">📊</div><h3>Consolidación de indicadores</h3><p>Cada solicitud queda registrada de forma estructurada y facilita el reporte nacional de sesiones y personas capacitadas.</p></div>
+    <div class="card m a" style="--d:.45s"><div class="ic">🗂️</div><h3>Trazabilidad de evidencias</h3><p>Sesión, carpeta de Drive y lista de asistencia quedan vinculadas automáticamente.</p></div>
+    <div class="card o a" style="--d:.6s"><div class="ic">⚖️</div><h3>Equilibrio de la cobertura</h3><p>Ver la disponibilidad por sede apoya fortalecer la cobertura en Pereira y Valledupar.</p></div>
+    <div class="card n a" style="--d:.75s"><div class="ic">⏱️</div><h3>Menos carga operativa</h3><p>Agendar, notificar y crear carpetas ya no consume tiempo del equipo, que se concentra en la formación.</p></div>
+  </div>
+  <div class="chips a" style="--d:1s;margin-top:22px"><span class="chip">I. Formación de usuarios</span><span class="chip">II. Referencia y asesoría</span><span class="chip">III. Gestores bibliográficos</span><span class="chip">IV. Normas APA</span><span class="chip m">V. ApropIA · IA aplicada</span></div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Cinco niveles de formación disponibles en el panel</span></div><div class="pn">10</div>
+</section>
+
+<!-- 11 RECOMENDACIONES -->
+<section class="slide" data-t="Recomendaciones 2027">
+  <div class="kicker a">Reflexión y recomendaciones</div>
+  <h2 class="a" style="--d:.1s">Hacia la planeación <em>2027</em></h2>
+  <div class="grid g3">
+    <div class="card a" style="--d:.3s"><div class="num"><span class="count" data-to="46">0</span><small>sesiones en septiembre</small></div><h3 style="margin-top:8px">Anticipar la demanda</h3><p>Revisar con las sedes la programación de septiembre y octubre, los meses de mayor demanda (46 sesiones en septiembre; 2.873 capacitados en octubre).</p></div>
+    <div class="card m a" style="--d:.5s"><div class="num m"><span class="count" data-to="1">0</span><small>jornada en 2026</small></div><h3 style="margin-top:8px">Replicar las jornadas</h3><p>La jornada de Valledupar, única del año, puede orientar nuevas jornadas bibliotecarias presenciales en las tres bibliotecas.</p></div>
+    <div class="card o a" style="--d:.7s"><div class="num o"><span class="count" data-to="2">0</span><small>sedes por reforzar</small></div><h3 style="margin-top:8px">Fortalecer la cobertura</h3><p>Reforzar el alcance en Pereira y Valledupar apoyándose en la visibilidad de disponibilidad de Biblionova.</p></div>
+  </div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Febrero fue el mes de mayor actividad del 1.er semestre: 43 sesiones y 5.819 capacitados</span></div><div class="pn">11</div>
+</section>
+
+<!-- 12 CIERRE -->
+<section class="slide dark cover" data-t="Cierre">
+  <svg class="net" viewBox="0 0 520 420" aria-hidden="true" style="opacity:.55">
+    <g stroke="#7FB536" stroke-opacity=".45" stroke-width="2" fill="none"><path d="M90 220 L210 110 L350 170 L430 80 M210 110 L180 300 L330 330 L350 170"/></g>
+    <circle cx="90" cy="220" r="26" fill="#7FB536"/><circle cx="210" cy="110" r="34" fill="#E6007E"/><circle cx="350" cy="170" r="22" fill="#F59C2F"/><circle cx="430" cy="80" r="28" fill="#7FB536"/><circle cx="180" cy="300" r="30" fill="#F59C2F"/><circle cx="330" cy="330" r="24" fill="#E6007E"/>
+  </svg>
+  <img class="lg a" src="assets/logo-areandina-blanco.png" alt="Areandina">
+  <div class="kicker a" style="--d:.15s">345 sesiones · 18.783 personas · 3 sedes</div>
+  <h1 class="a" style="--d:.3s">Formar para <em>informarse mejor</em></h1>
+  <p class="lead a" style="--d:.5s">Comisión de Alfabetización Informacional · Bibliotecas Areandina<br>Bogotá · Pereira · Valledupar</p>
+  <span class="tag pop" style="--d:.9s">Gracias</span>
+</section>
+
+<div id="dots"></div>
+<div id="nav"><button id="pv" aria-label="Anterior">‹</button><button id="nx" aria-label="Siguiente">›</button><a href="#" id="pdf">PDF</a><button id="fs" aria-label="Pantalla completa" style="font-size:15px">⛶</button></div>
+</div></div>
+
+<script>
+(function(){
+  var st=document.getElementById('stage'),S=[].slice.call(document.querySelectorAll('.slide')),i=0,dots=document.getElementById('dots'),prog=document.getElementById('prog');
+  S.forEach(function(s,n){var d=document.createElement('i');d.title=s.dataset.t;d.onclick=function(){go(n)};dots.appendChild(d)});
+  function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);st.style.transform='scale('+k+')'}
+  addEventListener('resize',fit);fit();
+  function fmt(n,sep){return sep?n.toLocaleString('es-CO'):String(n)}
+  function count(s){[].forEach.call(s.querySelectorAll('.count'),function(e){var to=+e.dataset.to,sep=e.dataset.sep,t0=null;function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1),v=Math.round(to*(1-Math.pow(1-p,3)));e.textContent=fmt(v,sep);if(p<1)requestAnimationFrame(f)}e.textContent='0';requestAnimationFrame(f)})}
+  function go(n){n=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.classList.toggle('on',k===n)});
+    [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===n)});
+    prog.style.width=((n+1)/S.length*100)+'%';i=n;history.replaceState(null,'','#'+(n+1));count(S[n])}
+  document.getElementById('nx').onclick=function(){go(i+1)};document.getElementById('pv').onclick=function(){go(i-1)};
+  document.getElementById('fs').onclick=function(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+  document.getElementById('pdf').onclick=function(e){e.preventDefault();print()};
+  addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f')document.getElementById('fs').click()});
+  var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null});
+  addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('.count'),function(e){e.textContent=fmt(+e.dataset.to,e.dataset.sep)})});
+  var h=parseInt((location.hash||'').slice(1),10);go(h>0?h-1:0);
+})();
+</script>
+</body>
+</html>
