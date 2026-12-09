@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe Comisión de Innovación 2026 · Bibliotecas Areandina</title>
+<meta name="description" content="Informe 2026 de la Comisión de Innovación de las Bibliotecas Areandina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap">
+<style>
+:root{
+  --lime:#7FB536;--limed:#406808;--limel:#EEF6DF;--mag:#E6007E;--magl:#FDE6F2;--org:#F59C2F;--orgl:#FFF1DB;
+  --navy:#222F3E;--ink:#000;--soft:#606060;--white:#fff;--cream:#F7FAF1;
+  --head:'Brown','Poppins','Nunito Sans',Arial,sans-serif;
+  --body:'Brown','Nunito Sans','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#161d27;overflow:hidden;font-family:var(--body);color:var(--ink)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none;overflow:hidden;background:var(--cream);border-radius:6px}
+.slide{position:absolute;inset:0;padding:60px 72px 78px;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s;
+  background:radial-gradient(900px 520px at 6% 0%,#e8f3d6 0%,transparent 60%),radial-gradient(800px 500px at 100% 100%,#fbe3ef 0%,transparent 55%),var(--cream)}
+.slide.on{opacity:1;visibility:visible}
+.slide.dark{background:radial-gradient(900px 600px at 85% 10%,#33475c 0%,transparent 60%),var(--navy);color:#fff}
+.kicker{font:700 14px var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--limed);margin-bottom:10px}
+.dark .kicker{color:var(--lime)}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.08}
+h2{font-size:44px;margin-bottom:26px}
+h2 em,h1 em{font-style:normal;color:var(--lime)}
+.light h2 em{color:var(--limed)}
+p.lead{font-size:20px;line-height:1.5;color:var(--soft);max-width:900px}
+.dark p.lead{color:#d7dee6}
+/* animation */
+.a{opacity:0;transform:translateY(22px)}
+.slide.on .a{animation:up .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0s))}
+@keyframes up{to{opacity:1;transform:none}}
+.slide.on .pop{animation:pop .6s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:var(--d,0s)}
+.pop{opacity:0;transform:scale(.7)}
+@keyframes pop{to{opacity:1;transform:none}}
+/* cards */
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border-radius:20px;padding:24px 26px;box-shadow:0 8px 28px rgba(34,47,62,.08);border-top:6px solid var(--lime);position:relative}
+.card.m{border-top-color:var(--mag)}.card.o{border-top-color:var(--org)}.card.n{border-top-color:var(--navy)}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{font-size:16.5px;line-height:1.45;color:var(--soft)}
+.num{font:700 64px var(--head);color:var(--limed);line-height:1}
+.num small{font-size:24px;color:var(--soft);font-weight:600;margin-left:4px}
+.num.m{color:var(--mag)}.num.o{color:#c96f00}
+.lbl{font-size:17px;color:var(--soft);margin-top:6px}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--limel);display:grid;place-items:center;font-size:24px;margin-bottom:12px}
+/* bars */
+.bars{display:flex;flex-direction:column;gap:16px}
+.bar{display:grid;grid-template-columns:230px 1fr 110px;align-items:center;gap:18px;font-size:19px}
+.bar .tr{height:34px;background:#e7ebe0;border-radius:20px;overflow:hidden}
+.bar .fl{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--lime),var(--limed))}
+.bar.m .fl{background:linear-gradient(90deg,#f25aa8,var(--mag))}
+.bar.o .fl{background:linear-gradient(90deg,#ffc067,var(--org))}
+.slide.on .bar .fl{animation:grow 1.2s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,.3s)}
+@keyframes grow{to{width:var(--w)}}
+.bar b{font:700 24px var(--head);text-align:right}
+/* vertical chart */
+.cols{display:flex;align-items:flex-end;gap:26px;height:300px;padding:0 10px;border-bottom:3px solid #d9dfcf}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.col .v{font:700 20px var(--head);margin-bottom:6px}
+.col .b{width:100%;max-width:110px;height:0;border-radius:14px 14px 0 0;background:linear-gradient(180deg,var(--lime),var(--limed))}
+.col.hi .b{background:linear-gradient(180deg,#f25aa8,var(--mag))}
+.col.na .b{background:repeating-linear-gradient(45deg,#e3e7da 0 8px,#d4dac9 8px 16px)}
+.slide.on .col .b{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,.3s)}
+@keyframes rise{to{height:var(--h)}}
+.cn{display:flex;gap:26px;padding:10px 10px 0}
+.cn span{flex:1;text-align:center;font:600 17px var(--head);color:var(--soft)}
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0}
+.step{flex:1;background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 8px 28px rgba(34,47,62,.08);position:relative;margin-right:34px;border-top:6px solid var(--lime)}
+.step:last-child{margin-right:0}
+.step:not(:last-child)::after{content:"➜";position:absolute;right:-31px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--mag)}
+.step .n{width:42px;height:42px;border-radius:50%;background:var(--lime);color:#fff;font:700 21px var(--head);display:grid;place-items:center;margin-bottom:12px}
+.step h3{font-size:20px;margin-bottom:8px}.step p{font-size:16px;line-height:1.45;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chip{background:var(--limel);color:var(--limed);font:700 15px var(--head);padding:8px 16px;border-radius:30px}
+.chip.m{background:var(--magl);color:#a3005a}.chip.o{background:var(--orgl);color:#8a4f00}
+.vs{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;gap:0}
+.vs .mid{font:700 34px var(--head);color:var(--mag);text-align:center}
+ul.tick{list-style:none}
+ul.tick li{font-size:18px;line-height:1.4;padding-left:34px;position:relative;margin:11px 0;color:var(--soft)}
+ul.tick li::before{content:"✓";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--lime);color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}
+ul.tick.m li::before{background:var(--mag)}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+/* footer / nav */
+.foot{position:absolute;left:72px;bottom:18px;display:flex;align-items:center;gap:16px;z-index:3}
+.foot img{height:30px;background:var(--navy);padding:6px 12px;border-radius:10px}
+.foot span{font-size:13px;line-height:1.25;color:var(--soft);max-width:300px}
+.dark .foot span{color:#aebac7}
+.pn{position:absolute;right:72px;top:22px;font:700 15px var(--head);color:var(--soft);letter-spacing:.1em;z-index:3}
+.dark .pn{color:#aebac7}
+#prog{position:absolute;left:0;top:0;height:6px;background:linear-gradient(90deg,var(--lime),var(--org),var(--mag));width:0;transition:width .5s;z-index:10}
+#nav{position:absolute;right:72px;bottom:16px;display:flex;gap:10px;align-items:center;z-index:11}
+#nav button,#nav a{border:0;background:#fff;color:var(--ink);width:44px;height:44px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;font:700 18px var(--head);display:grid;place-items:center;text-decoration:none}
+#nav a{width:auto;padding:0 16px;border-radius:30px;font-size:14px}
+#nav button:hover,#nav a:hover{background:var(--lime);color:#fff}
+#dots{position:absolute;left:50%;transform:translateX(-50%);bottom:30px;display:flex;gap:8px;z-index:11}
+#dots i{width:9px;height:9px;border-radius:50%;background:#c8cfbf;cursor:pointer;transition:.3s}
+#dots i.on{background:var(--limed);width:26px;border-radius:6px}
+.dark ~ #dots i{background:#52627a}
+/* cover */
+.cover{display:flex;flex-direction:column;justify-content:center}
+.cover img.lg{height:62px;margin-bottom:44px;align-self:flex-start}
+.cover .tag{align-self:flex-start}
+.cover h1{font-size:62px;max-width:880px;margin-bottom:22px}
+.net{position:absolute;right:-40px;top:70px;width:520px;opacity:.9}
+.net circle{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.tag{display:inline-block;background:var(--mag);color:#fff;font:700 15px var(--head);padding:9px 20px;border-radius:30px;margin-top:26px}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;background:#fff;height:auto}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;height:auto;overflow:visible;border-radius:0}
+  .slide{position:relative;opacity:1!important;visibility:visible!important;width:1280px;height:720px;page-break-after:always;break-after:page}
+  .a,.pop{opacity:1!important;transform:none!important;animation:none!important}
+  .bar .fl{width:var(--w)!important;animation:none!important}.col .b{height:var(--h)!important;animation:none!important}
+  #nav,#dots,#prog{display:none}
+}
+/* ===== BiblioNova · interactivo ===== */
+.sw .pane{display:none}.sw .pane.on{display:block;animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sb{border:2px solid transparent;background:#fff;color:var(--ink);font:700 15px var(--head);padding:10px 18px;border-radius:30px;cursor:pointer;box-shadow:0 4px 14px rgba(34,47,62,.1);transition:.25s}
+.sb:hover{transform:translateY(-2px)}
+.sb.on{background:var(--lime);color:#fff}
+.sb.m.on{background:var(--mag)}.sb.o.on{background:var(--org)}
+.dark .sb{background:#2d3c4e;color:#fff;box-shadow:none}.dark .sb.on{background:var(--lime)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.pv{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}
+.pv.full{grid-template-columns:1fr}
+.win{background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(34,47,62,.22);overflow:hidden;border:1px solid #d9dfcf}
+.win .bar2{display:flex;align-items:center;gap:8px;background:#eef1ea;padding:8px 12px}
+.win .bar2 i{width:11px;height:11px;border-radius:50%;background:#ff6b6b}.win .bar2 i:nth-child(2){background:#ffc14d}.win .bar2 i:nth-child(3){background:var(--lime)}
+.win .url{flex:1;background:#fff;border-radius:20px;padding:4px 14px;font:600 12px var(--body);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .open{font:700 12px var(--head);color:var(--limed);text-decoration:none;background:var(--limel);padding:5px 12px;border-radius:20px;white-space:nowrap}
+.win .open:hover{background:var(--lime);color:#fff}
+.vp{position:relative;overflow:hidden;background:#f4f6f1;width:var(--W);height:var(--H)}
+.vp::before{content:"Cargando vista previa…";position:absolute;inset:0;display:grid;place-items:center;font:600 15px var(--head);color:var(--soft)}
+.vp iframe{position:absolute;left:0;top:0;width:1280px;height:calc(var(--H) / var(--s));transform:scale(var(--s));transform-origin:0 0;border:0;background:#fff;opacity:0;transition:opacity .4s}
+.vp iframe.ok{opacity:1}
+.info{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 8px 28px rgba(34,47,62,.08);border-top:6px solid var(--lime)}
+.info h3{font-size:21px;margin-bottom:8px}.info p{font-size:15.5px;line-height:1.45;color:var(--soft)}
+.info .big{font:700 40px var(--head);color:var(--limed);line-height:1;margin:10px 0 2px}
+.st{display:inline-block;font:700 12px var(--head);padding:4px 12px;border-radius:20px;background:var(--limel);color:var(--limed);margin-bottom:10px}
+.st.dev{background:var(--orgl);color:#8a4f00}
+.hint{font-size:13px;color:var(--soft);margin-top:10px}
+.pill{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 4px 14px rgba(34,47,62,.07);margin-bottom:10px;font-size:15.5px}
+.pill b{font:700 15.5px var(--head)}.pill span.s{margin-left:auto;font:700 12px var(--head);padding:4px 10px;border-radius:20px;background:var(--limel);color:var(--limed);white-space:nowrap}
+.pill span.s.d{background:var(--orgl);color:#8a4f00}
+.tl{display:flex;justify-content:space-between;position:relative;margin:34px 0 22px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;background:#d9dfcf;border-radius:4px}
+.tl .nd{position:relative;z-index:1;text-align:center;flex:1}
+.tl .nd button{width:34px;height:34px;border-radius:50%;border:4px solid #fff;background:var(--lime);cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);transition:.25s}
+.tl .nd button.on{background:var(--mag);transform:scale(1.35)}
+.tl .nd small{display:block;font:700 13px var(--head);margin-top:8px;color:var(--soft)}
+.slide.on .tl .nd{animation:up .6s forwards;opacity:0}
+@media print{.vp iframe{display:none}.sw .pane{display:block!important}}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<div id="prog"></div>
+
+
+<!-- 1 PORTADA -->
+<section class="slide dark cover" data-t="Portada">
+  <svg class="net" viewBox="0 0 520 420" aria-hidden="true">
+    <g stroke="#7FB536" stroke-opacity=".45" stroke-width="2" fill="none"><path d="M90 220 L210 110 L350 170 L430 80 M210 110 L180 300 L330 330 L350 170 M180 300 L90 220 M330 330 L450 260 L430 80"/></g>
+    <circle cx="90" cy="220" r="26" fill="#7FB536"/><circle cx="210" cy="110" r="34" fill="#E6007E" style="animation-delay:.6s"/><circle cx="350" cy="170" r="22" fill="#F59C2F" style="animation-delay:1.2s"/>
+    <circle cx="430" cy="80" r="28" fill="#7FB536" style="animation-delay:1.8s"/><circle cx="180" cy="300" r="30" fill="#F59C2F" style="animation-delay:.9s"/><circle cx="330" cy="330" r="24" fill="#E6007E" style="animation-delay:1.5s"/><circle cx="450" cy="260" r="20" fill="#7FB536" style="animation-delay:.3s"/>
+  </svg>
+  <img class="lg a" src="assets/logo-areandina-blanco.png" alt="Areandina">
+  <div class="kicker a" style="--d:.15s">Bibliotecas Areandina · Informe anual 2026</div>
+  <h1 class="a" style="--d:.3s">Informe <em>Comisión de Innovación</em></h1>
+  <p class="lead a" style="--d:.5s"><b>BiblioNova</b> es el proyecto macro que integra todas las iniciativas de la biblioteca. Nació porque desarrollábamos muchos proyectos desconectados o individuales. Aquí, lo realizado en 2026, con vista previa en vivo.</p>
+  <span class="tag pop" style="--d:.9s">Del 1 de enero al 10 de diciembre de 2026 · datos al 7 dic</span>
+</section>
+
+<!-- 2 PILARES (interactivo) -->
+<section class="slide sw" data-t="Pilares">
+  <div class="kicker a">BiblioNova integra lo que antes iba por separado</div>
+  <h2 class="a" style="--d:.1s;font-size:40px;margin-bottom:14px">Tres pilares, <em>nueve iniciativas</em></h2>
+  <div class="tabs a" style="--d:.25s"><button class="sb on" data-p="p1">1 · Experiencia de usuario</button><button class="sb m" data-p="p2">2 · Gestión institucional</button><button class="sb o" data-p="p3">3 · Academia</button></div>
+  <div class="pv" style="grid-template-columns:1fr 330px">
+    <div class="a" style="--d:.4s">
+      <div class="pane on" data-p="p1"><p class="lead" style="font-size:18px;margin-bottom:14px">La atención de siempre de una biblioteca, ahora en digital y a cualquier hora.</p>
+        <div class="pill"><b>BiblioClick</b>Portal de recursos por facultad y programa<span class="s">En operación</span></div>
+        <div class="pill"><b>Intellectus</b>Suite de 8 agentes de IA<span class="s">En operación</span></div>
+        <div class="pill"><b>Experiencias de aprendizaje</b>ApropIA y cursos en línea<span class="s">En operación</span></div>
+        <div class="pill"><b>Librín</b>Asistente virtual de la biblioteca<span class="s d">En desarrollo</span></div></div>
+      <div class="pane" data-p="p2"><p class="lead" style="font-size:18px;margin-bottom:14px">Procesos y datos de la biblioteca, resueltos con herramientas propias.</p>
+        <div class="pill"><b>Tablero SROI</b>Costos por recurso y año, 2020–2026<span class="s">En operación</span></div>
+        <div class="pill"><b>Automatización de solicitudes</b>Reservas, marketing, acreditación<span class="s">En desarrollo</span></div>
+        <div class="pill"><b>Tablero estadístico</b>Indicadores de gestión<span class="s d">En desarrollo</span></div></div>
+      <div class="pane" data-p="p3"><p class="lead" style="font-size:18px;margin-bottom:14px">Apoyo a la investigación y a la construcción de colecciones con criterio.</p>
+        <div class="pill"><b>Colecciones con Sentido</b>Informe consultable y mesas curriculares<span class="s">En operación</span></div>
+        <div class="pill"><b>CINAR</b>Portal para quien investiga<span class="s">En operación</span></div></div>
+    </div>
+    <div class="a" style="--d:.55s"><div class="grid" style="gap:14px">
+      <div class="card" style="padding:16px 22px"><div class="num"><span class="count" data-to="9">0</span><small>iniciativas</small></div></div>
+      <div class="card m" style="padding:16px 22px"><div class="num m"><span class="count" data-to="6">0</span><small>en operación</small></div></div>
+      <div class="card o" style="padding:16px 22px"><div class="num o"><span class="count" data-to="3">0</span><small>en desarrollo</small></div></div></div></div>
+  </div>
+  <p class="hint a" style="--d:.9s">Pulsa un pilar para ver cómo BiblioNova conecta sus iniciativas. Estado según el tablero BiblioNova, corte 7 de diciembre de 2026.</p>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Tablero BiblioNova · postulación WURI</span></div><div class="pn">02</div>
+</section>
+
+<!-- 3 TABLERO EN VIVO -->
+<section class="slide" data-t="Tablero BiblioNova">
+  <div class="kicker a">Vista previa en vivo</div>
+  <h2 class="a" style="--d:.1s;font-size:38px;margin-bottom:14px">El <em>tablero BiblioNova</em> que respaldó la postulación a WURI</h2>
+  <div class="win a" style="--d:.3s"><div class="bar2"><i></i><i></i><i></i><div class="url">biblionova283-boop.github.io/ecosystem-dashboard/es.html</div><a class="open" target="_blank" rel="noopener" href="https://biblionova283-boop.github.io/ecosystem-dashboard/es.html">Abrir ↗</a></div>
+    <div class="vp" style="--W:1136px;--H:270px;--s:.8875"><iframe data-src="https://biblionova283-boop.github.io/ecosystem-dashboard/es.html" title="Tablero BiblioNova"></iframe></div></div>
+  <div class="grid a" style="--d:.8s;grid-template-columns:300px 1fr;gap:18px;margin-top:14px">
+    <div class="card m" style="padding:14px 20px"><span class="st" style="background:var(--magl);color:#a3005a">Reconocimiento</span><h3 style="font-size:19px">Nominados en WURI</h3><p style="font-size:14px">World's Universities with Real Impact: este tablero respaldó la postulación de BiblioNova.</p></div>
+    <div class="card" style="padding:14px 22px"><h3 style="font-size:19px;margin-bottom:6px">La comisión en resumen</h3><p style="font-size:15px;line-height:1.45">La Comisión de Innovación trabaja con equipo de varias sedes y sin costo institucional adicional. En 2026 sesionó <b>36 veces</b> (10 en el primer semestre y 26 en el segundo), llevó los proyectos activos de 4 a <b>8</b> y reunió <b>9 iniciativas</b> en BiblioNova (6 en operación, 3 en desarrollo). Lo nuevo: el <b>repositorio general</b> de la biblioteca en GitHub.</p></div>
+  </div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Haz clic dentro del tablero para explorarlo</span></div><div class="pn">03</div>
+</section>
+
+<!-- 4 EXPERIENCIA DE USUARIO -->
+<section class="slide sw pvs" data-t="Experiencia de usuario">
+  <div class="kicker a">Pilar 1 · Experiencia de usuario</div>
+  <h2 class="a" style="--d:.1s;font-size:38px;margin-bottom:12px">Servicios digitales, <em>a cualquier hora</em></h2>
+  <div class="tabs a" style="--d:.25s">
+    <button class="sb on" data-src="https://biblionova283-boop.github.io/user-experience/biblioclick/demo/?lang=es&v=2" data-t="BiblioClick" data-s="En operación" data-k="117.531" data-kl="visitantes (sin periodo informado)" data-d="Portada que organiza los recursos digitales por facultad, programa y área. 9 micromundos.">BiblioClick</button>
+    <button class="sb m" data-src="https://biblionova283-boop.github.io/user-experience/intellectus/demo/?lang=es&v=2" data-t="Intellectus" data-s="En operación" data-k="8" data-kl="agentes de IA (Gems) · 42.303 visitantes" data-d="Asistentes entrenados con metodología propia para buscar, citar e investigar. Catalog-IA, de catalogación, está en desarrollo.">Intellectus</button>
+    <button class="sb o" data-src="https://biblionova283-boop.github.io/user-experience/apropia/demo/?lang=es&v=2" data-t="ApropIA" data-s="En operación" data-k="818" data-kl="inscritos (29 abr 2025 – 7 dic 2026)" data-d="Curso práctico sobre el uso responsable de la inteligencia artificial: 5 lecciones y 9 misiones.">ApropIA</button>
+    <button class="sb" data-src="https://biblionova283-boop.github.io/user-experience/librin/demo/?lang=es&v=2" data-t="Librín" data-s="En desarrollo" data-k="1" data-kl="chat para conversar y hacer trámites" data-d="Mascota y asistente virtual: se conectará con Koha para renovar préstamos y buscar libros físicos.">Librín</button>
+  </div>
+  <div class="pv a" style="--d:.4s">
+    <div class="win"><div class="bar2"><i></i><i></i><i></i><div class="url"></div><a class="open" target="_blank" rel="noopener" href="#">Abrir ↗</a></div><div class="vp" style="--W:814px;--H:340px;--s:.636"><iframe title="Vista previa"></iframe></div></div>
+    <div class="info"><span class="st"></span><h3></h3><div class="big"></div><p class="kl" style="font-size:14px;margin-bottom:8px"></p><p class="dd"></p></div>
+  </div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Demos del tablero BiblioNova · interactivas</span></div><div class="pn">04</div>
+</section>
+
+<!-- 5 EXPERIENCIAS DE APRENDIZAJE -->
+<section class="slide" data-t="Aprendizaje">
+  <div class="kicker a">Experiencias de aprendizaje · datos al 7 de diciembre</div>
+  <h2 class="a" style="--d:.1s"><em>3.570</em> inscripciones en 12 experiencias</h2>
+  <div class="bars" style="gap:11px">
+    <div class="bar a" style="--d:.2s;--w:100%;grid-template-columns:330px 1fr 90px;font-size:17px"><span>Nivel 3 · Normas APA</span><div class="tr" style="height:28px"><div class="fl" style="--d:.4s"></div></div><b style="font-size:21px"><span class="count" data-to="1536" data-sep="1">0</span></b></div>
+    <div class="bar m a" style="--d:.3s;--w:53.3%;grid-template-columns:330px 1fr 90px;font-size:17px"><span>ApropIA · uso responsable de la IA</span><div class="tr" style="height:28px"><div class="fl" style="--d:.5s"></div></div><b style="font-size:21px"><span class="count" data-to="818">0</span></b></div>
+    <div class="bar o a" style="--d:.4s;--w:47.1%;grid-template-columns:330px 1fr 90px;font-size:17px"><span>Nivel 1 · Orientación general</span><div class="tr" style="height:28px"><div class="fl" style="--d:.6s"></div></div><b style="font-size:21px"><span class="count" data-to="723">0</span></b></div>
+    <div class="bar a" style="--d:.5s;--w:7.2%;grid-template-columns:330px 1fr 90px;font-size:17px"><span>Bibliotecas y ODS</span><div class="tr" style="height:28px"><div class="fl" style="--d:.7s"></div></div><b style="font-size:21px"><span class="count" data-to="110">0</span></b></div>
+    <div class="bar m a" style="--d:.6s;--w:5.7%;grid-template-columns:330px 1fr 90px;font-size:17px"><span>Google Scholar + APA 7</span><div class="tr" style="height:28px"><div class="fl" style="--d:.8s"></div></div><b style="font-size:21px"><span class="count" data-to="88">0</span></b></div>
+  </div>
+  <div class="chips a" style="--d:1.1s;margin-top:16px"><span class="chip">Cuentos de Eva Luna 69</span><span class="chip m">Aprovechando recursos digitales 65</span><span class="chip o">¿Mide tu felicidad? 62</span><span class="chip">Amigos de la biblioteca 43</span><span class="chip m">+3 experiencias</span></div>
+  <p class="note a" style="--d:1.2s">Son inscripciones, no personas distintas. Tres experiencias no tienen fecha de creación disponible.</p>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Plataforma de formación de la biblioteca</span></div><div class="pn">05</div>
+</section>
+
+<!-- 6 GESTION INSTITUCIONAL -->
+<section class="slide sw pvs" data-t="Gestión institucional">
+  <div class="kicker a">Pilar 2 · Gestión institucional</div>
+  <h2 class="a" style="--d:.1s;font-size:38px;margin-bottom:12px">Datos y procesos con <em>herramientas propias</em></h2>
+  <div class="pv a" style="--d:.3s;grid-template-columns:340px 1fr">
+    <div>
+      <div class="card" style="margin-bottom:12px;padding:16px 22px"><span class="st">En operación</span><h3 style="font-size:19px">Tablero SROI</h3><p style="font-size:15px">Costos por recurso y año: <b>7 años</b> (2020–2026). Vista previa a la derecha.</p></div>
+      <div class="card m" style="margin-bottom:12px;padding:16px 22px"><span class="st dev">En desarrollo</span><h3 style="font-size:19px">Automatización de solicitudes</h3><div class="num m" style="font-size:44px"><span class="count" data-to="10255" data-sep="1">0</span></div><p style="font-size:14px">solicitudes de reserva (19 may 2025 – 9 nov 2026) · 2.635 usuarios · 74 de marketing · 15 de acreditación</p></div>
+      <div class="card o" style="padding:16px 22px"><span class="st dev">En desarrollo</span><h3 style="font-size:19px">Tablero estadístico</h3><p style="font-size:15px">Uso de <b>108 programas</b> académicos.</p></div>
+    </div>
+    <div class="win"><div class="bar2"><i></i><i></i><i></i><div class="url">Tablero SROI · demo</div><a class="open" target="_blank" rel="noopener" href="https://biblionova283-boop.github.io/institutional-management/tablero-sroi/demo/?lang=es&v=1">Abrir ↗</a></div>
+      <div class="vp" style="--W:750px;--H:410px;--s:.586"><iframe data-src="https://biblionova283-boop.github.io/institutional-management/tablero-sroi/demo/?lang=es&v=1" title="Tablero SROI"></iframe></div></div>
+  </div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Cifras con su fecha de corte, según el tablero</span></div><div class="pn">06</div>
+</section>
+
+<!-- 7 ACADEMIA -->
+<section class="slide sw pvs" data-t="Academia">
+  <div class="kicker a">Pilar 3 · Academia</div>
+  <h2 class="a" style="--d:.1s;font-size:38px;margin-bottom:12px">Investigación y <em>colecciones con criterio</em></h2>
+  <div class="tabs a" style="--d:.25s">
+    <button class="sb on" data-src="https://biblionova283-boop.github.io/academia/colecciones-con-sentido/demo/?lang=es&v=1" data-t="Colecciones con Sentido" data-s="En operación" data-k="2.382" data-kl="solicitudes realizadas" data-d="Informe consultable con filtros por título y asignatura. Reúne las Selecciones con Sentido y 3 mesas curriculares que alcanzaron a 215 personas (31 ago – 29 oct 2026).">Colecciones con Sentido</button>
+    <button class="sb m" data-src="https://biblionova283-boop.github.io/academia/cinar/demo/?lang=es&v=1" data-t="CINAR" data-s="En operación" data-k="34" data-kl="herramientas de investigación listadas" data-d="Portal para acompañar a quien investiga: publicar, medir impacto y dar visibilidad. 8 plataformas de acceso abierto y 28 suscripciones (26 oct – 1 dic 2026).">CINAR</button>
+  </div>
+  <div class="pv a" style="--d:.4s">
+    <div class="win"><div class="bar2"><i></i><i></i><i></i><div class="url"></div><a class="open" target="_blank" rel="noopener" href="#">Abrir ↗</a></div><div class="vp" style="--W:814px;--H:340px;--s:.636"><iframe title="Vista previa"></iframe></div></div>
+    <div class="info"><span class="st"></span><h3></h3><div class="big"></div><p class="kl" style="font-size:14px;margin-bottom:8px"></p><p class="dd"></p></div>
+  </div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Demos del tablero BiblioNova · interactivas</span></div><div class="pn">07</div>
+</section>
+
+<!-- 8 REPOSITORIO GENERAL -->
+<section class="slide dark sw pvs" data-t="Repositorio general">
+  <div class="kicker a">Lo nuevo de 2026</div>
+  <h2 class="a" style="--d:.1s;font-size:38px;margin-bottom:12px">Creamos el <em>repositorio general</em> de la biblioteca</h2>
+  <div class="grid g4 a" style="--d:.25s;gap:14px;margin-bottom:14px">
+    <div class="card" style="padding:12px 18px;background:#2d3c4e;box-shadow:none"><div class="num" style="color:var(--lime);font-size:40px"><span class="count" data-to="30">0</span></div><p style="color:#c9d3de;font-size:14px">repositorios en la organización</p></div>
+    <div class="card m" style="padding:12px 18px;background:#2d3c4e;box-shadow:none"><div class="num m" style="font-size:40px"><span class="count" data-to="13">0</span></div><p style="color:#c9d3de;font-size:14px">públicos · productos terminados</p></div>
+    <div class="card o" style="padding:12px 18px;background:#2d3c4e;box-shadow:none"><div class="num o" style="font-size:40px"><span class="count" data-to="12">0</span></div><p style="color:#c9d3de;font-size:14px">con página web publicada</p></div>
+    <div class="card" style="padding:12px 18px;background:#2d3c4e;box-shadow:none"><div class="num" style="color:#fff;font-size:40px"><span class="count" data-to="17">0</span></div><p style="color:#c9d3de;font-size:14px">privados · código y respaldo</p></div>
+  </div>
+  <div class="tabs a" style="--d:.4s;margin-bottom:10px">
+    <button class="sb on" data-src="https://bibliotecas-areandina.github.io/BIBLIONOVA/" data-t="BiblioNova" data-d="Tablero interactivo del ecosistema presentado en el CIBIC 2026 (Cali).">BiblioNova</button>
+    <button class="sb" data-src="https://bibliotecas-areandina.github.io/BibliometriX/" data-t="BibliometriX" data-d="Análisis bibliométrico 100 % en el navegador para exportaciones de Scopus y Web of Science.">BibliometriX</button>
+    <button class="sb" data-src="https://bibliotecas-areandina.github.io/AnalisisCuant/" data-t="AnalisisCuant" data-d="Estadística cuantitativa sin instalación: descriptiva, pruebas t, ANOVA, correlaciones y regresión.">AnalisisCuant</button>
+    <button class="sb" data-src="https://bibliotecas-areandina.github.io/Generador-ndice-H/" data-t="Índice h, g e i10" data-d="Calculadora de índices desde Excel o CSV, en el navegador.">Índice h</button>
+    <button class="sb" data-src="https://bibliotecas-areandina.github.io/reunir-ill-system/" data-t="REUNIR" data-d="Sistema de préstamo interbibliotecario con presentación web.">REUNIR</button>
+    <button class="sb" data-src="https://bibliotecas-areandina.github.io/Ruta-informacional-/" data-t="Ruta informacional" data-d="Guía interactiva sobre ciencia abierta: dónde publicar, datos de investigación y huella.">Ruta informacional</button>
+    <button class="sb" data-src="https://bibliotecas-areandina.github.io/aulas-inteligentes-gems/" data-t="Aulas inteligentes" data-d="Gems de Gemini para actividades en el intersemestral.">Aulas inteligentes</button>
+  </div>
+  <div class="pv a" style="--d:.5s;grid-template-columns:1fr 250px">
+    <div class="win"><div class="bar2"><i></i><i></i><i></i><div class="url"></div><a class="open" target="_blank" rel="noopener" href="#">Abrir ↗</a></div><div class="vp" style="--W:864px;--H:250px;--s:.675"><iframe title="Vista previa"></iframe></div></div>
+    <div class="info" style="background:#2d3c4e;box-shadow:none"><h3 style="color:#fff"></h3><p class="dd" style="color:#c9d3de"></p><p class="hint" style="color:#aebac7">github.com/BIBLIOTECAS-AREANDINA</p></div>
+  </div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina" style="background:transparent;padding:0"><span>Organización creada el 13 de nov de 2026</span></div><div class="pn">08</div>
+</section>
+
+<!-- 9 COMO FUNCIONA -->
+<section class="slide" data-t="Modelo del repositorio">
+  <div class="kicker a">Un solo hogar para el código de la biblioteca</div>
+  <h2 class="a" style="--d:.1s">Cómo se organiza el <em>repositorio</em></h2>
+  <div class="flow">
+    <div class="step a" style="--d:.3s"><div class="n">1</div><h3>Código fuente</h3><p>Cada producto tiene su respaldo interno y privado, con código, documentación e historial.</p></div>
+    <div class="step a" style="--d:.5s"><div class="n">2</div><h3>Producto terminado</h3><p>Solo lo terminado se publica en un repositorio público, sin el código de trabajo.</p></div>
+    <div class="step a" style="--d:.7s"><div class="n">3</div><h3>Página web</h3><p>GitHub Pages lo pone a un clic: 12 herramientas y presentaciones ya están en línea.</p></div>
+    <div class="step a" style="--d:.9s"><div class="n">4</div><h3>Perfil institucional</h3><p>El perfil de la organización lista los productos y guía la colaboración del equipo.</p></div>
+  </div>
+  <div class="card o a" style="--d:1.2s;margin-top:26px;padding:16px 24px"><p><b>Qué cambia:</b> el trabajo ya no depende de cuentas personales. Queda centralizado, con respaldo y acceso para el equipo de las tres sedes.</p></div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Bibliotecas Areandina · organización en GitHub</span></div><div class="pn">09</div>
+</section>
+
+<!-- 10 LINEA DE TIEMPO -->
+<section class="slide sw" data-t="Línea de tiempo">
+  <div class="kicker a">El año en la comisión</div>
+  <h2 class="a" style="--d:.1s;font-size:40px;margin-bottom:6px">Una línea de tiempo <em>interactiva</em></h2>
+  <div class="tl">
+    <div class="nd" style="--d:.3s"><button class="sb on" data-p="t1" style="padding:0"></button><small>Ene – Jun</small></div>
+    <div class="nd" style="animation-delay:.45s"><button class="sb" data-p="t2" style="padding:0"></button><small>22 jul</small></div>
+    <div class="nd" style="animation-delay:.6s"><button class="sb" data-p="t3" style="padding:0"></button><small>Jul – Dic</small></div>
+    <div class="nd" style="animation-delay:.75s"><button class="sb" data-p="t4" style="padding:0"></button><small>13 nov</small></div>
+    <div class="nd" style="animation-delay:.9s"><button class="sb" data-p="t5" style="padding:0"></button><small>7 – 10 dic</small></div>
+  </div>
+  <div class="a" style="--d:1s;min-height:230px">
+    <div class="pane on card" data-p="t1"><h3>Primer semestre: base de proyectos</h3><ul class="tick"><li><b>8 proyectos</b> activos (7 en producción y 1 en desarrollo), el doble que en 2025.</li><li><b>10 reuniones</b> de la comisión y costo institucional adicional de <b>$0</b>.</li><li>Colecciones con Sentido (27.495 títulos), Tablero SROI (95 recursos) y reservas en las 3 sedes.</li></ul></div>
+    <div class="pane card m" data-p="t2"><h3>Tablero BiblioNova en el CIBIC 2026</h3><ul class="tick m"><li>Se publica el tablero interactivo del ecosistema, presentado en Cali.</li><li>Recorre los proyectos de innovación, inteligencia artificial y automatización.</li></ul></div>
+    <div class="pane card o" data-p="t3"><h3>Segundo semestre: capacidad instalada</h3><ul class="tick"><li><b>26 reuniones</b> y nuevos miembros tras participar en el WURI.</li><li>INTELLECTUS pasa de 5 a <b>8 agentes</b>; Catalog-IA queda en desarrollo.</li><li>Normograma, control de casos, buscador de ISBN y Selecciones con Sentido.</li></ul></div>
+    <div class="pane card" data-p="t4"><h3>Nace el repositorio general</h3><ul class="tick"><li>Se crea la organización <b>BIBLIOTECAS-AREANDINA</b> en GitHub.</li><li>Los productos se publican con perfil y guía de colaboración.</li><li>El código de trabajo queda en repositorios privados de respaldo.</li></ul></div>
+    <div class="pane card m" data-p="t5"><h3>Cierre del informe</h3><ul class="tick m"><li>Datos del tablero con corte al <b>7 de diciembre</b> y del informe al 10 de diciembre.</li><li>Quedan en curso Librín, el tablero estadístico y la automatización de solicitudes.</li></ul></div>
+  </div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Pulsa un punto de la línea</span></div><div class="pn">10</div>
+</section>
+
+<!-- 11 PENDIENTES -->
+<section class="slide" data-t="Pendientes">
+  <div class="kicker a">Actividades pendientes al cierre</div>
+  <h2 class="a" style="--d:.1s">Hacia <em>2027</em></h2>
+  <div class="grid g2">
+    <div class="card a" style="--d:.3s"><div class="ic">📘</div><h3>Manual de INTELLECTUS</h3><p>Documentar la suite de 8 agentes de IA.</p></div>
+    <div class="card m a" style="--d:.45s"><div class="ic">💬</div><h3>Librín con Koha</h3><p>Resolver la integración OAuth2 para renovar préstamos y buscar libros.</p></div>
+    <div class="card o a" style="--d:.6s"><div class="ic">🗂️</div><h3>Control de casos por sede</h3><p>Terminar su construcción y definir el nombre.</p></div>
+    <div class="card n a" style="--d:.75s"><div class="ic">🎓</div><h3>Solicitudes de alfabetización</h3><p>Automatizar el flujo de solicitudes de formación.</p></div>
+  </div>
+  <div class="card a" style="--d:1s;margin-top:22px;padding:16px 24px"><p><b>Librín y tablero estadístico:</b> a cargo de practicantes de Ingeniería de Sistemas.</p></div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Cierre del informe · 10 de diciembre de 2026</span></div><div class="pn">11</div>
+</section>
+
+<!-- 12 CIERRE -->
+<section class="slide dark cover" data-t="Cierre">
+  <svg class="net" viewBox="0 0 520 420" aria-hidden="true" style="opacity:.55">
+    <g stroke="#7FB536" stroke-opacity=".45" stroke-width="2" fill="none"><path d="M90 220 L210 110 L350 170 L430 80 M210 110 L180 300 L330 330 L350 170"/></g>
+    <circle cx="90" cy="220" r="26" fill="#7FB536"/><circle cx="210" cy="110" r="34" fill="#E6007E"/><circle cx="350" cy="170" r="22" fill="#F59C2F"/><circle cx="430" cy="80" r="28" fill="#7FB536"/><circle cx="180" cy="300" r="30" fill="#F59C2F"/><circle cx="330" cy="330" r="24" fill="#E6007E"/>
+  </svg>
+  <img class="lg a" src="assets/logo-areandina-blanco.png" alt="Areandina">
+  <div class="kicker a" style="--d:.15s">9 iniciativas · 8 agentes de IA · 13 productos públicos · $0 de costo adicional</div>
+  <h1 class="a" style="--d:.3s">Innovación que <em>escala sin costo</em></h1>
+  <p class="lead a" style="--d:.5s">Equipo de la comisión: Alejandro Labrada Jimenez (líder del informe), Manuela Londoño Velandia, William Danilo Saboya Bautista y Miguel Romero Saavedra.</p>
+  <span class="tag pop" style="--d:.9s">Gracias</span>
+</section>
+
+<div id="dots"></div>
+<div id="nav"><button id="pv" aria-label="Anterior">‹</button><button id="nx" aria-label="Siguiente">›</button><a href="#" id="pdf">PDF</a><button id="fs" aria-label="Pantalla completa" style="font-size:15px">⛶</button></div>
+</div></div>
+
+<script>
+(function(){
+  var st=document.getElementById('stage'),S=[].slice.call(document.querySelectorAll('.slide')),i=0,dots=document.getElementById('dots'),prog=document.getElementById('prog');
+  S.forEach(function(s,n){var d=document.createElement('i');d.title=s.dataset.t;d.onclick=function(){go(n)};dots.appendChild(d)});
+  function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);st.style.transform='scale('+k+')'}
+  addEventListener('resize',fit);fit();
+  function fmt(n,sep){return sep?n.toLocaleString('es-CO'):String(n)}
+  function count(s){[].forEach.call(s.querySelectorAll('.count'),function(e){var to=+e.dataset.to,sep=e.dataset.sep,t0=null;function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1),v=Math.round(to*(1-Math.pow(1-p,3)));e.textContent=fmt(v,sep);if(p<1)requestAnimationFrame(f)}e.textContent='0';requestAnimationFrame(f)})}
+  function setFrame(win,src){var f=win.querySelector('iframe');if(!f||f.dataset.cur===src)return;f.dataset.cur=src;f.classList.remove('ok');f.onload=function(){f.classList.add('ok')};f.src=src;
+    var u=win.querySelector('.url');if(u&&!u.textContent.trim())u.textContent=src.replace(/^https?:\/\//,'').replace(/\?.*$/,'');var o=win.querySelector('.open');if(o)o.href=src}
+  function activate(b){var s=b.closest('.slide');[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});
+    var w=s.querySelector('.win'),u=w.querySelector('.url');u.textContent=b.dataset.src.replace(/^https?:\/\//,'').replace(/\?.*$/,'');setFrame(w,b.dataset.src);
+    var inf=s.querySelector('.info');if(inf){var q=function(k){return inf.querySelector(k)};
+      if(q('h3'))q('h3').textContent=b.dataset.t||'';
+      if(q('.st')){q('.st').textContent=b.dataset.s||'';q('.st').style.display=b.dataset.s?'':'none';q('.st').classList.toggle('dev',/desarrollo/i.test(b.dataset.s||''))}
+      if(q('.big'))q('.big').textContent=b.dataset.k||'';if(q('.kl'))q('.kl').textContent=b.dataset.kl||'';if(q('.dd'))q('.dd').textContent=b.dataset.d||''}}
+  function frames(s){[].forEach.call(s.querySelectorAll('.win'),function(w){var f=w.querySelector('iframe');if(f.dataset.src){setFrame(w,f.dataset.src)}else{var t=s.querySelector('.tabs .sb.on[data-src]')||s.querySelector('.tabs .sb[data-src]');if(t)activate(t)}})}
+  document.addEventListener('click',function(e){var b=e.target.closest('.sb');if(!b)return;b.blur();
+    if(b.dataset.p){var sw=b.closest('.sw');[].forEach.call(sw.querySelectorAll('.sb[data-p]'),function(x){x.classList.toggle('on',x===b)});[].forEach.call(sw.querySelectorAll('.pane'),function(p){p.classList.toggle('on',p.dataset.p===b.dataset.p)})}
+    else if(b.dataset.src)activate(b)});
+  function go(n){n=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.classList.toggle('on',k===n)});
+    [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===n)});
+    prog.style.width=((n+1)/S.length*100)+'%';i=n;history.replaceState(null,'','#'+(n+1));count(S[n]);frames(S[n])}
+  document.getElementById('nx').onclick=function(){go(i+1)};document.getElementById('pv').onclick=function(){go(i-1)};
+  document.getElementById('fs').onclick=function(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+  document.getElementById('pdf').onclick=function(e){e.preventDefault();print()};
+  addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f')document.getElementById('fs').click()});
+  var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null});
+  addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('.count'),function(e){e.textContent=fmt(+e.dataset.to,e.dataset.sep)})});
+  var h=parseInt((location.hash||'').slice(1),10);go(h>0?h-1:0);
+})();
+</script>
+</body>
+</html>

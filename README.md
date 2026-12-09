@@ -7,12 +7,14 @@ Presentaciones interactivas de las Bibliotecas de la Fundación Universitaria de
 | Tema | Presentación | Interactiva | PDF |
 |---|---|---|---|
 | Consorcio Colombia | Consorcio Colombia 2027 | [Ver](https://bibliotecas-areandina.github.io/presentaciones/consorcio/2027/) | [PDF](https://bibliotecas-areandina.github.io/presentaciones/consorcio/2027/Consorcio-Colombia-2027.pdf) |
+| Comisión de Innovación | Informe Comisión de Innovación 2026 | [Ver](https://bibliotecas-areandina.github.io/presentaciones/innovacion/2026/) | (botón PDF de la presentación) |
 | Alfabetización Informacional | Informe de Gestión 2026 | [Ver](https://bibliotecas-areandina.github.io/presentaciones/alfabetizacion/2026/) | (botón PDF de la presentación) |
 | Sistema ILL · REUNIR | Informe de Gestión REUNIR 2026 | [Ver](https://bibliotecas-areandina.github.io/presentaciones/sistema-ill/reunir-2026/) | [PDF](https://bibliotecas-areandina.github.io/presentaciones/sistema-ill/reunir-2026/Informe-REUNIR-2026.pdf) |
 
 ## Estructura
 
 ```
+innovacion/<año>/              ← informe de la Comisión de Innovación (BiblioNova)
 alfabetizacion/<año>/         ← informe de Alfabetización Informacional
 consorcio/<año>/              ← presentaciones del Consorcio Colombia
 sistema-ill/<nombre-año>/     ← presentaciones del sistema ILL (REUNIR)
