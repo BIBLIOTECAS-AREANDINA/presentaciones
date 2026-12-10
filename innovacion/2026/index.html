@@ -162,6 +162,18 @@ ul.tick.m li::before{background:var(--mag)}
 .tl .nd small{display:block;font:700 13px var(--head);margin-top:8px;color:var(--soft)}
 .slide.on .tl .nd{animation:up .6s forwards;opacity:0}
 @media print{.vp iframe{display:none}.sw .pane{display:block!important}}
+
+/* equipo (mismo estilo que la presentación de alfabetización) */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1040px;margin:18px auto 0}
+.mb{background:#fff;border-radius:22px;padding:28px 16px 24px;text-align:center;box-shadow:0 8px 24px rgba(34,47,62,.08);border-top:6px solid var(--lime)}
+.mb.m{border-top-color:var(--mag)}.mb.o{border-top-color:var(--org)}.mb.n{border-top-color:var(--navy)}
+.mb .ph,.mb i{display:grid;place-items:center;width:132px;height:132px;margin:0 auto 16px;border-radius:50%;object-fit:cover;border:4px solid var(--lime)}
+.mb.m .ph,.mb.m i{border-color:var(--mag)}.mb.o .ph,.mb.o i{border-color:var(--org)}.mb.n .ph,.mb.n i{border-color:var(--navy)}
+.mb i{background:#e9edf2;color:var(--navy);font:700 40px var(--head);font-style:normal}
+.mb b{display:block;font:700 19px/1.25 var(--head);min-height:48px}
+.mb .rol{display:block;margin-top:6px;font:700 13px var(--head);color:var(--limed);text-transform:uppercase;letter-spacing:.06em}
+.mb a{display:block;margin-top:8px;font:600 13px var(--body);color:var(--soft);text-decoration:none}
+.mb a:hover{color:var(--limed)}
 </style>
 </head>
 <body>
@@ -359,6 +371,19 @@ ul.tick.m li::before{background:var(--mag)}
   </div>
   <div class="card a" style="--d:1s;margin-top:22px;padding:16px 24px"><p><b>Librín y tablero estadístico:</b> a cargo de practicantes de Ingeniería de Sistemas.</p></div>
   <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Cierre del informe · 10 de diciembre de 2026</span></div><div class="pn">11</div>
+</section>
+
+<!-- 11b EQUIPO -->
+<section class="slide" data-t="Equipo">
+  <div class="kicker a">Comisión de Innovación</div>
+  <h2 class="a" style="--d:.1s">El <em>equipo</em> que lo hizo posible</h2>
+  <div class="team">
+    <div class="mb  a" style="--d:0.2s"><img class="ph" src="assets/equipo/alabrada3.jpg" alt="Alejandro Labrada Jimenez" loading="lazy"><b>Alejandro Labrada Jimenez</b><span class="rol">Líder del informe</span><a href="mailto:alabrada3@areandina.edu.co">alabrada3@areandina.edu.co</a></div>
+    <div class="mb m a" style="--d:0.3s"><img class="ph" src="assets/equipo/mlondono72.jpg" alt="Manuela Londoño Velandia" loading="lazy"><b>Manuela Londoño Velandia</b><a href="mailto:mlondono72@areandina.edu.co">mlondono72@areandina.edu.co</a></div>
+    <div class="mb o a" style="--d:0.4s"><img class="ph" src="assets/equipo/wsaboya.jpg" alt="William Danilo Saboya Bautista" loading="lazy"><b>William Danilo Saboya Bautista</b><a href="mailto:wsaboya@areandina.edu.co">wsaboya@areandina.edu.co</a></div>
+    <div class="mb n a" style="--d:0.5s"><i aria-hidden="true">MR</i><b>Miguel Romero Saavedra</b><a href="mailto:mromero210@areandina.edu.co">mromero210@areandina.edu.co</a></div>
+  </div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Bibliotecas Areandina · Bogotá, Pereira y Valledupar</span></div><div class="pn">12</div>
 </section>
 
 <!-- 12 CIERRE -->
