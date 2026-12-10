@@ -219,14 +219,8 @@ ul.tick.m li::before{background:var(--mag)}
 }
 @media print{.amb{display:none}.kicker::before{width:30px;margin-right:12px}}
 
-.alb figure{height:318px}
-.evl{flex-wrap:nowrap;gap:14px;margin-top:14px}
-.evl .qt{flex:1;font:600 14px var(--body);line-height:1.4}.evl .qt b{color:var(--navy);font-family:var(--head)}
-.evl a.qa{display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:14px;background:#fff;border:0;box-shadow:0 6px 18px rgba(34,47,62,.1);border-left:5px solid var(--lime);color:var(--navy)}
-.evl a.qa:nth-of-type(2){border-left-color:var(--mag)}.evl a.qa:nth-of-type(3){border-left-color:var(--org)}
-.evl a.qa:hover{background:#fff;color:var(--navy);transform:translateY(-3px)}
-.evl a.qa img{width:78px;height:78px;display:block}
-.evl a.qa b{display:block;font:700 14px var(--head)}.evl a.qa small{display:block;font:600 12px var(--body);color:var(--gray);margin-top:2px}
+
+.src img.qr{width:150px;height:150px;display:block;padding:8px;background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(34,47,62,.12);margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -339,10 +333,10 @@ ul.tick.m li::before{background:var(--mag)}
     <figure class="a m" style="--d:.4s"><span class="sd">Pereira</span><img src="assets/evidencias/sedes/per-manu.jpg" alt="Manuela Londoño dictando Nivel II a posgrados, Pereira" loading="lazy"><img src="assets/evidencias/sedes/per-04.jpg" alt="Formación en sala de cómputo, Pereira" loading="lazy"><img src="assets/evidencias/sedes/per-08.jpg" alt="Recursos de anatomía con Enfermería, Pereira" loading="lazy"><figcaption><b>Pereira<small>4.398 capacitados</small></b><span>9 fotos · Ver collage →</span></figcaption></figure>
     <figure class="a o" style="--d:.55s"><span class="sd">Valledupar</span><img src="assets/evidencias/sedes/vup-02.jpg" alt="Nivel II con Ingenierías, Valledupar" loading="lazy"><img src="assets/evidencias/sedes/vup-01.jpg" alt="Nivel II con Enfermería, Valledupar" loading="lazy"><img src="assets/evidencias/sedes/vup-07.jpg" alt="Nivel II con Ingenierías, Valledupar" loading="lazy"><figcaption><b>Valledupar<small>3.894 capacitados</small></b><span>12 fotos · Ver collage →</span></figcaption></figure>
   </div>
-  <div class="evl a" style="--d:.9s"><span class="qt">Pulsa un álbum para ver el collage de su sede.<br><b>Escanea para ver los soportes:</b></span>
-    <a href="https://drive.google.com/drive/folders/18uodawhK7tWtVRqnzAaCBmFtibr0tjfi" target="_blank" rel="noopener" class="qa"><img src="assets/qr/fotos.svg" alt="QR Evidencias fotográficas"><span><b>Evidencias fotográficas</b><small>Carpeta en Drive</small></span></a>
-    <a href="https://areandinaeduco.sharepoint.com/:x:/r/sites/formulariosbibliotecasareandina/_layouts/15/Doc.aspx?sourcedoc=%7BB8973B5E-47F4-4A2A-A22C-5250286AACDB%7D&file=Registro%20para%20capacitadores.xlsx&action=default" target="_blank" rel="noopener" class="qa"><img src="assets/qr/capacitadores.svg" alt="QR Registro para capacitadores"><span><b>Registro para capacitadores</b><small>Excel en SharePoint</small></span></a>
-    <a href="https://areandinaeduco.sharepoint.com/:x:/r/sites/formulariosbibliotecasareandina/_layouts/15/Doc.aspx?sourcedoc=%7BE2C3BCAB-0BED-45BE-945F-9CC7A075B7CB%7D&file=REGISTRO%20ASISTENCIA%20A%20CAPACITACIONES.xlsx&action=default" target="_blank" rel="noopener" class="qa"><img src="assets/qr/asistencia.svg" alt="QR Registro de asistencia"><span><b>Registro de asistencia</b><small>Excel en SharePoint</small></span></a></div>
+  <div class="evl a" style="--d:.9s"><span>Pulsa un álbum para ver el collage de su sede · Soportes:</span>
+    <a href="https://drive.google.com/drive/folders/18uodawhK7tWtVRqnzAaCBmFtibr0tjfi" target="_blank" rel="noopener">📁 Evidencias fotográficas</a>
+    <a href="https://areandinaeduco.sharepoint.com/:x:/r/sites/formulariosbibliotecasareandina/_layouts/15/Doc.aspx?sourcedoc=%7BB8973B5E-47F4-4A2A-A22C-5250286AACDB%7D&file=Registro%20para%20capacitadores.xlsx&action=default" target="_blank" rel="noopener">📊 Registro para capacitadores</a>
+    <a href="https://areandinaeduco.sharepoint.com/:x:/r/sites/formulariosbibliotecasareandina/_layouts/15/Doc.aspx?sourcedoc=%7BE2C3BCAB-0BED-45BE-945F-9CC7A075B7CB%7D&file=REGISTRO%20ASISTENCIA%20A%20CAPACITACIONES.xlsx&action=default" target="_blank" rel="noopener">📋 Registro de asistencia a capacitaciones</a></div>
   <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Bogotá · Pereira · Valledupar</span></div><div class="pn">07</div>
 </section>
 
@@ -361,11 +355,11 @@ ul.tick.m li::before{background:var(--mag)}
 <section class="slide" data-t="Fuentes">
   <div class="kicker a">Respaldo de los datos</div>
   <h2 class="a" style="--d:.1s">Fuentes y <em>evidencias</em></h2>
-  <p class="lead a" style="--d:.15s">Los datos presentados en este informe se tomaron de las respuestas registradas en estos formularios. Los enlaces quedan como evidencia.</p>
+  <p class="lead a" style="--d:.15s">Los datos presentados en este informe se tomaron de las respuestas registradas en estos formularios. Escanea el código QR para abrir cada respaldo.</p>
   <div class="srcs">
-    <a class="src  a" style="--d:0.25s" href="https://areandinaeduco.sharepoint.com/:x:/r/sites/formulariosbibliotecasareandina/_layouts/15/Doc.aspx?sourcedoc=%7BB8973B5E-47F4-4A2A-A22C-5250286AACDB%7D&file=Registro%20para%20capacitadores.xlsx&action=default" target="_blank" rel="noopener"><i>📊</i><b>Registro para capacitadores</b><span>Respuestas de los capacitadores: sesiones dictadas, fecha, programa, nivel y sede.</span><em>Ver respaldo ↗</em></a>
-    <a class="src m a" style="--d:0.35s" href="https://areandinaeduco.sharepoint.com/:x:/r/sites/formulariosbibliotecasareandina/_layouts/15/Doc.aspx?sourcedoc=%7BE2C3BCAB-0BED-45BE-945F-9CC7A075B7CB%7D&file=REGISTRO%20ASISTENCIA%20A%20CAPACITACIONES.xlsx&action=default" target="_blank" rel="noopener"><i>📋</i><b>Registro de asistencia a capacitaciones</b><span>Respuestas de asistencia de los usuarios a cada sesión de formación.</span><em>Ver respaldo ↗</em></a>
-    <a class="src o a" style="--d:0.45s" href="https://drive.google.com/drive/folders/18uodawhK7tWtVRqnzAaCBmFtibr0tjfi" target="_blank" rel="noopener"><i>📁</i><b>Evidencias fotográficas</b><span>Fotos y capturas de las sesiones por mes en Bogotá, Pereira y Valledupar.</span><em>Ver respaldo ↗</em></a>
+    <a class="src  a" style="--d:0.25s" href="https://areandinaeduco.sharepoint.com/:x:/r/sites/formulariosbibliotecasareandina/_layouts/15/Doc.aspx?sourcedoc=%7BB8973B5E-47F4-4A2A-A22C-5250286AACDB%7D&file=Registro%20para%20capacitadores.xlsx&action=default" target="_blank" rel="noopener"><img class="qr" src="assets/qr/capacitadores.svg" alt="Código QR: Registro para capacitadores"><b>Registro para capacitadores</b><span>Respuestas de los capacitadores: sesiones dictadas, fecha, programa, nivel y sede.</span><em>Ver respaldo ↗</em></a>
+    <a class="src m a" style="--d:0.35s" href="https://areandinaeduco.sharepoint.com/:x:/r/sites/formulariosbibliotecasareandina/_layouts/15/Doc.aspx?sourcedoc=%7BE2C3BCAB-0BED-45BE-945F-9CC7A075B7CB%7D&file=REGISTRO%20ASISTENCIA%20A%20CAPACITACIONES.xlsx&action=default" target="_blank" rel="noopener"><img class="qr" src="assets/qr/asistencia.svg" alt="Código QR: Registro de asistencia"><b>Registro de asistencia a capacitaciones</b><span>Respuestas de asistencia de los usuarios a cada sesión de formación.</span><em>Ver respaldo ↗</em></a>
+    <a class="src o a" style="--d:0.45s" href="https://drive.google.com/drive/folders/18uodawhK7tWtVRqnzAaCBmFtibr0tjfi" target="_blank" rel="noopener"><img class="qr" src="assets/qr/fotos.svg" alt="Código QR: Evidencias fotográficas"><b>Evidencias fotográficas</b><span>Fotos y capturas de las sesiones por mes en Bogotá, Pereira y Valledupar.</span><em>Ver respaldo ↗</em></a>
   </div>
   <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Fuentes del informe</span></div><div class="pn">09</div>
 </section>
