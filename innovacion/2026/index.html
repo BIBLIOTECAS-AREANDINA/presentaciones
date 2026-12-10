@@ -199,7 +199,9 @@ ul.tick.m li::before{background:var(--mag)}
 .kpi.n{border-top-color:var(--navy)}.kpi.n .v{color:var(--navy)}
 .kpi .l{display:block;margin-top:6px;font:600 13.5px/1.3 var(--body);color:var(--ink,#222F3E)}
 .kpi .l em{font-style:normal;font-weight:400;font-size:12px;color:var(--soft)}
-.tbn{isolation:isolate}.tbn .cf{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.cover img.lg{background:var(--navy);padding:12px 22px;border-radius:16px;box-sizing:content-box}.foot img,.cover img.lg{background:none!important;padding:0!important;filter:brightness(0)}</style>
+.tbn{isolation:isolate}.tbn .cf{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.cover img.lg{background:var(--navy);padding:12px 22px;border-radius:16px;box-sizing:content-box}.foot img,.cover img.lg{background:none!important;padding:0!important;filter:brightness(0)}.srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}.src{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:18px;padding:26px 24px;text-decoration:none;color:var(--navy);box-shadow:0 8px 24px rgba(34,47,62,.08);border-top:6px solid var(--lime);transition:transform .25s,box-shadow .25s}.src:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(34,47,62,.16)}.src.m{border-top-color:var(--mag)}.src.o{border-top-color:var(--org)}.src i{font-style:normal;font-size:34px}.src b{font:700 20px var(--head)}.src span{font:15px/1.45 var(--body);color:var(--soft)}.src em{margin-top:auto;font:700 14px var(--head);font-style:normal;color:var(--limed)}.src.m em{color:#a3005a}.src.o em{color:#8a4f00}.src=d[li][0];lbi.alt=d[li][1];lb.querySelector('.cap').textContent=SN[cur][0]+' · '+d[li][1]+'  ('+(li+1)+'/'+d.length+')';lbi.style.opacity=1},120);lb.classList.add('on')}
+  document.addEventListener('click',function(e){var t=e.target;
+    if(t.closest('#lbx')){if(t.closest('.pv'))show(li-1);else if(t.closest('.nx'))show(li+1);else lb.classList.remove('on');return}</style>
 </head>
 <body>
 <div id="viewport"><div id="stage">
@@ -280,7 +282,7 @@ ul.tick.m li::before{background:var(--mag)}
   <div class="kicker a">Pilar 1 · Experiencia de usuario</div>
   <h2 class="a" style="--d:.1s;font-size:38px;margin-bottom:12px">Servicios digitales, <em>a cualquier hora</em></h2>
   <div class="tabs a" style="--d:.25s">
-    <button class="sb on" data-src="https://bidig.areandina.edu.co/main-home/inicio-todas-las-facultades-micro-facultades/" data-t="BiblioClick" data-s="En operación" data-k="117.531" data-kl="visitantes acumulados · datos al 7 dic 2026" data-d="Portada de recursos digitales organizada por facultad, programa y área: 89 bases de datos suscritas, 8 facultades con micrositio y 49 programas cubiertos.">BiblioClick</button>
+    <button class="sb on" data-src="https://bidig.areandina.edu.co/main-home/inicio-todas-las-facultades-micro-facultades/" data-t="BiblioClick" data-s="En operación" data-k="117.531" data-kl="visitantes del 27 jun 2025 al 7 dic 2026" data-d="Portada de recursos digitales organizada por facultad, programa y área: 89 bases de datos suscritas, 8 facultades con micrositio y 49 programas cubiertos.">BiblioClick</button>
     <button class="sb m" data-src="https://bidig.areandina.edu.co/main-home/asistentes-de-ia/" data-t="Intellectus" data-s="En operación" data-k="8" data-kl="agentes de IA (Gems) · 42.303 visitantes" data-d="Asistentes entrenados con metodología propia para buscar, citar e investigar. Catalog-IA, de catalogación, ya está desarrollado.">Intellectus</button>
     <button class="sb o" data-src="assets/apropia.html" data-href="https://areandina-ea-odilotk-es.proxy.bidig.areandina.edu.co/clubs/68112386bcc83fc68aca89a0/lessons" data-t="ApropIA" data-s="En operación" data-k="818" data-kl="inscritos (29 abr 2025 – 7 dic 2026)" data-d="Curso práctico sobre el uso responsable de la inteligencia artificial: 5 lecciones y 9 misiones.">ApropIA</button>
     <button class="sb" data-src="https://biblionova283-boop.github.io/user-experience/librin/demo/?lang=es&v=2" data-t="Librín" data-s="En desarrollo" data-k="1" data-kl="chat para conversar y hacer trámites" data-d="Mascota y asistente virtual: se conectará con Koha para renovar préstamos y buscar libros físicos.">Librín</button>
@@ -420,6 +422,17 @@ ul.tick.m li::before{background:var(--mag)}
 </section>
 
 <!-- 12 CIERRE -->
+<section class="slide" data-t="Fuentes">
+  <div class="kicker a">Respaldo de los datos</div>
+  <h2 class="a" style="--d:.1s">Fuentes y <em>evidencias</em></h2>
+  <p class="lead a" style="--d:.15s">Los datos presentados en este informe salen de la hoja de estadística de los proyectos BiblioNova. Parte de esas cifras, como visitantes y vistas, se toman de las estadísticas de WordPress de la BIDIG. Los enlaces quedan como evidencia.</p>
+  <div class="srcs">
+    <a class="src a" style="--d:0.25s" href="https://docs.google.com/spreadsheets/d/1PyYy1nbqbPCiVzeNEd06Uq_Uk1L-y0zJgoLfqy_DeuM/edit?gid=0#gid=0" target="_blank" rel="noopener"><i>📊</i><b>Estadística Proyectos BiblioNova</b><span>Hoja con cada proyecto por pilar: medida, cantidad y periodo del dato.</span><em>Ver respaldo ↗</em></a>
+    <a class="src m a" style="--d:0.35s" href="https://bidig.areandina.edu.co/" target="_blank" rel="noopener"><i>🌐</i><b>Estadísticas de WordPress · BIDIG</b><span>Visitantes y vistas de BiblioClick, Intellectus y CINAR en el sitio de la biblioteca.</span><em>Ver sitio ↗</em></a>
+    <a class="src o a" style="--d:0.45s" href="https://drive.google.com/drive/folders/1sznj4i2COluwC5wVYtpHv52BrVBtDvt_" target="_blank" rel="noopener"><i>📁</i><b>Informe de la comisión 2025</b><span>Informe y póster GR-R-2025, base de la comparación con el cierre de 2025.</span><em>Ver respaldo ↗</em></a>
+  </div>
+  <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Fuentes del informe</span></div><div class="pn">12</div>
+</section>
 <section class="slide cover" data-t="Cierre">
   <svg class="net" viewBox="0 0 520 420" aria-hidden="true" style="opacity:.55">
     <g stroke="#7FB536" stroke-opacity=".45" stroke-width="2" fill="none"><path d="M90 220 L210 110 L350 170 L430 80 M210 110 L180 300 L330 330 L350 170"/></g>
