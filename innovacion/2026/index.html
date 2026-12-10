@@ -153,6 +153,7 @@ ul.tick.m li::before{background:var(--mag)}
 .hint{font-size:13px;color:var(--soft);margin-top:10px}
 .pill{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 4px 14px rgba(34,47,62,.07);margin-bottom:10px;font-size:15.5px}
 .pill b{font:700 15.5px var(--head)}.pill span.s{margin-left:auto;font:700 12px var(--head);padding:4px 10px;border-radius:20px;background:var(--limel);color:var(--limed);white-space:nowrap}
+.ff .pill{padding:9px 14px;margin-bottom:7px;font-size:14.5px}.ff .pill b{font-size:15px}.ff .chips{gap:7px}.ff .chip{font-size:12.5px;padding:6px 12px}.ff .card{padding:14px 18px!important}
 .pill span.s.d{background:var(--orgl);color:#8a4f00}
 .tl{display:flex;justify-content:space-between;position:relative;margin:34px 0 22px}
 .tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;background:#d9dfcf;border-radius:4px}
@@ -199,7 +200,7 @@ ul.tick.m li::before{background:var(--mag)}
 <section class="slide ff" data-t="Producción y desarrollo">
   <div class="kicker a">BiblioNova integra lo que antes iba por separado</div>
   <h2 class="a" style="--d:.1s;font-size:38px;margin-bottom:12px">Lo que <em>ya funciona</em> y lo que <em>está en desarrollo</em></h2>
-  <div class="tabs a" style="--d:.2s;margin-bottom:12px"><button class="sb on" data-f="all">Todo · 9 iniciativas</button><button class="sb" data-f="prod">En funcionamiento · 6</button><button class="sb o" data-f="dev">En desarrollo · 3</button></div>
+  <div class="tabs a" style="--d:.2s;margin-bottom:12px;align-items:center"><button class="sb on" data-f="all">Todo · 9 iniciativas</button><button class="sb" data-f="prod">En funcionamiento · 6</button><button class="sb o" data-f="dev">En desarrollo · 3</button><span class="hint" style="margin-left:auto;font-size:12.5px;max-width:330px;text-align:right">Pulsa un botón para resaltar un grupo. Estado según el tablero BiblioNova, corte 7 de diciembre de 2026.</span></div>
   <div class="grid" style="grid-template-columns:1.15fr 1fr;gap:20px">
     <div class="colp a" style="--d:.35s"><div class="card" style="padding:16px 20px"><span class="st">En funcionamiento · producción</span>
       <div class="pill"><b>BiblioClick</b>117.531 visitantes<span class="s">Experiencia</span></div>
@@ -212,10 +213,9 @@ ul.tick.m li::before{background:var(--mag)}
       <div class="pill"><b>Librín</b>Asistente virtual conectado a Koha<span class="s d">Experiencia</span></div>
       <div class="pill"><b>Tablero estadístico</b>Uso de 108 programas<span class="s d">Gestión</span></div>
       <div class="pill"><b>Automatización de solicitudes</b>Reservas y marketing ya operan<span class="s d">Gestión</span></div>
-      <p class="hint" style="margin:12px 0 6px;font-weight:700">Desarrollos dentro de las iniciativas</p>
-      <div class="chips"><span class="chip o">Catalog-IA · catalogación con IA</span><span class="chip o">Formación de usuarios</span><span class="chip o">Acreditación · por documentar</span><span class="chip o">Manual de INTELLECTUS</span></div></div></div>
+      <p class="hint" style="margin:10px 0 4px;font-weight:700">Desarrollos dentro de las iniciativas</p>
+      <div class="chips"><span class="chip">✓ Catalog-IA · catalogación con IA · desarrollado</span><span class="chip o">Formación de usuarios</span><span class="chip o">Acreditación · por documentar</span><span class="chip o">Manual de INTELLECTUS</span></div></div></div>
   </div>
-  <p class="hint a" style="--d:.9s">Pulsa un botón para resaltar un grupo. Estado según el tablero BiblioNova, corte 7 de diciembre de 2026.</p>
   <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Tablero BiblioNova · postulación WURI</span></div><div class="pn">02</div>
 </section>
 
@@ -224,8 +224,8 @@ ul.tick.m li::before{background:var(--mag)}
   <div class="kicker a">Vista previa en vivo</div>
   <h2 class="a" style="--d:.1s;font-size:36px;margin-bottom:10px">El <em>tablero BiblioNova</em> que respaldó la postulación a WURI</h2>
   <div class="win a" style="--d:.3s"><div class="bar2"><i></i><i></i><i></i><div class="url">biblionova283-boop.github.io/ecosystem-dashboard/es.html</div><a class="open" target="_blank" rel="noopener" href="https://biblionova283-boop.github.io/ecosystem-dashboard/es.html">Abrir ↗</a></div>
-    <div class="vp" style="--W:1136px;--H:320px;--s:.8875"><iframe data-src="https://biblionova283-boop.github.io/ecosystem-dashboard/es.html" title="Tablero BiblioNova"></iframe></div></div>
-  <div class="grid a" style="--d:.8s;grid-template-columns:300px 1fr;gap:18px;margin-top:14px">
+    <div class="vp" style="--W:1136px;--H:272px;--s:.8875"><iframe data-src="https://biblionova283-boop.github.io/ecosystem-dashboard/es.html" title="Tablero BiblioNova"></iframe></div></div>
+  <div class="grid a" style="--d:.8s;grid-template-columns:300px 1fr;gap:18px;margin-top:12px">
     <div class="card m" style="padding:14px 20px"><span class="st" style="background:var(--magl);color:#a3005a">Reconocimiento</span><h3 style="font-size:19px">Nominados en WURI</h3><p style="font-size:14px">World's Universities with Real Impact: este tablero respaldó la postulación de BiblioNova.</p></div>
     <div class="card" style="padding:14px 22px"><h3 style="font-size:19px;margin-bottom:6px">La comisión en resumen</h3><p style="font-size:15px;line-height:1.45">La Comisión de Innovación trabaja con equipo de varias sedes y sin costo institucional adicional. En 2026 sesionó <b>36 veces</b> (10 en el primer semestre y 26 en el segundo), llevó los proyectos activos de 4 a <b>8</b> y reunió <b>9 iniciativas</b> en BiblioNova (6 en operación, 3 en desarrollo). Lo nuevo: el <b>repositorio general</b> de la biblioteca en GitHub.</p></div>
   </div>
@@ -352,7 +352,7 @@ ul.tick.m li::before{background:var(--mag)}
   <div class="a" style="--d:1s;min-height:230px">
     <div class="pane on card" data-p="t1"><h3>Primer semestre: base de proyectos</h3><ul class="tick"><li><b>8 proyectos</b> activos (7 en producción y 1 en desarrollo), el doble que en 2025.</li><li><b>10 reuniones</b> de la comisión y costo institucional adicional de <b>$0</b>.</li><li>Colecciones con Sentido (27.495 títulos), Tablero SROI (95 recursos) y reservas en las 3 sedes.</li></ul></div>
     <div class="pane card m" data-p="t2"><h3>Tablero BiblioNova en el CIBIC 2026</h3><ul class="tick m"><li>Se publica el tablero interactivo del ecosistema, presentado en Cali.</li><li>Recorre los proyectos de innovación, inteligencia artificial y automatización.</li></ul></div>
-    <div class="pane card o" data-p="t3"><h3>Segundo semestre: capacidad instalada</h3><ul class="tick"><li><b>26 reuniones</b> y nuevos miembros tras participar en el WURI.</li><li>INTELLECTUS pasa de 5 a <b>8 agentes</b>; Catalog-IA queda en desarrollo.</li><li>Normograma, control de casos, buscador de ISBN y Selecciones con Sentido.</li></ul></div>
+    <div class="pane card o" data-p="t3"><h3>Segundo semestre: capacidad instalada</h3><ul class="tick"><li><b>26 reuniones</b> y nuevos miembros tras participar en el WURI.</li><li>INTELLECTUS pasa de 5 a <b>8 agentes</b>; Catalog-IA queda desarrollado.</li><li>Normograma, control de casos, buscador de ISBN y Selecciones con Sentido.</li></ul></div>
     <div class="pane card" data-p="t4"><h3>Nace el repositorio general</h3><ul class="tick"><li>Se crea la organización <b>BIBLIOTECAS-AREANDINA</b> en GitHub.</li><li>Los productos se publican con perfil y guía de colaboración.</li><li>El código de trabajo queda en repositorios privados de respaldo.</li></ul></div>
     <div class="pane card m" data-p="t5"><h3>Cierre del informe</h3><ul class="tick m"><li>Datos del tablero con corte al <b>7 de diciembre</b> y del informe al 10 de diciembre.</li><li>Quedan en curso Librín, el tablero estadístico y la automatización de solicitudes.</li></ul></div>
   </div>
