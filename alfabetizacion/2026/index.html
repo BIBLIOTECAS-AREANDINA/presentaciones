@@ -189,12 +189,14 @@ ul.tick.m li::before{background:var(--mag)}
 /* ── Capa de animaciones (2026-12-10) ── */
 .slide{isolation:isolate}
 .amb{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
-.amb i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.16}
-.amb i:nth-child(1){width:380px;height:380px;background:var(--lime);left:-120px;top:-80px}
-.amb i:nth-child(2){width:320px;height:320px;background:var(--mag);right:-90px;bottom:-60px;opacity:.1}
-.amb i:nth-child(3){width:260px;height:260px;background:var(--org);right:28%;top:38%;opacity:.1}
+.amb i{position:absolute;display:block;opacity:.55}
+.amb i.c{border-radius:50%}
+.amb i.r{border-radius:50%;background:none!important;border:3px solid currentColor}
+.amb i.x{background:none!important}
+.amb i.x::before,.amb i.x::after{content:"";position:absolute;left:50%;top:0;width:3px;height:100%;margin-left:-1.5px;border-radius:2px;background:currentColor}
+.amb i.x::after{transform:rotate(90deg)}
+.amb i.l{height:4px!important;border-radius:4px}
 .kicker::before{content:"";display:inline-block;width:0;height:3px;border-radius:2px;background:var(--mag);vertical-align:middle;margin-right:0}
-h2 em{background:linear-gradient(transparent 64%,rgba(127,181,54,.22) 0) no-repeat;background-size:0 100%}
 .card,.mb,.src,.chip{transition:translate .25s ease,box-shadow .25s ease}
 .card:hover,.mb:hover{translate:0 -6px;box-shadow:0 18px 38px rgba(34,47,62,.15)}
 .ph{transition:scale .3s ease}.ph:hover{scale:1.08}
@@ -202,16 +204,10 @@ h2 em{background:linear-gradient(transparent 64%,rgba(127,181,54,.22) 0) no-repe
 @media screen and (prefers-reduced-motion:no-preference){
  .slide.on{animation:slIn .55s ease both}
  @keyframes slIn{from{opacity:0;transform:scale(.985)}}
- .slide.on .amb i:nth-child(1){animation:dr1 16s ease-in-out infinite alternate}
- .slide.on .amb i:nth-child(2){animation:dr2 19s ease-in-out infinite alternate}
- .slide.on .amb i:nth-child(3){animation:dr3 22s ease-in-out infinite alternate}
- @keyframes dr1{to{transform:translate(140px,90px) scale(1.15)}}
- @keyframes dr2{to{transform:translate(-160px,-70px) scale(1.2)}}
- @keyframes dr3{to{transform:translate(-120px,60px) scale(.85)}}
+ .slide.on .amb i{animation:flo var(--t,9s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+ @keyframes flo{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--mx,10px),var(--my,-18px)) rotate(var(--rt,40deg))}}
  .slide.on .kicker::before{animation:kb .6s .25s cubic-bezier(.2,.7,.2,1) forwards}
  @keyframes kb{to{width:30px;margin-right:12px}}
- .slide.on h2 em{animation:hl .9s .55s cubic-bezier(.2,.7,.2,1) forwards}
- @keyframes hl{to{background-size:100% 100%}}
  .slide.on .chip{animation:chipIn .5s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * .08s + .9s)}
  @keyframes chipIn{from{opacity:0;transform:scale(.6)}}
  .slide.on .oimg{animation:pan 10s ease-in-out infinite alternate}
@@ -221,7 +217,7 @@ h2 em{background:linear-gradient(transparent 64%,rgba(127,181,54,.22) 0) no-repe
  .slide.on .pn{animation:pnIn .5s .2s ease backwards}
  @keyframes pnIn{from{opacity:0;transform:translateY(-10px)}}
 }
-@media print{.amb{display:none}h2 em{background-size:100% 100%}.kicker::before{width:30px;margin-right:12px}}
+@media print{.amb{display:none}.kicker::before{width:30px;margin-right:12px}}
 </style>
 </head>
 <body>
@@ -451,7 +447,10 @@ h2 em{background:linear-gradient(transparent 64%,rgba(127,181,54,.22) 0) no-repe
 })();
 </script>
 
-<script>(function(){[].forEach.call(document.querySelectorAll('.slide'),function(sl){if(!sl.classList.contains('cover')){var a=document.createElement('div');a.className='amb';a.setAttribute('aria-hidden','true');a.innerHTML='<i></i><i></i><i></i>';sl.insertBefore(a,sl.firstChild)}
+<script>window.__amb=function(){var C=['#7FB536','#E6007E','#F59C2F','#7FB536','#222F3E'],T=['c','r','x','l','c','r'],P=[[3,18],[6,62],[2,88],[18,6],[30,94],[47,4],[62,93],[78,8],[92,20],[95,55],[90,86],[70,50],[38,40],[12,40]],h='';
+for(var k=0;k<P.length;k++){var t=T[k%T.length],col=C[(k*3)%C.length],sz=t==='c'?8+(k*5)%10:t==='r'?20+(k*7)%22:t==='x'?14+(k*3)%8:26+(k*5)%18;
+var st='left:'+P[k][0]+'%;top:'+P[k][1]+'%;width:'+sz+'px;height:'+sz+'px;color:'+col+';background:'+col+';--t:'+(7+(k*13)%9)+'s;--dl:-'+((k*1.7)%6).toFixed(1)+'s;--mx:'+((k%2?1:-1)*(8+(k*5)%16))+'px;--my:'+(-(10+(k*7)%22))+'px;--rt:'+((k%3-1)*(30+(k*11)%60))+'deg';
+h+='<i class="'+t+'" style="'+st+'"></i>'}return h}</script><script>(function(){[].forEach.call(document.querySelectorAll('.slide'),function(sl){if(!sl.classList.contains('cover')){var a=document.createElement('div');a.className='amb';a.setAttribute('aria-hidden','true');a.innerHTML=window.__amb();sl.insertBefore(a,sl.firstChild)}
 [].forEach.call(sl.querySelectorAll('.chips'),function(c){[].forEach.call(c.children,function(x,i){x.style.setProperty('--i',i)})});
 [].forEach.call(sl.querySelectorAll('.ph'),function(x,i){x.style.setProperty('--i',i)})})})();</script></body>
 </html>
