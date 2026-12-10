@@ -120,6 +120,17 @@ ul.tick.m li::before{background:var(--mag)}
 .gal .sd{position:absolute;left:10px;top:10px;z-index:2;background:var(--lime);color:#fff;font:700 12px var(--head);padding:4px 10px;border-radius:20px}
 .gal .m .sd{background:var(--mag)}.gal .o .sd{background:var(--org)}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;font:700 12.5px var(--head);color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.gal.alb{grid-template-columns:repeat(3,1fr);gap:22px}
+.gal.alb figure{height:388px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 112px;gap:6px;padding:6px;background:#fff;border-bottom:0;border-top:6px solid var(--lime);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.gal.alb figure.m{border-top-color:var(--mag)}.gal.alb figure.o{border-top-color:var(--org)}
+.gal.alb img{border-radius:10px}.gal.alb img:first-of-type{grid-column:1/3}
+.gal.alb figure:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(34,47,62,.22)}
+.gal.alb figure:hover img{transform:scale(1.04)}
+.gal.alb .sd{left:16px;top:16px}
+.gal.alb figcaption{left:6px;right:6px;bottom:124px;border-radius:0 0 10px 10px;padding:40px 14px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.gal.alb figcaption b{font:700 24px var(--head);line-height:1.05}.gal.alb figcaption small{display:block;font:700 15px var(--head);color:#fff;opacity:.95;margin-top:3px}
+.gal.alb figcaption span{font:700 12.5px var(--head);background:var(--lime);padding:6px 11px;border-radius:20px;white-space:nowrap}
+.gal.alb .m figcaption span{background:var(--mag)}.gal.alb .o figcaption span{background:var(--org)}
 #lbx{position:fixed;inset:0;background:rgba(10,14,20,.9);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}
 #lbx.on{display:flex}#lbx img{max-width:92vw;max-height:88vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .team{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
@@ -280,15 +291,12 @@ ul.tick.m li::before{background:var(--mag)}
 <section class="slide" data-t="Evidencias">
   <div class="kicker a">Evidencias fotográficas · 2026</div>
   <h2 class="a" style="--d:.1s;font-size:40px;margin-bottom:18px">Así se vivió la formación <em>en las tres sedes</em></h2>
-  <div class="gal">
-    <figure class="a" style="--d:.25s"><span class="sd">Bogotá</span><img src="assets/evidencias/bog-apropia-radiologia-1.jpg" alt="ApropIA con Radiología, Bogotá" loading="lazy"><figcaption>ApropIA · Radiología · nov</figcaption></figure>
-    <figure class="a" style="--d:.35s"><span class="sd">Bogotá</span><img src="assets/evidencias/bog-apropia-radiologia-2.jpg" alt="ApropIA con Radiología, Bogotá" loading="lazy"><figcaption>ApropIA · Radiología · nov</figcaption></figure>
-    <figure class="a m" style="--d:.45s"><span class="sd">Pereira</span><img src="assets/evidencias/per-enfermeria.jpg" alt="Nivel II con Enfermería, Pereira" loading="lazy"><figcaption>Nivel II · Enfermería · feb</figcaption></figure>
-    <figure class="a m" style="--d:.55s"><span class="sd">Pereira</span><img src="assets/evidencias/per-posgrados.jpg" alt="Nivel II con posgrados, Pereira" loading="lazy"><figcaption>Nivel II · Posgrados · feb</figcaption></figure>
-    <figure class="a o" style="--d:.65s"><span class="sd">Valledupar</span><img src="assets/evidencias/vup-psicologia.jpg" alt="Nivel II con Psicología, Valledupar" loading="lazy"><figcaption>Nivel II · Psicología · nov</figcaption></figure>
-    <figure class="a o" style="--d:.75s"><span class="sd">Valledupar</span><img src="assets/evidencias/vup-licenciatura.jpg" alt="Nivel I con Licenciatura, Valledupar" loading="lazy"><figcaption>Nivel I · Licenciatura · nov</figcaption></figure>
+  <div class="gal alb">
+    <figure class="a " style="--d:.25s"><span class="sd">Bogotá</span><img src="assets/evidencias/sedes/bog-04.jpg" alt="Nivel I con Psicología, Bogotá" loading="lazy"><img src="assets/evidencias/sedes/bog-05.jpg" alt="Nivel II con Enfermería, Bogotá" loading="lazy"><img src="assets/evidencias/sedes/bog-07.jpg" alt="Nivel III Normas APA con Enfermería, Bogotá" loading="lazy"><figcaption><b>Bogotá<small>10.491 capacitados</small></b><span>11 fotos · Ver collage →</span></figcaption></figure>
+    <figure class="a m" style="--d:.4s"><span class="sd">Pereira</span><img src="assets/evidencias/sedes/per-08.jpg" alt="Recursos de anatomía con Enfermería, Pereira" loading="lazy"><img src="assets/evidencias/sedes/per-04.jpg" alt="Formación en sala de cómputo, Pereira" loading="lazy"><img src="assets/evidencias/sedes/per-07.jpg" alt="Formación con Deportes, Pereira" loading="lazy"><figcaption><b>Pereira<small>4.398 capacitados</small></b><span>9 fotos · Ver collage →</span></figcaption></figure>
+    <figure class="a o" style="--d:.55s"><span class="sd">Valledupar</span><img src="assets/evidencias/sedes/vup-02.jpg" alt="Nivel II con Ingenierías, Valledupar" loading="lazy"><img src="assets/evidencias/sedes/vup-01.jpg" alt="Nivel II con Enfermería, Valledupar" loading="lazy"><img src="assets/evidencias/sedes/vup-07.jpg" alt="Nivel II con Ingenierías, Valledupar" loading="lazy"><figcaption><b>Valledupar<small>3.894 capacitados</small></b><span>12 fotos · Ver collage →</span></figcaption></figure>
   </div>
-  <div class="evl a" style="--d:.9s"><span>Pulsa una foto para ver el collage de su sede · Soportes:</span>
+  <div class="evl a" style="--d:.9s"><span>Pulsa un álbum para ver el collage de su sede · Soportes:</span>
     <a href="https://drive.google.com/drive/folders/18uodawhK7tWtVRqnzAaCBmFtibr0tjfi" target="_blank" rel="noopener">📁 Evidencias fotográficas</a>
     <a href="https://areandinaeduco.sharepoint.com/:x:/r/sites/formulariosbibliotecasareandina/_layouts/15/Doc.aspx?sourcedoc=%7BB8973B5E-47F4-4A2A-A22C-5250286AACDB%7D&file=Registro%20para%20capacitadores.xlsx&action=default" target="_blank" rel="noopener">📊 Registro para capacitadores</a>
     <a href="https://areandinaeduco.sharepoint.com/:x:/r/sites/formulariosbibliotecasareandina/_layouts/15/Doc.aspx?sourcedoc=%7BE2C3BCAB-0BED-45BE-945F-9CC7A075B7CB%7D&file=REGISTRO%20ASISTENCIA%20A%20CAPACITACIONES.xlsx&action=default" target="_blank" rel="noopener">📋 Registro de asistencia a capacitaciones</a></div>
