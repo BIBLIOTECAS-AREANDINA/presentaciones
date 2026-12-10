@@ -185,7 +185,44 @@ ul.tick.m li::before{background:var(--mag)}
   #nav,#dots,#prog{display:none}
 }
 
-.oimg{display:block;width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:14px}</style>
+.oimg{display:block;width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:14px}
+/* ── Capa de animaciones (2026-12-10) ── */
+.slide{isolation:isolate}
+.amb{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.amb i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.16}
+.amb i:nth-child(1){width:380px;height:380px;background:var(--lime);left:-120px;top:-80px}
+.amb i:nth-child(2){width:320px;height:320px;background:var(--mag);right:-90px;bottom:-60px;opacity:.1}
+.amb i:nth-child(3){width:260px;height:260px;background:var(--org);right:28%;top:38%;opacity:.1}
+.kicker::before{content:"";display:inline-block;width:0;height:3px;border-radius:2px;background:var(--mag);vertical-align:middle;margin-right:0}
+h2 em{background:linear-gradient(transparent 64%,rgba(127,181,54,.22) 0) no-repeat;background-size:0 100%}
+.card,.mb,.src,.chip{transition:translate .25s ease,box-shadow .25s ease}
+.card:hover,.mb:hover{translate:0 -6px;box-shadow:0 18px 38px rgba(34,47,62,.15)}
+.ph{transition:scale .3s ease}.ph:hover{scale:1.08}
+.col .b{transition:filter .2s}.col:hover .b{filter:brightness(1.12) saturate(1.1)}
+@media screen and (prefers-reduced-motion:no-preference){
+ .slide.on{animation:slIn .55s ease both}
+ @keyframes slIn{from{opacity:0;transform:scale(.985)}}
+ .slide.on .amb i:nth-child(1){animation:dr1 16s ease-in-out infinite alternate}
+ .slide.on .amb i:nth-child(2){animation:dr2 19s ease-in-out infinite alternate}
+ .slide.on .amb i:nth-child(3){animation:dr3 22s ease-in-out infinite alternate}
+ @keyframes dr1{to{transform:translate(140px,90px) scale(1.15)}}
+ @keyframes dr2{to{transform:translate(-160px,-70px) scale(1.2)}}
+ @keyframes dr3{to{transform:translate(-120px,60px) scale(.85)}}
+ .slide.on .kicker::before{animation:kb .6s .25s cubic-bezier(.2,.7,.2,1) forwards}
+ @keyframes kb{to{width:30px;margin-right:12px}}
+ .slide.on h2 em{animation:hl .9s .55s cubic-bezier(.2,.7,.2,1) forwards}
+ @keyframes hl{to{background-size:100% 100%}}
+ .slide.on .chip{animation:chipIn .5s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * .08s + .9s)}
+ @keyframes chipIn{from{opacity:0;transform:scale(.6)}}
+ .slide.on .oimg{animation:pan 10s ease-in-out infinite alternate}
+ @keyframes pan{from{object-position:50% 30%}to{object-position:50% 70%}}
+ .slide.on .ph{animation:phIn .6s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * .06s + .3s)}
+ @keyframes phIn{from{opacity:0;scale:.6}}
+ .slide.on .pn{animation:pnIn .5s .2s ease backwards}
+ @keyframes pnIn{from{opacity:0;transform:translateY(-10px)}}
+}
+@media print{.amb{display:none}h2 em{background-size:100% 100%}.kicker::before{width:30px;margin-right:12px}}
+</style>
 </head>
 <body>
 <div id="viewport"><div id="stage">
@@ -414,5 +451,7 @@ ul.tick.m li::before{background:var(--mag)}
 })();
 </script>
 
-</body>
+<script>(function(){[].forEach.call(document.querySelectorAll('.slide'),function(sl){if(!sl.classList.contains('cover')){var a=document.createElement('div');a.className='amb';a.setAttribute('aria-hidden','true');a.innerHTML='<i></i><i></i><i></i>';sl.insertBefore(a,sl.firstChild)}
+[].forEach.call(sl.querySelectorAll('.chips'),function(c){[].forEach.call(c.children,function(x,i){x.style.setProperty('--i',i)})});
+[].forEach.call(sl.querySelectorAll('.ph'),function(x,i){x.style.setProperty('--i',i)})})})();</script></body>
 </html>
