@@ -577,8 +577,14 @@ ul.tick.m li::before{background:var(--mag)}
   var RONDAS=5,SEG=25;
   var SEDES=['Bogotá','Pereira','Valledupar'];
   var EQUIPO={'Bogotá':['Andrea','Julián','Paola'],'Pereira':['Camilo','Lorena','Mateo'],'Valledupar':['Daniela','Sergio','Valeria']};
-  var NIVELES=['Nivel 1','Nivel 2','Nivel 3','Nivel 4','ApropIA'];
-  var TEMAS=['Búsqueda en bases de datos','Normas APA 7','Gestores bibliográficos','Revisión de literatura','IA para buscar información','Catálogo y repositorio'];
+  // Niveles tal como aparecen en el portal de solicitudes, cada uno con temas que le corresponden
+  var NIVELES=[
+    {n:'Nivel 1',t:'Orientación general',temas:['Servicios de la biblioteca','Catálogo y repositorio institucional']},
+    {n:'Nivel 2',t:'Búsqueda y recuperación',temas:['Búsqueda en bases de datos','Estrategias de búsqueda avanzada']},
+    {n:'Nivel 3-I',t:'Gestores bibliográficos',temas:['Zotero para organizar referencias','Mendeley para el trabajo de grado']},
+    {n:'Nivel 3-II',t:'Normas de citación',temas:['Normas APA 7','Normas Vancouver']},
+    {n:'Nivel 3-III',t:'ApropIA',temas:['IA para buscar información','Uso responsable de la IA']},
+    {n:'Nivel 4',t:'Servicios para el investigador',temas:['Perfil ORCID y CvLAC','Dónde publicar: revistas e indicadores']}];
   var PROGRAMAS=['Enfermería','Psicología','Derecho','Ingeniería de Sistemas','Contaduría','Radiología','Administración'];
   var NOMBRES=['Laura M.','Santiago R.','Natalia G.','Felipe T.','Mariana C.','Andrés P.','Juliana V.'];
   var r=function(a){return a[Math.floor(Math.random()*a.length)]},mez=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
@@ -586,30 +592,43 @@ ul.tick.m li::before{background:var(--mag)}
   var st,tmr=null,t0=0,bloque=false;
 
   function nuevaSolicitud(n){
-    var sede=r(SEDES),virt=Math.random()<.3,mes=2+Math.floor(Math.random()*9),dia=1+Math.floor(Math.random()*27),h=8+Math.floor(Math.random()*9);
-    return {n:n,sede:sede,modalidad:virt?'Virtual':'Presencial',nivel:r(NIVELES),tema:r(TEMAS),programa:r(PROGRAMAS),quien:r(NOMBRES),
-      fecha:'2027-'+pad(mes)+'-'+pad(dia),hi:pad(h)+':00',hf:pad(h+1)+':00',giro:Math.random()<.35};
+    var sede=r(SEDES),virt=Math.random()<.3,nv=r(NIVELES),d,dow,h;
+    // Fechas válidas según el sistema: nunca domingo; lunes a viernes inicio 8:00–18:00; sábado inicio 8:00–11:00
+    do{d=new Date(2027,1+Math.floor(Math.random()*10),1+Math.floor(Math.random()*28));dow=d.getDay()}while(dow===0);
+    h=dow===6?8+Math.floor(Math.random()*4):8+Math.floor(Math.random()*11);
+    return {n:n,sede:sede,modalidad:virt?'Virtual':'Presencial',nivel:nv.n,nivelT:nv.t,tema:r(nv.temas),programa:r(PROGRAMAS),quien:r(NOMBRES),
+      fecha:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),dia:['dom','lun','mar','mié','jue','vie','sáb'][dow],hi:pad(h)+':00',hf:pad(h+1)+':00',giro:Math.random()<.35};
   }
   function buzon(s){return s.modalidad==='Virtual'?'Pereira':s.sede}
 
   function etapas(s){
-    var b=buzon(s),eq=EQUIPO[s.sede],otra=r(SEDES.filter(function(x){return x!==s.sede})),bien=eq[0],ocup=eq[1],lejos=r(EQUIPO[otra]);
+    var b=buzon(s),eq=mez(EQUIPO[s.sede]),otra=r(SEDES.filter(function(x){return x!==s.sede})),bien=eq[0],ocup=eq[1],lejos=r(EQUIPO[otra]);
     var hOcup=s.hi+'–'+s.hf;
     var E=[];
     E.push({p:'¿A qué buzón llega esta solicitud?',ops:SEDES.map(function(x){return {t:'Biblioteca '+x,d:'biblioteca'+x.toLowerCase().replace('á','a')+'@areandina.edu.co',ok:x===b}}),
-      fb:s.modalidad==='Virtual'?'Las sesiones <b>virtuales</b> las gestiona el buzón de <b>Pereira</b>.':'Las presenciales van al buzón de <b>la sede del solicitante</b>: '+s.sede+'.'});
-    E.push({p:'La biblioteca asigna. ¿Quién puede dictarla?',ops:mez([
-      {t:bien+' · '+s.sede,d:'Libre en ese horario',ok:true},
-      {t:ocup+' · '+s.sede,d:'Ya tiene una sesión '+hOcup,ok:false},
-      {t:lejos+' · '+otra,d:'Libre, pero de otra sede',ok:false}]),
-      fb:'Primero el equipo de <b>la sede</b> y <b>sin cruces de horario</b>; el sistema revisa el Calendar antes de agendar.'});
+      fb:s.modalidad==='Virtual'?'Toda sesión <b>virtual</b>, sea de la sede que sea, llega al buzón de <b>Pereira</b>.':'Las presenciales llegan al buzón de <b>la sede del solicitante</b>: '+s.sede+'.'});
+    if(s.modalidad==='Virtual'){
+      // Virtual: puede dictarla alguien de cualquier sede; lo que importa es estar activo y sin cruce de horario
+      var deOtra=Math.random()<.5,libreSede=deOtra?otra:s.sede;bien=deOtra?lejos:eq[0];
+      E.push({p:'La biblioteca asigna. ¿Quién puede dictarla?',ops:mez([
+        {t:bien+' · '+libreSede,d:'Activo y sin sesiones a esa hora',ok:true},
+        {t:ocup+' · '+s.sede,d:'Ya tiene una sesión '+hOcup,ok:false},
+        {t:eq[2]+' · '+s.sede,d:'Marcado como no disponible en el equipo',ok:false}]),
+        fb:'En las <b>virtuales</b> puede dictar alguien de cualquier sede: el sistema solo deja asignar a quien está <b>activo</b> y <b>sin cruce de horario</b> en su Calendar.'});
+    }else{
+      E.push({p:'La biblioteca asigna. ¿Quién puede dictarla?',ops:mez([
+        {t:bien+' · '+s.sede,d:'Activo y sin sesiones a esa hora',ok:true},
+        {t:ocup+' · '+s.sede,d:'Ya tiene una sesión '+hOcup,ok:false},
+        {t:lejos+' · '+otra,d:'Trabaja en '+otra+', no en '+s.sede,ok:false}]),
+        fb:'Es <b>presencial</b> en '+s.sede+': alguien del equipo de esa sede, <b>activo</b> y <b>sin cruce de horario</b> (el sistema revisa su Calendar).'});
+    }
     var ok='AD-PF-'+s.fecha+'-Formación '+s.nivel+', '+s.tema+', '+s.programa;
     var mm=s.fecha.slice(5,7),dd=s.fecha.slice(8,10);
     E.push({p:'Se crea la carpeta de evidencias. ¿Con qué nombre?',ops:mez([
       {t:ok,d:'Dentro de AD-PF-2027-'+mm+'-Formaciones '+s.sede,ok:true,mono:1},
-      {t:'Fotos capacitación '+s.quien+' (final)',d:'En “Mi unidad”',ok:false,mono:1},
-      {t:'AD-PF-'+dd+'-'+mm+'-2027-Formación '+s.nivel,d:'Fecha al revés',ok:false,mono:1}]),
-      fb:'Nomenclatura del Drive de la comisión: <b>AD-PF-AAAA-MM-DD-Formación Nivel, Tema, Programa</b>.'});
+      {t:'Fotos capacitación '+s.quien+' (final)',d:'Dentro de AD-PF-2027-'+mm+'-Formaciones '+s.sede,ok:false,mono:1},
+      {t:'AD-PF-'+dd+'-'+mm+'-2027-Formación '+s.nivel+', '+s.tema,d:'Dentro de AD-PF-2027-'+mm+'-Formaciones '+s.sede,ok:false,mono:1}]),
+      fb:'El sistema la nombra solo con la nomenclatura del Drive de la comisión: <b>AD-PF-año-mes-día-Formación Nivel, Tema, Programa</b>.'});
     if(s.giro){
       E.push({p:'¡Imprevisto! '+bien+' no puede asistir. ¿Qué hace?',sello:'Imprevisto',ops:mez([
         {t:'Clic en “No puedo asistir” del correo',d:'Vuelve a la biblioteca para reasignar',ok:true},
@@ -630,7 +649,7 @@ ul.tick.m li::before{background:var(--mag)}
     $('jg-ticket').outerHTML='<article class="jg-ticket" id="jg-ticket" aria-live="polite">'+(s.giro&&st.k===3?'<span class="sello">Imprevisto</span>':'')+
       '<h4>Solicitud '+s.n+' de '+RONDAS+'</h4><div class="q">'+s.tema+'</div><dl>'+
       '<dt>Solicitante</dt><dd>'+s.quien+'</dd><dt>Programa</dt><dd>'+s.programa+'</dd><dt>Sede</dt><dd>'+s.sede+'</dd>'+
-      '<dt>Modalidad</dt><dd>'+s.modalidad+'</dd><dt>Nivel</dt><dd>'+s.nivel+'</dd><dt>Fecha</dt><dd>'+s.fecha+' · '+s.hi+'</dd></dl></article>';
+      '<dt>Modalidad</dt><dd>'+s.modalidad+'</dd><dt>Nivel</dt><dd>'+s.nivel+' · '+s.nivelT+'</dd><dt>Fecha</dt><dd>'+s.dia+' '+s.fecha+' · '+s.hi+'–'+s.hf+'</dd></dl></article>';
   }
   function ruta(){[].forEach.call($('jg-ruta').children,function(li,k){li.className=k<st.k?(st.res[k]?'ok':'mal'):(k===st.k?'act':'')})}
 
