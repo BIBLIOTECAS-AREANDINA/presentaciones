@@ -147,7 +147,7 @@ ul.tick.m li::before{background:var(--mag)}
 .vp iframe.ok{opacity:1}
 .info{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 8px 28px rgba(34,47,62,.08);border-top:6px solid var(--lime)}
 .info h3{font-size:21px;margin-bottom:8px}.info p{font-size:15.5px;line-height:1.45;color:var(--soft)}
-.info .big{font:700 40px var(--head);color:var(--limed);line-height:1;margin:10px 0 2px}
+.info .big{font:700 30px var(--head);color:var(--limed);line-height:1;margin:10px 0 2px}
 .st{display:inline-block;font:700 12px var(--head);padding:4px 12px;border-radius:20px;background:var(--limel);color:var(--limed);margin-bottom:10px}
 .st.dev{background:var(--orgl);color:#8a4f00}
 .hint{font-size:13px;color:var(--soft);margin-top:10px}
@@ -164,15 +164,15 @@ ul.tick.m li::before{background:var(--mag)}
 @media print{.vp iframe{display:none}.sw .pane{display:block!important}}
 
 /* equipo (mismo estilo que la presentación de alfabetización) */
-.team{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1040px;margin:18px auto 0}
-.mb{background:#fff;border-radius:22px;padding:28px 16px 24px;text-align:center;box-shadow:0 8px 24px rgba(34,47,62,.08);border-top:6px solid var(--lime)}
+.team{display:grid;grid-template-columns:repeat(8,1fr);gap:16px;max-width:1120px;margin:10px auto 0}.team .mb{grid-column:span 2}.team .mb:nth-child(5){grid-column:2/span 2}
+.mb{background:#fff;border-radius:22px;padding:16px 12px 14px;text-align:center;box-shadow:0 8px 24px rgba(34,47,62,.08);border-top:6px solid var(--lime)}
 .mb.m{border-top-color:var(--mag)}.mb.o{border-top-color:var(--org)}.mb.n{border-top-color:var(--navy)}
-.mb .ph,.mb i{display:grid;place-items:center;width:132px;height:132px;margin:0 auto 16px;border-radius:50%;object-fit:cover;border:4px solid var(--lime)}
+.mb .ph,.mb i{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 10px;border-radius:50%;object-fit:cover;border:4px solid var(--lime)}
 .mb.m .ph,.mb.m i{border-color:var(--mag)}.mb.o .ph,.mb.o i{border-color:var(--org)}.mb.n .ph,.mb.n i{border-color:var(--navy)}
 .mb i{background:#e9edf2;color:var(--navy);font:700 40px var(--head);font-style:normal}
-.mb b{display:block;font:700 19px/1.25 var(--head);min-height:48px}
-.mb .rol{display:block;margin-top:6px;font:700 13px var(--head);color:var(--limed);text-transform:uppercase;letter-spacing:.06em}
-.mb a{display:block;margin-top:8px;font:600 13px var(--body);color:var(--soft);text-decoration:none}
+.mb b{display:block;font:700 16px/1.2 var(--head);min-height:38px}
+.mb .rol{display:block;margin-top:6px;font:700 11px var(--head);color:var(--limed);text-transform:uppercase;letter-spacing:.06em}
+.mb a{display:block;margin-top:6px;font:600 11.5px var(--body);color:var(--soft);text-decoration:none}
 .mb a:hover{color:var(--limed)}
 </style>
 </head>
@@ -308,8 +308,7 @@ ul.tick.m li::before{background:var(--mag)}
   </div>
   <div class="tabs a t8" style="--d:.4s;margin-bottom:10px">
     <button class="sb on" data-src="https://bibliotecas-areandina.github.io/BIBLIONOVA/" data-t="BiblioNova" data-d="Tablero interactivo del ecosistema presentado en el CIBIC 2026 (Cali).">BiblioNova</button>
-    <button class="sb" data-src="https://bibliotecas-areandina.github.io/BibliometriX/" data-t="BibliometriX" data-d="Análisis bibliométrico 100 % en el navegador para exportaciones de Scopus y Web of Science.">BibliometriX</button>
-    <button class="sb" data-src="https://bibliotecas-areandina.github.io/AnalisisCuant/" data-t="AnalisisCuant" data-d="Estadística cuantitativa sin instalación: descriptiva, pruebas t, ANOVA, correlaciones y regresión.">AnalisisCuant</button>
+    <button class="sb" data-src="https://script.google.com/a/macros/areandina.edu.co/s/AKfycbyJN0QUONGXRk8R6AhZRA7pBr1l_VSDRi8_YIkMqvV2Cz0mssMe-yfD58wmcZAmTBlHTg/exec" data-t="Normograma institucional" data-d="Consulta de las 1.524 normas de Areandina (acuerdos, acuerdos de programas y resoluciones) con su estado y trazabilidad. Se abre con la cuenta Areandina.">Normograma</button>
     <button class="sb" data-src="https://bibliotecas-areandina.github.io/Generador-ndice-H/" data-t="Índice h, g e i10" data-d="Calculadora de índices desde Excel o CSV, en el navegador.">Índice h</button>
     <button class="sb" data-src="https://bibliotecas-areandina.github.io/presentaciones/consorcio/2027/" data-t="Presentación · Consorcio" data-d="Presentación interactiva del Consorcio Colombia 2027.">Consorcio 2027</button>
     <button class="sb" data-src="https://bibliotecas-areandina.github.io/presentaciones/alfabetizacion/2026/" data-t="Presentación · Alfabetización" data-d="Informe de gestión 2026 de la Comisión de Alfabetización Informacional.">Alfabetización</button>
@@ -378,10 +377,13 @@ ul.tick.m li::before{background:var(--mag)}
   <div class="kicker a">Comisión de Innovación</div>
   <h2 class="a" style="--d:.1s">El <em>equipo</em> que lo hizo posible</h2>
   <div class="team">
-    <div class="mb  a" style="--d:0.2s"><img class="ph" src="assets/equipo/alabrada3.jpg" alt="Alejandro Labrada Jimenez" loading="lazy"><b>Alejandro Labrada Jimenez</b><span class="rol">Líder del informe</span><a href="mailto:alabrada3@areandina.edu.co">alabrada3@areandina.edu.co</a></div>
-    <div class="mb m a" style="--d:0.3s"><img class="ph" src="assets/equipo/mlondono72.jpg" alt="Manuela Londoño Velandia" loading="lazy"><b>Manuela Londoño Velandia</b><a href="mailto:mlondono72@areandina.edu.co">mlondono72@areandina.edu.co</a></div>
-    <div class="mb o a" style="--d:0.4s"><img class="ph" src="assets/equipo/wsaboya.jpg" alt="William Danilo Saboya Bautista" loading="lazy"><b>William Danilo Saboya Bautista</b><a href="mailto:wsaboya@areandina.edu.co">wsaboya@areandina.edu.co</a></div>
-    <div class="mb n a" style="--d:0.5s"><i aria-hidden="true">MR</i><b>Miguel Romero Saavedra</b><a href="mailto:mromero210@areandina.edu.co">mromero210@areandina.edu.co</a></div>
+    <div class="mb  a" style="--d:0.20s"><img class="ph" src="assets/equipo/rgarcia2.jpg" alt="Rosa Fermina Garcia" loading="lazy"><b>Rosa Fermina Garcia</b><span class="rol">Subdirectora Nacional</span><a href="mailto:rgarcia2@areandina.edu.co">rgarcia2@areandina.edu.co</a></div>
+    <div class="mb m a" style="--d:0.27s"><img class="ph" src="assets/equipo/apumarejo8.jpg" alt="Andrea Pumarejo" loading="lazy"><b>Andrea Pumarejo</b><span class="rol">Coordinadora sede Bogotá</span><a href="mailto:apumarejo8@areandina.edu.co">apumarejo8@areandina.edu.co</a></div>
+    <div class="mb o a" style="--d:0.34s"><img class="ph" src="assets/equipo/alabrada3.jpg" alt="Alejandro Labrada Jimenez" loading="lazy"><b>Alejandro Labrada Jimenez</b><span class="rol">Líder del informe</span><a href="mailto:alabrada3@areandina.edu.co">alabrada3@areandina.edu.co</a></div>
+    <div class="mb n a" style="--d:0.41s"><img class="ph" src="assets/equipo/mlondono72.jpg" alt="Manuela Londoño Velandia" loading="lazy"><b>Manuela Londoño Velandia</b><a href="mailto:mlondono72@areandina.edu.co">mlondono72@areandina.edu.co</a></div>
+    <div class="mb  a" style="--d:0.48s"><img class="ph" src="assets/equipo/wsaboya.jpg" alt="William Danilo Saboya Bautista" loading="lazy"><b>William Danilo Saboya Bautista</b><a href="mailto:wsaboya@areandina.edu.co">wsaboya@areandina.edu.co</a></div>
+    <div class="mb m a" style="--d:0.55s"><img class="ph" src="assets/equipo/ccardenas67.jpg" alt="Cristian Cárdenas Arias" loading="lazy"><b>Cristian Cárdenas Arias</b><a href="mailto:ccardenas67@areandina.edu.co">ccardenas67@areandina.edu.co</a></div>
+    <div class="mb o a" style="--d:0.62s"><img class="ph" src="assets/equipo/mromero210.jpg" alt="Miguel Fernando Romero Saavedra" loading="lazy"><b>Miguel Fernando Romero Saavedra</b><a href="mailto:mromero210@areandina.edu.co">mromero210@areandina.edu.co</a></div>
   </div>
   <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Bibliotecas Areandina · Bogotá, Pereira y Valledupar</span></div><div class="pn">12</div>
 </section>
@@ -395,7 +397,7 @@ ul.tick.m li::before{background:var(--mag)}
   <img class="lg a" src="assets/logo-areandina-blanco.png" alt="Areandina">
   <div class="kicker a" style="--d:.15s">9 iniciativas · 8 agentes de IA · 13 productos públicos · $0 de costo adicional</div>
   <h1 class="a" style="--d:.3s">Innovación que <em>escala sin costo</em></h1>
-  <p class="lead a" style="--d:.5s">Equipo de la comisión: Alejandro Labrada Jimenez (líder del informe), Manuela Londoño Velandia, William Danilo Saboya Bautista y Miguel Romero Saavedra.</p>
+  <p class="lead a" style="--d:.5s">Equipo de la comisión: Rosa Fermina Garcia, Andrea Pumarejo, Alejandro Labrada Jimenez (líder del informe), Manuela Londoño Velandia, William Danilo Saboya Bautista, Cristian Cárdenas Arias y Miguel Fernando Romero Saavedra.</p>
   <span class="tag pop" style="--d:.9s">Gracias</span>
 </section>
 
