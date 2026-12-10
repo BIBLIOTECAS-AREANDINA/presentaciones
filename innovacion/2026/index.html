@@ -280,7 +280,7 @@ ul.tick.m li::before{background:var(--mag)}
   <div class="kicker a">Pilar 1 · Experiencia de usuario</div>
   <h2 class="a" style="--d:.1s;font-size:38px;margin-bottom:12px">Servicios digitales, <em>a cualquier hora</em></h2>
   <div class="tabs a" style="--d:.25s">
-    <button class="sb on" data-src="https://bidig.areandina.edu.co/main-home/inicio-todas-las-facultades-micro-facultades/" data-t="BiblioClick" data-s="En operación" data-k="117.531" data-kl="visitantes (sin periodo informado)" data-d="Portada que organiza los recursos digitales por facultad, programa y área. 9 micromundos.">BiblioClick</button>
+    <button class="sb on" data-src="https://bidig.areandina.edu.co/main-home/inicio-todas-las-facultades-micro-facultades/" data-t="BiblioClick" data-s="En operación" data-k="117.531" data-kl="visitantes acumulados · datos al 7 dic 2026" data-d="Portada de recursos digitales organizada por facultad, programa y área: 89 bases de datos suscritas, 8 facultades con micrositio y 49 programas cubiertos.">BiblioClick</button>
     <button class="sb m" data-src="https://bidig.areandina.edu.co/main-home/asistentes-de-ia/" data-t="Intellectus" data-s="En operación" data-k="8" data-kl="agentes de IA (Gems) · 42.303 visitantes" data-d="Asistentes entrenados con metodología propia para buscar, citar e investigar. Catalog-IA, de catalogación, ya está desarrollado.">Intellectus</button>
     <button class="sb o" data-src="assets/apropia.html" data-href="https://areandina-ea-odilotk-es.proxy.bidig.areandina.edu.co/clubs/68112386bcc83fc68aca89a0/lessons" data-t="ApropIA" data-s="En operación" data-k="818" data-kl="inscritos (29 abr 2025 – 7 dic 2026)" data-d="Curso práctico sobre el uso responsable de la inteligencia artificial: 5 lecciones y 9 misiones.">ApropIA</button>
     <button class="sb" data-src="https://biblionova283-boop.github.io/user-experience/librin/demo/?lang=es&v=2" data-t="Librín" data-s="En desarrollo" data-k="1" data-kl="chat para conversar y hacer trámites" data-d="Mascota y asistente virtual: se conectará con Koha para renovar préstamos y buscar libros físicos.">Librín</button>
@@ -444,7 +444,9 @@ ul.tick.m li::before{background:var(--mag)}
   addEventListener('resize',fit);fit();
   function fmt(n,sep){return sep?n.toLocaleString('es-CO'):String(n)}
   function count(s){[].forEach.call(s.querySelectorAll('.count'),function(e){var to=+e.dataset.to,sep=e.dataset.sep,t0=null;function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1),v=Math.round(to*(1-Math.pow(1-p,3)));e.textContent=fmt(v,sep);if(p<1)requestAnimationFrame(f)}e.textContent='0';requestAnimationFrame(f)})}
-  function setFrame(win,src){var f=win.querySelector('iframe');if(!f||f.dataset.cur===src)return;f.dataset.cur=src;f.classList.remove('ok');f.onload=function(){f.classList.add('ok')};f.src=src;
+  function getFrame(win,src,show){var fs=win.querySelectorAll('.vp iframe'),base=fs[0],f=null;if(!base)return null;for(var k=0;k<fs.length;k++)if(fs[k].dataset.cur===src)f=fs[k];if(!f){f=base.dataset.cur?base.cloneNode(false):base;if(f!==base){f.removeAttribute('src');f.removeAttribute('data-src');f.classList.remove('ok');f.style.visibility='hidden';base.parentNode.appendChild(f)}f.dataset.cur=src;(function(g){g.onload=function(){g.classList.add('ok')}})(f);f.src=src}if(show){var all=win.querySelectorAll('.vp iframe');for(var m=0;m<all.length;m++)all[m].style.visibility=all[m]===f?'':'hidden'}return f}
+  window.__getFrame=getFrame;
+  function setFrame(win,src){if(win.dataset.act===src)return;win.dataset.act=src;getFrame(win,src,true);
     var u=win.querySelector('.url');if(u&&!u.textContent.trim())u.textContent=src.replace(/^https?:\/\//,'').replace(/\?.*$/,'');var o=win.querySelector('.open');if(o)o.href=src}
   function activate(b){var s=b.closest('.slide');[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});
     var w=s.querySelector('.win'),u=w.querySelector('.url');var hr=b.dataset.href||b.dataset.src;u.textContent=hr.replace(/^https?:\/\//,'').replace(/\?.*$/,'');setFrame(w,b.dataset.src);var oo=w.querySelector('.open');if(oo)oo.href=new URL(hr,location.href).href;
@@ -479,5 +481,8 @@ var t=0;function f(){requestAnimationFrame(f);if(!sl.classList.contains('on'))re
 for(var k=0;k<N;k++){var p=P[k];p.y+=p.v;p.a+=p.va;if(p.y>H+20)mk(p,true);
 var px=p.x+Math.sin(t*.012+p.ph)*p.amp;x.save();x.globalAlpha=p.o;x.translate(px,p.y);x.rotate(p.a);x.scale(1,Math.abs(Math.cos(t*.02+p.ph))*.8+.2);x.fillStyle=p.c;
 x.beginPath();x.roundRect?x.roundRect(-p.w/2,-p.h/2,p.w,p.h,1.5):x.rect(-p.w/2,-p.h/2,p.w,p.h);x.fill();x.restore()}}
-f()})();</script></body>
+f()})();</script><script>(function(){function go(){var q=[];[].forEach.call(document.querySelectorAll('.slide'),function(s){[].forEach.call(s.querySelectorAll('.win'),function(w){var f=w.querySelector('iframe');
+if(f&&f.dataset.src)q.push([w,f.dataset.src]);else [].forEach.call(s.querySelectorAll('.tabs .sb[data-src]'),function(b){q.push([w,b.dataset.src])})})});
+var n=0;(function nx(){if(n>=q.length)return;var it=q[n++];if(window.__getFrame)window.__getFrame(it[0],it[1],!it[0].dataset.act&&false);setTimeout(nx,500)})()}
+if(document.readyState==='complete')setTimeout(go,800);else addEventListener('load',function(){setTimeout(go,800)})})();</script></body>
 </html>
