@@ -282,7 +282,7 @@ ul.tick.m li::before{background:var(--mag)}
   <div class="tabs a" style="--d:.25s">
     <button class="sb on" data-src="https://bidig.areandina.edu.co/main-home/inicio-todas-las-facultades-micro-facultades/" data-t="BiblioClick" data-s="En operación" data-k="117.531" data-kl="visitantes (sin periodo informado)" data-d="Portada que organiza los recursos digitales por facultad, programa y área. 9 micromundos.">BiblioClick</button>
     <button class="sb m" data-src="https://bidig.areandina.edu.co/main-home/asistentes-de-ia/" data-t="Intellectus" data-s="En operación" data-k="8" data-kl="agentes de IA (Gems) · 42.303 visitantes" data-d="Asistentes entrenados con metodología propia para buscar, citar e investigar. Catalog-IA, de catalogación, ya está desarrollado.">Intellectus</button>
-    <button class="sb o" data-src="https://areandina-ea-odilotk-es.proxy.bidig.areandina.edu.co/clubs/68112386bcc83fc68aca89a0/lessons" data-t="ApropIA" data-s="En operación" data-k="818" data-kl="inscritos (29 abr 2025 – 7 dic 2026)" data-d="Curso práctico sobre el uso responsable de la inteligencia artificial: 5 lecciones y 9 misiones.">ApropIA</button>
+    <button class="sb o" data-src="assets/apropia.html" data-href="https://areandina-ea-odilotk-es.proxy.bidig.areandina.edu.co/clubs/68112386bcc83fc68aca89a0/lessons" data-t="ApropIA" data-s="En operación" data-k="818" data-kl="inscritos (29 abr 2025 – 7 dic 2026)" data-d="Curso práctico sobre el uso responsable de la inteligencia artificial: 5 lecciones y 9 misiones.">ApropIA</button>
     <button class="sb" data-src="https://biblionova283-boop.github.io/user-experience/librin/demo/?lang=es&v=2" data-t="Librín" data-s="En desarrollo" data-k="1" data-kl="chat para conversar y hacer trámites" data-d="Mascota y asistente virtual: se conectará con Koha para renovar préstamos y buscar libros físicos.">Librín</button>
   </div>
   <div class="pv a" style="--d:.4s">
@@ -460,7 +460,7 @@ ul.tick.m li::before{background:var(--mag)}
   function setFrame(win,src){var f=win.querySelector('iframe');if(!f||f.dataset.cur===src)return;f.dataset.cur=src;f.classList.remove('ok');f.onload=function(){f.classList.add('ok')};f.src=src;
     var u=win.querySelector('.url');if(u&&!u.textContent.trim())u.textContent=src.replace(/^https?:\/\//,'').replace(/\?.*$/,'');var o=win.querySelector('.open');if(o)o.href=src}
   function activate(b){var s=b.closest('.slide');[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});
-    var w=s.querySelector('.win'),u=w.querySelector('.url');u.textContent=b.dataset.src.replace(/^https?:\/\//,'').replace(/\?.*$/,'');setFrame(w,b.dataset.src);
+    var w=s.querySelector('.win'),u=w.querySelector('.url');var hr=b.dataset.href||b.dataset.src;u.textContent=hr.replace(/^https?:\/\//,'').replace(/\?.*$/,'');setFrame(w,b.dataset.src);var oo=w.querySelector('.open');if(oo)oo.href=new URL(hr,location.href).href;
     var inf=s.querySelector('.info');if(inf){var q=function(k){return inf.querySelector(k)};
       if(q('h3'))q('h3').textContent=b.dataset.t||'';
       if(q('.st')){q('.st').textContent=b.dataset.s||'';q('.st').style.display=b.dataset.s?'':'none';q('.st').classList.toggle('dev',/desarrollo/i.test(b.dataset.s||''))}
