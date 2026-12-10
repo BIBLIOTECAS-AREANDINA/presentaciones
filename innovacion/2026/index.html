@@ -186,6 +186,19 @@ ul.tick.m li::before{background:var(--mag)}
 .cmp.m .aho{color:#a3005a}.cmp.o .aho{color:#8a4f00}
 .cmp p{font-size:15px;line-height:1.35}
 .cmpp{margin-top:20px;padding:18px 24px!important;font-size:16.5px;line-height:1.45;color:var(--soft)}
+
+/* diapositiva 4: tablero + indicadores */
+.kp{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:14px;margin-top:14px}
+.kp>div{background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 8px 24px rgba(34,47,62,.08);border-top:5px solid var(--lime)}
+.kpw{border-top-color:var(--mag)!important;background:linear-gradient(135deg,#fff 55%,var(--magl))!important}
+.kpw .st{background:var(--magl);color:#a3005a;margin-bottom:6px}
+.kpw b{display:block;font:700 20px/1.15 var(--head)}.kpw small{display:block;margin-top:4px;font-size:12.5px;color:var(--soft)}
+.kpi .v{display:block;font:700 36px/1 var(--head);color:var(--limed)}
+.kpi.m{border-top-color:var(--mag)}.kpi.m .v{color:#a3005a}
+.kpi.o{border-top-color:var(--org)}.kpi.o .v{color:#8a4f00}
+.kpi.n{border-top-color:var(--navy)}.kpi.n .v{color:var(--navy)}
+.kpi .l{display:block;margin-top:6px;font:600 13.5px/1.3 var(--body);color:var(--ink,#222F3E)}
+.kpi .l em{font-style:normal;font-weight:400;font-size:12px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -247,14 +260,17 @@ ul.tick.m li::before{background:var(--mag)}
 </section>
 
 <!-- 3 TABLERO EN VIVO -->
-<section class="slide" data-t="Tablero BiblioNova">
+<section class="slide tbn" data-t="Tablero BiblioNova">
   <div class="kicker a">Vista previa en vivo</div>
-  <h2 class="a" style="--d:.1s;font-size:36px;margin-bottom:10px">El <em>tablero BiblioNova</em> que respaldó la postulación a WURI</h2>
+  <h2 class="a" style="--d:.1s;font-size:36px;margin-bottom:12px">El <em>tablero BiblioNova</em> que respaldó la postulación a WURI</h2>
   <div class="win a" style="--d:.3s"><div class="bar2"><i></i><i></i><i></i><div class="url">biblionova283-boop.github.io/ecosystem-dashboard/es.html</div><a class="open" target="_blank" rel="noopener" href="https://biblionova283-boop.github.io/ecosystem-dashboard/es.html">Abrir ↗</a></div>
-    <div class="vp" style="--W:1136px;--H:272px;--s:.8875"><iframe data-src="https://biblionova283-boop.github.io/ecosystem-dashboard/es.html" title="Tablero BiblioNova"></iframe></div></div>
-  <div class="grid a" style="--d:.8s;grid-template-columns:300px 1fr;gap:18px;margin-top:12px">
-    <div class="card m" style="padding:14px 20px"><span class="st" style="background:var(--magl);color:#a3005a">Reconocimiento</span><h3 style="font-size:19px">Nominados en WURI</h3><p style="font-size:14px">World's Universities with Real Impact: este tablero respaldó la postulación de BiblioNova.</p></div>
-    <div class="card" style="padding:14px 22px"><h3 style="font-size:19px;margin-bottom:6px">La comisión en resumen</h3><p style="font-size:15px;line-height:1.45">La Comisión de Innovación trabaja con equipo de varias sedes y sin costo institucional adicional. En 2026 sesionó <b>36 veces</b> (10 en el primer semestre y 26 en el segundo), llevó los proyectos activos de 4 a <b>8</b> y reunió <b>9 iniciativas</b> en BiblioNova (6 en operación, 3 en desarrollo). Lo nuevo: el <b>repositorio general</b> de la biblioteca en GitHub.</p></div>
+    <div class="vp" style="--W:1136px;--H:300px;--s:.7"><iframe data-src="https://biblionova283-boop.github.io/ecosystem-dashboard/es.html" title="Tablero BiblioNova" style="width:1623px"></iframe></div></div>
+  <div class="kp a" style="--d:.8s">
+    <div class="kpw"><span class="st">Reconocimiento</span><b>Nominados en WURI</b><small>World's Universities with Real Impact</small></div>
+    <div class="kpi"><span class="v">36</span><span class="l">sesiones de la comisión en 2026<br><em>10 + 26 por semestre</em></span></div>
+    <div class="kpi m"><span class="v">4 → 8</span><span class="l">proyectos activos<br><em>de enero a diciembre</em></span></div>
+    <div class="kpi o"><span class="v">9</span><span class="l">iniciativas en BiblioNova<br><em>6 en operación · 3 en desarrollo</em></span></div>
+    <div class="kpi n"><span class="v">$0</span><span class="l">costo institucional adicional<br><em>repositorio general en GitHub</em></span></div>
   </div>
   <div class="foot"><img src="assets/logo-areandina-blanco.png" alt="Areandina"><span>Haz clic dentro del tablero para explorarlo</span></div><div class="pn">04</div>
 </section>
