@@ -199,7 +199,7 @@ ul.tick.m li::before{background:var(--mag)}
 .kpi.n{border-top-color:var(--navy)}.kpi.n .v{color:var(--navy)}
 .kpi .l{display:block;margin-top:6px;font:600 13.5px/1.3 var(--body);color:var(--ink,#222F3E)}
 .kpi .l em{font-style:normal;font-weight:400;font-size:12px;color:var(--soft)}
-</style>
+.tbn{isolation:isolate}.tbn .cf{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}</style>
 </head>
 <body>
 <div id="viewport"><div id="stage">
@@ -260,7 +260,7 @@ ul.tick.m li::before{background:var(--mag)}
 </section>
 
 <!-- 3 TABLERO EN VIVO -->
-<section class="slide tbn" data-t="Tablero BiblioNova">
+<section class="slide tbn" data-t="Tablero BiblioNova"><canvas class="cf" aria-hidden="true"></canvas>
   <div class="kicker a">Vista previa en vivo</div>
   <h2 class="a" style="--d:.1s;font-size:36px;margin-bottom:12px">El <em>tablero BiblioNova</em> que respaldó la postulación a WURI</h2>
   <div class="win a" style="--d:.3s"><div class="bar2"><i></i><i></i><i></i><div class="url">biblionova283-boop.github.io/ecosystem-dashboard/es.html</div><a class="open" target="_blank" rel="noopener" href="https://biblionova283-boop.github.io/ecosystem-dashboard/es.html">Abrir ↗</a></div>
@@ -482,5 +482,15 @@ ul.tick.m li::before{background:var(--mag)}
   var h=parseInt((location.hash||'').slice(1),10);go(h>0?h-1:0);
 })();
 </script>
-</body>
+<script>(function(){var c=document.querySelector('.tbn .cf');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var sl=c.parentNode,x=c.getContext('2d'),W,H,R=window.devicePixelRatio||1,P=[],col=['#7FB536','#E6007E','#F59C2F','#7FB536','#F59C2F'],N=46;
+function size(){W=sl.clientWidth;H=sl.clientHeight;c.width=W*R;c.height=H*R;x.setTransform(R,0,0,R,0,0)}
+function mk(p,top){p.x=(p.i+Math.random()*.8)*W/N;p.y=top?-20-Math.random()*H:Math.random()*H;p.v=.35+Math.random()*.35;p.w=7+Math.random()*5;p.h=p.w*(.45+Math.random()*.25);
+p.a=Math.random()*6.28;p.va=(Math.random()-.5)*.03;p.ph=Math.random()*6.28;p.amp=6+Math.random()*10;p.c=col[p.i%col.length];p.o=.5+Math.random()*.3;return p}
+size();for(var i=0;i<N;i++)P.push(mk({i:i},false));addEventListener('resize',size);
+var t=0;function f(){requestAnimationFrame(f);if(!sl.classList.contains('on'))return;t+=1;x.clearRect(0,0,W,H);
+for(var k=0;k<N;k++){var p=P[k];p.y+=p.v;p.a+=p.va;if(p.y>H+20)mk(p,true);
+var px=p.x+Math.sin(t*.012+p.ph)*p.amp;x.save();x.globalAlpha=p.o;x.translate(px,p.y);x.rotate(p.a);x.scale(1,Math.abs(Math.cos(t*.02+p.ph))*.8+.2);x.fillStyle=p.c;
+x.beginPath();x.roundRect?x.roundRect(-p.w/2,-p.h/2,p.w,p.h,1.5):x.rect(-p.w/2,-p.h/2,p.w,p.h);x.fill();x.restore()}}
+f()})();</script></body>
 </html>
